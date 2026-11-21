@@ -54,12 +54,12 @@ export default function Footer({ onOpenModal }) {
             <h4 className="footer-col-heading">Contact & Support</h4>
             <ul className="footer-nav-list">
               <li><a href="#contact" onClick={(e) => { e.preventDefault(); onOpenModal(); }}>Contact</a></li>
-              <li><a href="mailto:offical@skywebinternational.com">Support</a></li>
+              <li><a href="mailto:offical@skywebitsolutions.com">Support</a></li>
               <li><Link to="/about">About Company</Link></li>
             </ul>
 
             <div className="footer-contact-details">
-              <a href="mailto:offical@skywebinternational.com">offical@skywebinternational.com</a>
+              <a href="mailto:offical@skywebitsolutions.com">offical@skywebitsolutions.com</a>
               <a href="tel:+919121428210">+91 9121428210</a>
               <span>Hyderabad, Telangana, India</span>
             </div>

@@ -11,6 +11,7 @@ import {
   Maximize2,
   X
 } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 import { insightsArticles, insightArticleBySlug } from '../data/insightsArticles';
 import SubpageView from './SubpageView';
 
@@ -76,25 +77,17 @@ export default function InsightArticlePage({ onOpenModal }) {
     .slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans'] pt-20 md:pt-36 pb-20">
-      {/* ================= ARTICLE HEADER ================= */}
-      <header className="max-w-4xl mx-auto px-6 sm:px-8 pt-8 sm:pt-12 pb-6">
-        {/* Back Button */}
-        <div className="mb-6">
-          <Link
-            to="/insights"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#004AAD] hover:text-[#003B8A] transition-colors group cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" />
-            <span>Back to Insights</span>
-          </Link>
-        </div>
-
-        {/* Main Title */}
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.18] tracking-tight text-[#0f172a]">
-          {article.title}
-        </h1>
-      </header>
+    <main className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans'] pb-20">
+      <PageHeader
+        title={article.title}
+        subtitle={article.description}
+        backTo="/insights"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Insights', href: '/insights' },
+          { label: article.category || 'Article' },
+        ]}
+      />
 
       <figure className="max-w-3xl mx-auto px-6 sm:px-8 mb-8 sm:mb-10">
         <div className="relative rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center p-3 sm:p-4">

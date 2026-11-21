@@ -51,6 +51,15 @@ export default function CareersPage({ onOpenModal }) {
       <PageHeader
         title="Careers at SkyWeb"
         subtitle="Build real systems with engineers who care about clarity, quality, and ownership."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Careers' },
+        ]}
+        primaryAction={
+          onOpenModal
+            ? { label: 'Talk to recruiting', onClick: onOpenModal }
+            : undefined
+        }
       />
 
       <section className="py-14 sm:py-16 px-6 sm:px-8 border-b border-slate-100 bg-slate-50">

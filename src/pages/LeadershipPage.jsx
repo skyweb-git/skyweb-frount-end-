@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
@@ -442,9 +443,19 @@ export default function LeadershipPage({ onOpenModal }) {
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-slate-900 font-['DM_Sans']">
-      
+      <PageHeader
+        title="Leadership"
+        subtitle="Executive stewardship and the engineering leaders building SkyWeb."
+        backTo="/about"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'About Us', href: '/about' },
+          { label: 'Leadership' },
+        ]}
+      />
+
       {/* ================= MAIN LEADERSHIP CONTENT SECTION (TECH MAHINDRA STYLE) ================= */}
-      <section className="pt-28 sm:pt-32 pb-16 px-6 sm:px-8 min-h-[700px]">
+      <section className="pt-10 sm:pt-12 pb-16 px-6 sm:px-8 min-h-[700px]">
         <div className="max-w-7xl mx-auto">
 
           {/* TAB BAR (Exact Tech Mahindra Layout with Red Active Indicator) */}

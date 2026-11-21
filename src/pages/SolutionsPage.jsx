@@ -8,6 +8,10 @@ export default function SolutionsPage({ onOpenModal }) {
       <PageHeader
         title="Solutions"
         subtitle="End-to-end technology for operations, products, and growth — without the fluff."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Solutions' },
+        ]}
       />
 
       <section className="py-14 sm:py-20 px-6 sm:px-8 bg-white">

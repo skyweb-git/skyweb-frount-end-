@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Mail
 } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 import { teamMembers } from '../data/siteData';
 import { ClientReviewsGrid } from '../components/ui/profile-card-testimonial-carousel';
 
@@ -124,47 +125,20 @@ const featuredTestimonials = [
 export default function AboutPage({ onOpenModal }) {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans'] pb-24">
-      {/* ================= 1. SKYWEB HUB HERO ================= */}
-      <section className="relative overflow-hidden text-white min-h-[68vh] sm:min-h-[74vh] flex items-end">
-        <img
-          src="/assets/about-hero.jpg"
-          alt="SkyWeb team"
-          className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/5"
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.18)_100%)] pointer-events-none" aria-hidden="true" />
-
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-28 md:pt-36 pb-14 md:pb-20">
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white max-w-3xl leading-[1.12] mb-4 font-['DM_Sans'] drop-shadow-[0_2px_18px_rgba(0,0,0,0.4)]">
-            Software. AI. Cloud.
-          </h1>
-
-          <p className="text-base sm:text-lg text-white/90 max-w-xl leading-relaxed mb-8 font-normal drop-shadow-[0_1px_10px_rgba(0,0,0,0.35)]">
-            Explore SkyWeb — our people, leadership, and how we build.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#hub-directory"
-              className="px-8 py-3.5 rounded-full bg-[#004AAD] hover:bg-[#003B8A] text-white text-base font-bold shadow-[0_6px_20px_rgba(0,74,173,0.35)] hover:-translate-y-0.5 transition-all flex items-center gap-2"
-            >
-              <span>Explore SkyWeb Hub</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <button
-              type="button"
-              onClick={onOpenModal}
-              className="px-8 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-base font-bold transition-all"
-            >
-              Schedule Technical Review
-            </button>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="Software. AI. Cloud."
+        subtitle="Explore SkyWeb — our people, leadership, and how we build."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'About Us' },
+        ]}
+        primaryAction={{ label: 'Explore SkyWeb Hub', href: '#hub-directory' }}
+        secondaryAction={
+          onOpenModal
+            ? { label: 'Schedule Technical Review', onClick: onOpenModal }
+            : undefined
+        }
+      />
 
       {/* ================= 2. SKYWEB HUB DIRECTORY ================= */}
       <section className="py-14 sm:py-20 px-6 sm:px-8 bg-white border-b border-slate-100" id="hub-directory">
@@ -351,7 +325,7 @@ export default function AboutPage({ onOpenModal }) {
             Ready to start?
           </h3>
           <p className="text-blue-100/90 text-sm leading-relaxed mb-6 max-w-lg mx-auto">
-            <a href="mailto:offical@skywebinternational.com" className="text-blue-400 hover:underline font-semibold">offical@skywebinternational.com</a>
+            <a href="mailto:offical@skywebitsolutions.com" className="text-blue-400 hover:underline font-semibold">offical@skywebitsolutions.com</a>
             {' '}· Hyderabad, India
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">

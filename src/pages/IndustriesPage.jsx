@@ -140,9 +140,19 @@ export default function IndustriesPage({ onOpenModal }) {
       <PageHeader
         title="Industries"
         subtitle="Sector-ready software for regulated operations, customer experience, and scale."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Industries' },
+        ]}
+        primaryAction={
+          onOpenModal
+            ? { label: 'Talk to an architect', onClick: onOpenModal }
+            : undefined
+        }
+        secondaryAction={{ label: 'Browse sectors', href: '#industries-grid' }}
       />
 
-      <section className="py-14 sm:py-20 px-6 sm:px-8 bg-white">
+      <section id="industries-grid" className="py-14 sm:py-20 px-6 sm:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {industrySectors.map((ind) => {

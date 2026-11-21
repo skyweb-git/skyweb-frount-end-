@@ -9,6 +9,10 @@ export default function TechStackPage({ onOpenModal }) {
       <PageHeader
         title="Tech Stack"
         subtitle="Frameworks, cloud, databases, and AI toolchains we use to ship reliable systems."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Tech Stack' },
+        ]}
       />
 
       <section className="py-14 sm:py-20 px-6 sm:px-8 bg-white">

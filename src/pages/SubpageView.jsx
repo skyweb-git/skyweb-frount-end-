@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, useLocation, Link, useNavigate } from 'react-router-dom';
+import { useParams, useLocation, Link } from 'react-router-dom';
 import { subpagesData } from '../data/subpagesData';
 import { capabilitiesServicesData } from '../data/capabilitiesServicesData';
 import CapabilityServiceDetail from '../components/CapabilityServiceDetail';
@@ -12,11 +12,11 @@ import {
   CheckCircle2, 
   Globe2, 
   Activity,
-  ArrowLeft,
   ExternalLink,
   Award,
   Mail
 } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
@@ -27,7 +27,6 @@ const LinkedInIcon = () => (
 export default function SubpageView({ category: propCategory, onOpenModal }) {
   const { slug } = useParams();
   const location = useLocation();
-  const navigate = useNavigate();
 
   // Determine category from props or pathname
   const pathParts = location.pathname.split('/').filter(Boolean);
@@ -121,64 +120,36 @@ export default function SubpageView({ category: propCategory, onOpenModal }) {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans'] pb-24">
-      {/* ================= 1. HERO HEADER SECTION (ONLY UPPER SECTION IS SOLID BLACK & BLUE TEXT) ================= */}
-      <section className="pt-24 md:pt-40 pb-14 md:pb-20 px-5 sm:px-8 border-b border-slate-900 relative overflow-hidden bg-black text-white">
-        <div className="max-w-5xl mx-auto relative z-10 text-center">
-          {/* Back Button */}
-          <div className="mb-6 flex justify-start">
-            <button
-              onClick={() => navigate(categoryHref)}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400 hover:text-blue-300 transition-colors group cursor-pointer"
+      <PageHeader
+        title={pageData.title}
+        subtitle={pageData.description || pageData.subtitle}
+        backTo={categoryHref}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: categoryName, href: categoryHref },
+          { label: pageData.badge || pageData.title },
+        ]}
+        primaryAction={
+          onOpenModal
+            ? { label: 'Talk to an architect', onClick: onOpenModal }
+            : undefined
+        }
+        secondaryAction={{ label: `All ${categoryName}`, href: categoryHref }}
+      >
+        {pageData.externalUrl && (
+          <div className="mt-4">
+            <a
+              href={pageData.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#004AAD] hover:text-[#003B8A]"
             >
-              <ArrowLeft className="h-3.5 w-3.5 transform group-hover:-translate-x-1 transition-transform" />
-              <span>Back to {categoryName}</span>
-            </button>
+              <span>Visit resource</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-blue-500 tracking-tight leading-[1.15] mb-4">
-            {pageData.title}
-          </h1>
-
-          <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-2xl mx-auto mb-3">
-            {pageData.subtitle}
-          </p>
-          {pageData.description && (
-            <p className="text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto mb-7">
-              {pageData.description}
-            </p>
-          )}
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            {pageData.externalUrl && (
-              <a
-                href={pageData.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003B8A] text-white text-sm font-bold transition-all flex items-center gap-2"
-              >
-                <span>Visit resource</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            )}
-
-            <button
-              type="button"
-              onClick={onOpenModal}
-              className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003B8A] text-white text-sm font-bold transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <span>Talk to an architect</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-
-            <Link
-              to={categoryHref}
-              className="px-5 py-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-slate-800 text-blue-200 hover:text-white text-sm font-bold transition-all"
-            >
-              All {categoryName}
-            </Link>
-          </div>
-        </div>
-      </section>
+        )}
+      </PageHeader>
 
       {/* ================= OVERVIEW METRICS ================= */}
       {pageData.highlights && pageData.highlights.length > 0 && (
@@ -753,7 +724,7 @@ export default function SubpageView({ category: propCategory, onOpenModal }) {
             Ready to start?
           </h3>
           <p className="text-blue-100/90 text-sm leading-relaxed mb-6 max-w-lg mx-auto">
-            <a href="mailto:offical@skywebinternational.com" className="text-blue-400 hover:underline">offical@skywebinternational.com</a>
+            <a href="mailto:offical@skywebitsolutions.com" className="text-blue-400 hover:underline">offical@skywebitsolutions.com</a>
             {' '}· Hyderabad, India
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">

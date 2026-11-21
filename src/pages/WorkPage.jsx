@@ -9,6 +9,10 @@ export default function WorkPage({ onOpenModal }) {
       <PageHeader
         title="Our Work"
         subtitle="Products, platforms, and systems we have delivered for clients across markets."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Work' },
+        ]}
       />
 
       <section className="py-14 sm:py-20 px-6 sm:px-8 bg-white">

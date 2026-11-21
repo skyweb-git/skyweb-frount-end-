@@ -528,7 +528,7 @@ export default function HomePage({ onOpenModal }) {
       </section>
 
       {/* ================= WHAT WE PROVIDE (CORE CAPABILITIES) ================= */}
-      <section className="site-section bg-ink bg-[#0a0a0a] border-y border-zinc-900" id="services">
+      <section className="site-section bg-white border-y border-slate-100" id="services">
         <div className="section-container">
           <div className="section-header-block mb-10 sm:mb-12">
             <span className="section-eyebrow">CORE CAPABILITIES</span>
@@ -555,8 +555,7 @@ export default function HomePage({ onOpenModal }) {
                   tags={item.highlights || []}
                   icon={IconComponent}
                   monochrome
-                  dark
-                  surface="#0a0a0a"
+                  surface="#ffffff"
                   accent="#004AAD"
                   accentForeground="#ffffff"
                 />
@@ -868,14 +867,14 @@ export default function HomePage({ onOpenModal }) {
               >
                 <Link
                   to={`/insights/${article.slug}`}
-                  className="block h-36 overflow-hidden bg-slate-50 border-b border-slate-100 relative flex items-center justify-center p-3"
+                  className="block h-44 sm:h-48 overflow-hidden bg-slate-100 relative"
                   aria-label={`Read ${article.title}`}
                 >
                   <img
                     src={article.image}
                     alt={article.imageAlt}
                     loading="lazy"
-                    className="max-w-full max-h-full object-contain rounded-md"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </Link>
 

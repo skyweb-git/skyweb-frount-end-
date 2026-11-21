@@ -16,6 +16,7 @@ import {
   Clock, 
   Calendar
 } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 import { insightsArticles } from '../data/insightsArticles';
 import {
   capabilityPillars,
@@ -147,37 +148,20 @@ export default function CapabilitiesPage({ onOpenModal }) {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       
-      {/* ================= 1. PREMIUM HERO SECTION (SOLID BLACK & BLUE HEADLINE) ================= */}
-      <section className="bg-black text-white pt-24 md:pt-40 pb-14 md:pb-24 px-5 sm:px-8 border-b border-slate-800 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto relative z-10">
-          
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-blue-500 max-w-3xl leading-[1.12] mb-4 font-['DM_Sans']">
-            Capabilities
-          </h1>
-
-          <p className="text-sm sm:text-base lg:text-lg text-blue-100/90 max-w-2xl leading-relaxed mb-8 font-normal">
-            Software, AI, cloud, and platforms — designed, built, and operated for real business outcomes.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={onOpenModal}
-              className="px-7 py-3 rounded-full bg-[#004AAD] hover:bg-[#003B8A] text-white text-sm font-bold shadow-[0_6px_20px_rgba(0,74,173,0.35)] hover:-translate-y-0.5 transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <span>Talk to an architect</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-
-            <a
-              href="#core-capabilities"
-              className="px-6 py-3 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-sm font-bold transition-all"
-            >
-              Browse capabilities
-            </a>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title="Capabilities"
+        subtitle="Software, AI, cloud, and platforms — designed, built, and operated for real business outcomes."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Capabilities' },
+        ]}
+        primaryAction={
+          onOpenModal
+            ? { label: 'Talk to an architect', onClick: onOpenModal }
+            : undefined
+        }
+        secondaryAction={{ label: 'Browse capabilities', href: '#core-capabilities' }}
+      />
 
       {/* ================= 2. CAPABILITY FEED (NEAT SERVICE DIRECTORY) ================= */}
       <section id="core-capabilities" className="py-12 sm:py-16 px-6 sm:px-8 bg-white border-b border-slate-100">

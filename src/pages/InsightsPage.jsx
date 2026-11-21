@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Clock, Calendar, Search, ExternalLink } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 import { insightsArticles } from '../data/insightsArticles';
 
 export default function InsightsPage({ onOpenModal }) {
@@ -41,18 +42,14 @@ export default function InsightsPage({ onOpenModal }) {
 
   return (
     <div className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans']">
-      {/* ================= HERO HEADER ================= */}
-      <header className="relative px-5 sm:px-8 pt-24 md:pt-40 pb-10 md:pb-16 bg-black text-white overflow-hidden border-b border-slate-800">
-        <div className="relative max-w-6xl mx-auto">
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.12] text-blue-500 max-w-3xl">
-            Insights &amp; News
-          </h1>
-
-          <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-blue-100/90 font-normal">
-            Engineering notes, press coverage, and practical perspectives from SkyWeb.
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        title="Insights & News"
+        subtitle="Engineering notes, press coverage, and practical perspectives from SkyWeb."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Insights' },
+        ]}
+      />
 
       {/* ================= SEARCH BAR ONLY ================= */}
       <section className="py-4 px-6 sm:px-8 border-b border-slate-200/80 bg-white shadow-xs">

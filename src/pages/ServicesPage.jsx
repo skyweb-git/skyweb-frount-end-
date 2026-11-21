@@ -8,6 +8,15 @@ export default function ServicesPage({ onOpenModal }) {
       <PageHeader
         title="Services"
         subtitle="Systems, software, and digital infrastructure to build, operate, and scale."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Services' },
+        ]}
+        primaryAction={
+          onOpenModal
+            ? { label: 'Talk to an architect', onClick: onOpenModal }
+            : undefined
+        }
       />
 
       <section className="py-14 sm:py-20 px-6 sm:px-8 bg-white">
@@ -82,7 +91,7 @@ export default function ServicesPage({ onOpenModal }) {
                   Talk to us
                 </button>
                 <a
-                  href="mailto:offical@skywebinternational.com"
+                  href="mailto:offical@skywebitsolutions.com"
                   className="px-5 py-2.5 rounded-full border border-slate-700 text-blue-200 hover:text-white text-sm font-bold transition-colors"
                 >
                   Email

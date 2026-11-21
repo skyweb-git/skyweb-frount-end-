@@ -9,6 +9,10 @@ export default function ProcessPage({ onOpenModal }) {
       <PageHeader
         title="How We Work"
         subtitle="A clear path from discovery to production — less rework, more predictable delivery."
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Process' },
+        ]}
       />
 
       <section className="py-14 sm:py-20 px-6 sm:px-8 bg-white">

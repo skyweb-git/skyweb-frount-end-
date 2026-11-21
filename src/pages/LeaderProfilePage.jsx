@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { leadersDetailedData, allLeadersList } from '../data/leadersDetailedData';
 import { 
-  ArrowLeft, 
   Mail, 
   Award, 
   GraduationCap, 
@@ -14,6 +13,7 @@ import {
   Building2,
   MapPin
 } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
@@ -47,28 +47,17 @@ export default function LeaderProfilePage({ onOpenModal }) {
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-slate-900 font-['DM_Sans'] antialiased">
       
-      {/* ================= BREADCRUMB & BACK NAVIGATION ================= */}
-      <section className="pt-28 sm:pt-32 pb-6 px-6 sm:px-8 border-b border-slate-300/70 bg-[#fbf9f4]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-            <Link to="/" className="hover:text-slate-900 transition-colors">Home</Link>
-            <span>/</span>
-            <Link to="/about" className="hover:text-slate-900 transition-colors">About Us</Link>
-            <span>/</span>
-            <Link to="/about/leadership" className="hover:text-slate-900 transition-colors">Leadership</Link>
-            <span>/</span>
-            <span className="text-slate-900 font-semibold truncate max-w-[200px] sm:max-w-none">{leader.name}</span>
-          </div>
-
-          <Link
-            to="/about/leadership"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:text-[#004AAD] transition-colors py-1.5 px-3 rounded-lg hover:bg-slate-200/60 w-fit"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Leadership Grid</span>
-          </Link>
-        </div>
-      </section>
+      <PageHeader
+        title={leader.name}
+        subtitle={leader.role}
+        backTo="/about/leadership"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'About Us', href: '/about' },
+          { label: 'Leadership', href: '/about/leadership' },
+          { label: leader.name },
+        ]}
+      />
 
       {/* ================= HERO EXECUTIVE PROFILE SHOWCASE ================= */}
       <section className="py-12 sm:py-16 px-6 sm:px-8">

@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
-  ArrowLeft, 
   CheckCircle2, 
   Clock, 
   Calendar,
@@ -10,9 +9,9 @@ import {
   Zap, 
   Code2, 
   Rocket, 
-  ChevronRight,
   FolderGit2
 } from 'lucide-react';
+import PageHeader from './PageHeader';
 import { insightsArticles } from '../data/insightsArticles';
 import { getPillarBySlug, howSkyWebBuilds } from '../data/capabilityCatalog';
 
@@ -72,65 +71,22 @@ export default function CapabilityServiceDetail({ serviceData, onOpenModal }) {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       
-      {/* ================= 1. SERVICE HERO SECTION (BLACK BG & BLUE HEADLINE) ================= */}
-      <section className="bg-black text-white pt-24 md:pt-40 pb-14 md:pb-20 px-5 sm:px-8 border-b border-slate-800 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto relative z-10">
-          
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center flex-wrap gap-2 text-xs text-slate-400 font-medium">
-              <li>
-                <Link to="/" className="hover:text-blue-400 transition-colors">Home</Link>
-              </li>
-              <li><ChevronRight className="w-3.5 h-3.5 text-slate-600" /></li>
-              <li>
-                <Link to="/capabilities" className="hover:text-blue-400 transition-colors">Capabilities</Link>
-              </li>
-              <li><ChevronRight className="w-3.5 h-3.5 text-slate-600" /></li>
-              <li className="text-blue-300 font-bold truncate max-w-[280px] sm:max-w-none">
-                {serviceData.shortTitle || serviceData.title}
-              </li>
-            </ol>
-          </nav>
-
-          {/* Back Link */}
-          <div className="mb-6 flex justify-start">
-            <Link
-              to="/capabilities"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400 hover:text-blue-300 transition-colors group cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 transform group-hover:-translate-x-1 transition-transform" />
-              <span>Back to Capabilities</span>
-            </Link>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-blue-500 max-w-3xl leading-[1.15] mb-4 font-['DM_Sans']">
-            {serviceData.title}
-          </h1>
-
-          <p className="text-sm sm:text-base text-blue-100/90 max-w-2xl leading-relaxed mb-8 font-normal">
-            {serviceData.heroSubtitle}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenModal}
-              className="px-6 py-2.5 rounded-full bg-[#004AAD] hover:bg-[#003B8A] text-white text-sm font-bold transition-all flex items-center gap-2 cursor-pointer"
-            >
-              <span>Talk to an architect</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-
-            <a
-              href="#offerings"
-              className="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-sm font-bold transition-all"
-            >
-              View offerings
-            </a>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        title={serviceData.title}
+        subtitle={serviceData.heroSubtitle}
+        backTo="/capabilities"
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Capabilities', href: '/capabilities' },
+          { label: serviceData.shortTitle || serviceData.title },
+        ]}
+        primaryAction={
+          onOpenModal
+            ? { label: 'Talk to an architect', onClick: onOpenModal }
+            : undefined
+        }
+        secondaryAction={{ label: 'View offerings', href: '#offerings' }}
+      />
 
       {/* ================= 2. BUSINESS CHALLENGES & OPPORTUNITIES ================= */}
       {serviceData.businessChallenges && serviceData.businessChallenges.length > 0 && (
