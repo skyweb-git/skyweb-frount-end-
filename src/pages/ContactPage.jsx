@@ -4,20 +4,6 @@ import { Send, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 const LOCATIONS = [
   {
-    id: 'cape-town',
-    label: 'Cape Town',
-    mapTitle: 'SkyWeb Cape Town Hub',
-    mapEmbedUrl:
-      'https://maps.google.com/maps?q=Cape%20Town%2C%20South%20Africa&z=12&output=embed',
-    mapShareUrl:
-      'https://www.google.com/maps/search/?api=1&query=Cape%20Town%2C%20South%20Africa',
-    addressLines: ['Cape Town, Western Cape,', 'South Africa'],
-    hub: 'Cape Town Hub · EMEA & African Markets',
-    email: 'offical@skywebitsolutions.com',
-    phone: '+27 81 343 5207',
-    phoneHref: 'tel:+27813435207',
-  },
-  {
     id: 'hyderabad',
     label: 'Hyderabad',
     mapTitle: 'SkyWeb Hyderabad Core Hub — Cohort',
@@ -32,6 +18,20 @@ const LOCATIONS = [
     email: 'offical@skywebitsolutions.com',
     phone: '+91 9121428210',
     phoneHref: 'tel:+919121428210',
+  },
+  {
+    id: 'cape-town',
+    label: 'Cape Town',
+    mapTitle: 'SkyWeb Cape Town Hub',
+    mapEmbedUrl:
+      'https://maps.google.com/maps?q=Cape%20Town%2C%20South%20Africa&z=12&output=embed',
+    mapShareUrl:
+      'https://www.google.com/maps/search/?api=1&query=Cape%20Town%2C%20South%20Africa',
+    addressLines: ['Cape Town, Western Cape,', 'South Africa'],
+    hub: 'Cape Town Hub · EMEA & African Markets',
+    email: 'offical@skywebitsolutions.com',
+    phone: '+27 81 343 5207',
+    phoneHref: 'tel:+27813435207',
   },
 ];
 
