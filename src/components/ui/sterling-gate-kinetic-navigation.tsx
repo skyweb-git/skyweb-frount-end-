@@ -48,13 +48,17 @@ export function SterlingGateKineticNavigation({
   const isControlled = typeof open === "boolean";
   const isMenuOpen = isControlled ? open : internalOpen;
 
-  const setMenuOpen = (next: boolean) => {
-    if (!isControlled) setInternalOpen(next);
-    onOpenChange?.(next);
-  };
+  const setMenuOpen = React.useCallback(
+    (next: boolean) => {
+      if (!isControlled) setInternalOpen(next);
+      onOpenChange?.(next);
+    },
+    [isControlled, onOpenChange]
+  );
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const root = containerRef.current;
+    if (!root) return;
 
     try {
       if (!gsap.parseEase("main")) {
@@ -67,8 +71,8 @@ export function SterlingGateKineticNavigation({
     }
 
     const ctx = gsap.context(() => {
-      const menuItems = containerRef.current!.querySelectorAll(".menu-list-item[data-shape]");
-      const shapesContainer = containerRef.current!.querySelector(".ambient-background-shapes");
+      const menuItems = root.querySelectorAll(".menu-list-item[data-shape]");
+      const shapesContainer = root.querySelector(".ambient-background-shapes");
 
       menuItems.forEach((item) => {
         const shapeIndex = item.getAttribute("data-shape");
@@ -120,17 +124,15 @@ export function SterlingGateKineticNavigation({
           item.removeEventListener("mouseleave", onLeave);
         };
       });
-    }, containerRef);
+    }, root);
 
     return () => {
       ctx.revert();
-      if (containerRef.current) {
-        const items = containerRef.current.querySelectorAll(".menu-list-item[data-shape]");
-        items.forEach((item) => {
-          const el = item as HTMLElement & { _cleanup?: () => void };
-          el._cleanup?.();
-        });
-      }
+      const items = root.querySelectorAll(".menu-list-item[data-shape]");
+      items.forEach((item) => {
+        const el = item as HTMLElement & { _cleanup?: () => void };
+        el._cleanup?.();
+      });
     };
   }, []);
 
@@ -199,7 +201,7 @@ export function SterlingGateKineticNavigation({
     };
     window.addEventListener("keydown", handleEsc);
     return () => window.removeEventListener("keydown", handleEsc);
-  }, [isMenuOpen]);
+  }, [isMenuOpen, setMenuOpen]);
 
   useEffect(() => {
     if (!isMenuOpen) return undefined;
