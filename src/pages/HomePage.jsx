@@ -555,7 +555,6 @@ export default function HomePage({ onOpenModal }) {
                   badge={item.number || `0${idx + 1}`}
                   tags={item.highlights || []}
                   icon={IconComponent}
-                  monochrome
                   surface="#ffffff"
                   accent="#004AAD"
                   accentForeground="#ffffff"
