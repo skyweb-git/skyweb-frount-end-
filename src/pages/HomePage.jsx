@@ -125,30 +125,53 @@ export default function HomePage({ onOpenModal }) {
     const LOOP_END = 9.2;
 
     let animId;
+    let hasInitialSeek = false;
+
+    const seekToLoopStart = () => {
+      if (video.readyState < 1 || video.seeking) return false;
+      if (video.duration && video.duration <= LOOP_START) return false;
+      video.currentTime = LOOP_START;
+      return true;
+    };
+
     const checkLoop = () => {
-      if (video) {
-        if (video.currentTime >= LOOP_END || video.currentTime < LOOP_START - 0.3) {
-          video.currentTime = LOOP_START;
-          if (video.paused) {
-            video.play().catch(() => {});
+      if (video.readyState >= 2 && !video.seeking) {
+        if (!hasInitialSeek) {
+          if (video.currentTime < LOOP_START - 0.3 || video.currentTime >= LOOP_END) {
+            hasInitialSeek = seekToLoopStart();
+          } else {
+            hasInitialSeek = true;
           }
+        } else if (video.currentTime >= LOOP_END || video.currentTime < LOOP_START - 0.3) {
+          seekToLoopStart();
+        }
+        if (video.paused && video.readyState >= 3) {
+          video.play().catch(() => {});
         }
       }
       animId = requestAnimationFrame(checkLoop);
     };
 
     const handleLoadedMetadata = () => {
-      video.currentTime = LOOP_START;
-      video.play().catch(() => {});
+      if (!hasInitialSeek) {
+        hasInitialSeek = seekToLoopStart();
+      }
+    };
+
+    const handleCanPlay = () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
     };
 
     video.addEventListener('loadedmetadata', handleLoadedMetadata);
+    video.addEventListener('canplay', handleCanPlay);
 
     if (video.readyState >= 1) {
-      if (video.currentTime < LOOP_START || video.currentTime >= LOOP_END) {
-        video.currentTime = LOOP_START;
-      }
-      video.play().catch(() => {});
+      handleLoadedMetadata();
+    }
+    if (video.readyState >= 3) {
+      handleCanPlay();
     }
 
     animId = requestAnimationFrame(checkLoop);
@@ -156,6 +179,7 @@ export default function HomePage({ onOpenModal }) {
     return () => {
       cancelAnimationFrame(animId);
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      video.removeEventListener('canplay', handleCanPlay);
     };
   }, []);
 
@@ -206,17 +230,12 @@ export default function HomePage({ onOpenModal }) {
           {/* Right Column: Technology Illustration */}
           <div className="hero-illustration-col">
             <div className="hero-illustration-wrapper">
-              <video 
+              <video
                 ref={heroVideoRef}
-                autoPlay 
-                loop 
-                muted 
-                playsInline 
-                onTimeUpdate={(e) => {
-                  if (e.currentTarget.currentTime >= 9.2 || e.currentTarget.currentTime < 3.1) {
-                    e.currentTarget.currentTime = 3.4;
-                  }
-                }}
+                autoPlay
+                muted
+                playsInline
+                preload="auto"
                 poster="/assets/hero-poster.jpg"
                 className="hero-illustration-media"
                 aria-label="SkyWeb Technology Infrastructure and Ecosystem Illustration"

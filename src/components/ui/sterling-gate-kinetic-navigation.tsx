@@ -90,22 +90,28 @@ export function SterlingGateKineticNavigation({
           }
           shape.classList.add("active");
 
-          gsap.fromTo(
-            shapeEls,
-            { scale: 0.5, opacity: 0, rotate: -10 },
-            {
-              scale: 1,
-              opacity: 1,
-              rotate: 0,
-              duration: 0.6,
-              stagger: 0.08,
-              ease: "back.out(1.7)",
-              overwrite: "auto",
-            }
-          );
+          if (shapeEls.length) {
+            gsap.fromTo(
+              shapeEls,
+              { scale: 0.5, opacity: 0, rotate: -10 },
+              {
+                scale: 1,
+                opacity: 1,
+                rotate: 0,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: "back.out(1.7)",
+                overwrite: "auto",
+              }
+            );
+          }
         };
 
         const onLeave = () => {
+          if (!shapeEls.length) {
+            shape.classList.remove("active");
+            return;
+          }
           gsap.to(shapeEls, {
             scale: 0.8,
             opacity: 0,
@@ -153,25 +159,36 @@ export function SterlingGateKineticNavigation({
       const tl = gsap.timeline();
 
       if (isMenuOpen) {
-        if (navWrap) navWrap.setAttribute("data-nav", "open");
-
-        tl.set(navWrap, { display: "block" })
-          .set(menu, { xPercent: 0 }, "<")
-          .fromTo(menuButtonTexts, { yPercent: 0 }, { yPercent: -100, stagger: 0.2 })
-          .fromTo(menuButtonIcon, { rotate: 0 }, { rotate: 315 }, "<")
-          .fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1 }, "<")
-          .fromTo(
+        if (navWrap) {
+          navWrap.setAttribute("data-nav", "open");
+          tl.set(navWrap, { display: "block" });
+        }
+        if (menu) tl.set(menu, { xPercent: 0 }, "<");
+        if (menuButtonTexts?.length) {
+          tl.fromTo(menuButtonTexts, { yPercent: 0 }, { yPercent: -100, stagger: 0.2 });
+        }
+        if (menuButtonIcon) {
+          tl.fromTo(menuButtonIcon, { rotate: 0 }, { rotate: 315 }, "<");
+        }
+        if (overlay) {
+          tl.fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1 }, "<");
+        }
+        if (bgPanels.length) {
+          tl.fromTo(
             bgPanels,
             { xPercent: 101 },
             { xPercent: 0, stagger: 0.12, duration: 0.575 },
             "<"
-          )
-          .fromTo(
+          );
+        }
+        if (menuLinks.length) {
+          tl.fromTo(
             menuLinks,
             { yPercent: 140, rotate: 10 },
             { yPercent: 0, rotate: 0, stagger: 0.05 },
             "<+=0.35"
           );
+        }
 
         if (fadeTargets.length) {
           tl.fromTo(
@@ -184,11 +201,11 @@ export function SterlingGateKineticNavigation({
       } else {
         if (navWrap) navWrap.setAttribute("data-nav", "closed");
 
-        tl.to(overlay, { autoAlpha: 0 })
-          .to(menu, { xPercent: 120 }, "<")
-          .to(menuButtonTexts, { yPercent: 0 }, "<")
-          .to(menuButtonIcon, { rotate: 0 }, "<")
-          .set(navWrap, { display: "none" });
+        if (overlay) tl.to(overlay, { autoAlpha: 0 });
+        if (menu) tl.to(menu, { xPercent: 120 }, "<");
+        if (menuButtonTexts?.length) tl.to(menuButtonTexts, { yPercent: 0 }, "<");
+        if (menuButtonIcon) tl.to(menuButtonIcon, { rotate: 0 }, "<");
+        if (navWrap) tl.set(navWrap, { display: "none" });
       }
     }, containerRef);
 
