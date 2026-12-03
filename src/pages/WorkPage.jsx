@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
 import { ArrowUpRight, Layers, ShoppingBag, Palette } from 'lucide-react';
-import { projects } from '../data/siteData';
+import { getProjects } from '../services/api';
 
 export default function WorkPage({ onOpenModal }) {
+  const [projects, setProjects] = useState([]);
+
+  useEffect(() => {
+    getProjects().then((data) => {
+      if (data?.length) setProjects(data);
+    });
+  }, []);
   return (
     <div>
       <PageHeader

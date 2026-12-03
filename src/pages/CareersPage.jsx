@@ -1,51 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
 import { ArrowRight, MapPin, Briefcase, Zap, Award, HeartHandshake } from 'lucide-react';
-
-const openRoles = [
-  {
-    title: 'Principal Agentic AI Engineer',
-    department: 'AI',
-    location: 'Hyderabad / Hybrid',
-    type: 'Full-Time',
-    experience: '7+ years',
-    desc: 'Build agent workflows, tool-use systems, and evaluation loops for enterprise automation.',
-  },
-  {
-    title: 'Staff Distributed Systems Architect',
-    department: 'Cloud',
-    location: 'Hyderabad / Dubai / Remote',
-    type: 'Full-Time',
-    experience: '8+ years',
-    desc: 'Design reliable microservice platforms, event streams, and multi-region deployments.',
-  },
-  {
-    title: 'Senior Full-Stack Engineer',
-    department: 'Product',
-    location: 'Hyderabad',
-    type: 'Full-Time',
-    experience: '4+ years',
-    desc: 'Ship React/TypeScript products with clean APIs, strong UX, and solid test coverage.',
-  },
-  {
-    title: 'Lead Cloud Security Architect',
-    department: 'Security',
-    location: 'Dubai / Remote',
-    type: 'Full-Time',
-    experience: '6+ years',
-    desc: 'Harden cloud posture, IAM, and compliance pipelines across client environments.',
-  },
-  {
-    title: 'Principal Data Engineer',
-    department: 'Data',
-    location: 'Hyderabad',
-    type: 'Full-Time',
-    experience: '6+ years',
-    desc: 'Lead lakehouse and streaming architectures for analytics and operational insights.',
-  },
-];
+import { getCareers } from '../services/api';
 
 export default function CareersPage({ onOpenModal }) {
+  const [openRoles, setOpenRoles] = useState([]);
+
+  useEffect(() => {
+    getCareers().then((data) => {
+      if (data?.length) setOpenRoles(data);
+    });
+  }, []);
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <PageHeader

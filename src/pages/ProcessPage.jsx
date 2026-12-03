@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
 import { ArrowRight } from 'lucide-react';
-import { processSteps } from '../data/siteData';
+import { getProcessSteps } from '../services/api';
 
 export default function ProcessPage({ onOpenModal }) {
+  const [processSteps, setProcessSteps] = useState([]);
+
+  useEffect(() => {
+    getProcessSteps().then((data) => {
+      if (data?.length) setProcessSteps(data);
+    });
+  }, []);
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <PageHeader

@@ -2,10 +2,25 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Clock, Calendar, Search, ExternalLink } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { insightsArticles } from '../data/insightsArticles';
+import { getInsights } from '../services/api';
 
 export default function InsightsPage({ onOpenModal }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [insightsArticles, setInsightsArticles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [isOffline, setIsOffline] = useState(false);
+
+  useEffect(() => {
+    getInsights().then((data) => {
+      if (data && data.length > 0) {
+        setInsightsArticles(data);
+        setIsOffline(false);
+      } else {
+        setIsOffline(true);
+      }
+      setLoading(false);
+    });
+  }, []);
 
   useEffect(() => {
     document.title = "Engineering the Future of Business | SkyWeb Insights & News";
@@ -23,7 +38,7 @@ export default function InsightsPage({ onOpenModal }) {
 
   const newsArticles = useMemo(() => {
     return insightsArticles.filter((article) => article.isNews || article.category === 'News & Press');
-  }, []);
+  }, [insightsArticles]);
 
   const filteredArticles = useMemo(() => {
     return insightsArticles.filter((article) => {
@@ -36,7 +51,7 @@ export default function InsightsPage({ onOpenModal }) {
         (article.category && article.category.toLowerCase().includes(q))
       );
     });
-  }, [searchQuery]);
+  }, [searchQuery, insightsArticles]);
 
   const featuredArticle = insightsArticles[0]; // Flagship
 
@@ -69,6 +84,26 @@ export default function InsightsPage({ onOpenModal }) {
           </div>
         </div>
       </section>
+
+      {/* ================= BACKEND OFFLINE / LOADING NOTICES ================= */}
+      {isOffline && !insightsArticles.length && (
+        <div className="max-w-6xl mx-auto my-8 p-6 bg-amber-50 border border-amber-300 rounded-2xl text-amber-900 text-center">
+          <div className="font-bold text-lg mb-1">⚠️ Backend Server Offline</div>
+          <p className="text-sm text-amber-800">
+            Data is configured to load strictly from the backend API. Please start your backend server:
+          </p>
+          <code className="inline-block mt-3 px-4 py-2 bg-amber-100 rounded-lg text-xs font-mono font-semibold">
+            cd backend &amp;&amp; npm run dev
+          </code>
+        </div>
+      )}
+
+      {loading && !insightsArticles.length && (
+        <div className="max-w-6xl mx-auto py-16 text-center text-slate-400">
+          <div className="inline-block animate-spin w-8 h-8 border-4 border-[#004AAD] border-t-transparent rounded-full mb-3"></div>
+          <p className="text-sm">Fetching insights directly from backend API...</p>
+        </div>
+      )}
 
       {/* ================= DEDICATED NEWS & PRESS COVERAGE COLUMN / SECTION ================= */}
       {!searchQuery && (

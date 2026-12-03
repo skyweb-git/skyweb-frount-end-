@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { leadersDetailedData, allLeadersList } from '../data/leadersDetailedData';
+import { getLeaderById, getLeaders } from '../services/api';
 import { 
   Mail, 
   Award, 
@@ -39,10 +39,31 @@ export default function LeaderProfilePage({ onOpenModal }) {
   };
 
   const lookupId = aliasMap[id] || id;
-  const leader = leadersDetailedData[lookupId] || leadersDetailedData["mohammed-rabbani-pasha"];
+  const [leader, setLeader] = useState(null);
+  const [allLeaders, setAllLeaders] = useState([]);
+
+  useEffect(() => {
+    getLeaderById(lookupId).then((res) => {
+      if (res) setLeader(res);
+    });
+    getLeaders().then((res) => {
+      if (res?.allLeadersList?.length) setAllLeaders(res.allLeadersList);
+    });
+  }, [lookupId]);
+
+  if (!leader) {
+    return (
+      <div className="min-h-screen bg-[#f6f4ee] flex items-center justify-center py-24 text-slate-500 font-['DM_Sans']">
+        <div className="text-center">
+          <div className="inline-block animate-spin w-8 h-8 border-4 border-[#004AAD] border-t-transparent rounded-full mb-3"></div>
+          <p className="text-sm font-medium">Fetching leader profile from backend API...</p>
+        </div>
+      </div>
+    );
+  }
 
   // Filter other leaders to browse
-  const otherLeaders = allLeadersList.filter((l) => l.id !== leader.id);
+  const otherLeaders = allLeaders.filter((l) => l.id !== leader.id);
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-slate-900 font-['DM_Sans'] antialiased">

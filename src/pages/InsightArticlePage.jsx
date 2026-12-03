@@ -12,14 +12,23 @@ import {
   X
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { insightsArticles, insightArticleBySlug } from '../data/insightsArticles';
-import SubpageView from './SubpageView';
+import { getInsightBySlug, getInsights } from '../services/api';
 
 export default function InsightArticlePage({ onOpenModal }) {
   const { slug } = useParams();
-  const article = insightArticleBySlug[slug];
+  const [article, setArticle] = useState(null);
+  const [allArticles, setAllArticles] = useState([]);
   const [activeSection, setActiveSection] = useState(0);
   const [selectedClipping, setSelectedClipping] = useState(null);
+
+  useEffect(() => {
+    getInsightBySlug(slug).then((res) => {
+      if (res) setArticle(res);
+    });
+    getInsights().then((res) => {
+      if (res?.length) setAllArticles(res);
+    });
+  }, [slug]);
 
   // SEO & Head Metadata
   useEffect(() => {
@@ -63,16 +72,23 @@ export default function InsightArticlePage({ onOpenModal }) {
   }, [article, slug]);
 
   if (!article) {
-    return <SubpageView category="insights" onOpenModal={onOpenModal} />;
+    return (
+      <div className="min-h-screen bg-[#fafbfc] flex items-center justify-center py-24 text-slate-500 font-['DM_Sans']">
+        <div className="text-center">
+          <div className="inline-block animate-spin w-8 h-8 border-4 border-[#004AAD] border-t-transparent rounded-full mb-3"></div>
+          <p className="text-sm font-medium">Fetching article from backend API...</p>
+        </div>
+      </div>
+    );
   }
 
   // Calculate currentIndex, prev & next articles for navigation
-  const currentIndex = insightsArticles.findIndex((item) => item.slug === article.slug);
-  const prevArticle = currentIndex > 0 ? insightsArticles[currentIndex - 1] : null;
-  const nextArticle = currentIndex < insightsArticles.length - 1 ? insightsArticles[currentIndex + 1] : null;
+  const currentIndex = allArticles.findIndex((item) => item.slug === article.slug);
+  const prevArticle = currentIndex > 0 ? allArticles[currentIndex - 1] : null;
+  const nextArticle = currentIndex >= 0 && currentIndex < allArticles.length - 1 ? allArticles[currentIndex + 1] : null;
 
   // Filter 3 related articles
-  const relatedArticles = insightsArticles
+  const relatedArticles = allArticles
     .filter((item) => item.slug !== article.slug)
     .slice(0, 3);
 

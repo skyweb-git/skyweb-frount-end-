@@ -17,12 +17,7 @@ import {
   Calendar
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { insightsArticles } from '../data/insightsArticles';
-import {
-  capabilityPillars,
-  spotlightProducts,
-  howSkyWebBuilds,
-} from '../data/capabilityCatalog';
+import { getCapabilities, getInsights, getConfirmedProjects, getCapabilitiesTechStack, getBusinessValues } from '../services/api';
 
 const pillarIcons = {
   'application-services': Code2,
@@ -33,103 +28,39 @@ const pillarIcons = {
   'experience-services': Compass,
 };
 
-const confirmedProjects = [
-  {
-    title: "ArtArtist",
-    category: "Digital Platform",
-    tagline: "Creative & Artist Ecosystem Platform",
-    desc: "A comprehensive digital platform dedicated to artists, illustrators, and collectors, supporting portfolio showcases, creator discovery, and community interactions.",
-    impact: "Provides independent creators with structured digital portfolios and direct audience engagement channels."
-  },
-  {
-    title: "Master Brush",
-    category: "Digital Solutions",
-    tagline: "Creative-Business Tools & Resources",
-    desc: "A specialized platform engineered to deliver design toolkits, creative brush assets, and operational resources tailored for creative studios and digital artists.",
-    impact: "Streamlines creative asset delivery with fast web-based preview and frictionless asset downloads."
-  },
-  {
-    title: "Easy BG Remover",
-    category: "AI Product",
-    tagline: "Automated Image Background Removal",
-    desc: "A single-purpose AI-powered computer vision product automating precise image background removal with edge refinement for e-commerce vendors and creators.",
-    impact: "Automates repetitive visual asset extraction, processing product images with clean transparent backgrounds."
-  },
-  {
-    title: "Craft Hindustan",
-    category: "Digital Commerce",
-    tagline: "Artisan Brand & Commerce Platform",
-    desc: "A dedicated digital platform connecting regional Indian artisans with global buyers, featuring responsive catalog browsing, artisan attribution, and order pipelines.",
-    impact: "Empowers traditional craft communities with direct digital market access and reliable checkout workflows."
-  },
-  {
-    title: "Business Management Systems",
-    category: "Enterprise Systems",
-    tagline: "Sales Tracking & Operational Workflows",
-    desc: "Custom operational software suites consolidating sales pipeline tracking, customer management, inventory control, and multi-department task dispatch into unified dashboards.",
-    impact: "Replaces disconnected spreadsheets with centralized relational databases, role-based access, and real-time status visibility."
-  },
-  {
-    title: "AI Character & Automation Initiatives",
-    category: "Applied AI",
-    tagline: "Assistants & Interactive Avatars",
-    desc: "Specialized conversational assistants, intelligent workflow triggers, and interactive digital character experiences built for client platforms and consumer engagement.",
-    impact: "Enables 24/7 automated inquiry triage and engaging interactive experiences grounded in structured knowledge bases."
-  }
-];
-
-const technologyStack = [
-  {
-    group: "Frontend & Mobile",
-    technologies: ["React", "TypeScript", "Next.js", "React Native", "Tailwind CSS", "Redux / Zustand"],
-    useCase: "Modern responsive web applications, cross-platform mobile apps, and fluid enterprise administrative dashboards."
-  },
-  {
-    group: "Backend & APIs",
-    technologies: ["Node.js", "Express", "Python", "RESTful APIs", "GraphQL", "Microservices"],
-    useCase: "Scalable backend services, structured API contracts, webhook subsystems, and decoupled microservices."
-  },
-  {
-    group: "Cloud & DevOps",
-    technologies: ["AWS (EC2, S3, RDS, IAM)", "Docker", "NGINX", "Linux (Ubuntu/Debian)", "GitHub Actions"],
-    useCase: "Reliable cloud hosting, automated CI/CD deployment pipelines, reverse proxy routing, and zero-downtime releases."
-  },
-  {
-    group: "Databases & Storage",
-    technologies: ["PostgreSQL", "MongoDB", "MySQL", "Redis Caching", "Supabase"],
-    useCase: "Relational data modeling, ACID transaction safety, in-memory caching layers, and automated backup routines."
-  },
-  {
-    group: "AI & Intelligent Automation",
-    technologies: ["OpenAI API", "Claude API", "LangChain", "Tesseract OCR", "OpenCV", "Python FastAPI"],
-    useCase: "Context-aware conversational assistants, document OCR extraction, computer vision processing, and automated workflow triggers."
-  }
-];
-
-const businessValues = [
-  {
-    title: "Operational Efficiency",
-    icon: Zap,
-    desc: "Automating routine tasks, standardizing data flows, and eliminating manual spreadsheet tracking to save team hours and accelerate daily execution."
-  },
-  {
-    title: "System Reliability",
-    icon: ShieldCheck,
-    desc: "Engineering decoupled architectures, automated regression testing, and resilient cloud topologies that maintain stability through traffic fluctuations."
-  },
-  {
-    title: "Long-Term Maintainability",
-    icon: Code2,
-    desc: "Using strict type systems, clean directory conventions, standard open frameworks, and clear documentation to prevent technical debt and simplify maintenance."
-  },
-  {
-    title: "Scalable Digital Growth",
-    icon: Rocket,
-    desc: "Building systems on modular, horizontally expandable foundations so organizations can launch new features and onboard users without re-architecting."
-  }
-];
+const valIconMap = { Zap, ShieldCheck, Code2, Rocket };
 
 export default function CapabilitiesPage({ onOpenModal }) {
+  const [capabilityPillars, setCapabilityPillars] = React.useState([]);
+  const [spotlightProducts, setSpotlightProducts] = React.useState([]);
+  const [howSkyWebBuilds, setHowSkyWebBuilds] = React.useState([]);
+  const [insightsArticles, setInsightsArticles] = React.useState([]);
+  const [confirmedProjects, setConfirmedProjects] = React.useState([]);
+  const [technologyStack, setTechnologyStack] = React.useState([]);
+  const [businessValues, setBusinessValues] = React.useState([]);
+
+  useEffect(() => {
+    getCapabilities().then((data) => {
+      const pillars = data?.pillars || data?.capabilityPillars;
+      const products = data?.spotlight || data?.spotlightProducts;
+      const builds = data?.howWeBuild || data?.howSkyWebBuilds;
+      if (pillars?.length) setCapabilityPillars(pillars);
+      if (products?.length) setSpotlightProducts(products);
+      if (builds?.length) setHowSkyWebBuilds(builds);
+    });
+    getInsights().then((articles) => {
+      if (articles?.length) setInsightsArticles(articles);
+    });
+    getConfirmedProjects().then((projs) => {
+      if (projs?.length) setConfirmedProjects(projs);
+    });
+    getCapabilitiesTechStack().then((stack) => {
+      if (stack?.length) setTechnologyStack(stack);
+    });
+    getBusinessValues().then((vals) => {
+      if (vals?.length) setBusinessValues(vals);
+    });
+  }, []);
   useEffect(() => {
     document.title = "Enterprise Technology Capabilities & Services | SkyWeb IT Solutions";
     let metaDesc = document.querySelector('meta[name="description"]');
@@ -479,7 +410,7 @@ export default function CapabilitiesPage({ onOpenModal }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {businessValues.map((val, idx) => {
-              const Icon = val.icon;
+              const Icon = typeof val.icon === 'function' ? val.icon : (valIconMap[val.icon] || Zap);
               return (
                 <div
                   key={idx}

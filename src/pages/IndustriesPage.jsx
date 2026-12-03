@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import { getIndustrySectors } from '../services/api';
 import {
   ArrowRight,
   Radio,
@@ -19,122 +20,16 @@ import {
   Plane,
 } from 'lucide-react';
 
-const industrySectors = [
-  {
-    slug: 'banking-financial',
-    title: 'Banking & Financial Services',
-    icon: Landmark,
-    badge: 'BFSI',
-    desc: 'Payments, fraud defense, core banking APIs, and customer banking portals with compliance built in.',
-    metrics: 'Payment rails • Fraud scoring • KYC journeys',
-  },
-  {
-    slug: 'insurance',
-    title: 'Insurance & Insurtech',
-    icon: Shield,
-    badge: 'Insurtech',
-    desc: 'Claims intake, vision-assisted appraisal, policyholder portals, and controlled underwriting automation.',
-    metrics: 'Faster claims • Audit trails • Digital FNOL',
-  },
-  {
-    slug: 'communications',
-    title: 'Communications & Telecom',
-    icon: Radio,
-    badge: 'Telco',
-    desc: 'BSS/OSS modernization, self-serve care, order fulfillment, and partner APIs for digital telco products.',
-    metrics: 'Charging • Care portals • Ops visibility',
-  },
-  {
-    slug: 'healthcare-lifesciences',
-    title: 'Healthcare & Life Sciences',
-    icon: Stethoscope,
-    badge: 'HealthTech',
-    desc: 'Telehealth, interoperable records, scheduling, and patient portals designed for privacy and clinical pace.',
-    metrics: 'HIPAA-minded • FHIR paths • Care UX',
-  },
-  {
-    slug: 'manufacturing',
-    title: 'Smart Manufacturing',
-    icon: Factory,
-    badge: 'Industry 4.0',
-    desc: 'Plant dashboards, vision quality assist, machine telemetry, and supply collaboration for higher yield.',
-    metrics: 'OEE • QC assist • Traceability',
-  },
-  {
-    slug: 'retail-consumer',
-    title: 'Retail & Consumer Goods',
-    icon: ShoppingCart,
-    badge: 'Omnichannel',
-    desc: 'Headless commerce, checkout reliability, inventory truth, loyalty, and store associate tools.',
-    metrics: 'Campaign scale • OMS • Returns UX',
-  },
-  {
-    slug: 'energy-utilities',
-    title: 'Energy & Utilities',
-    icon: Zap,
-    badge: 'Utilities',
-    desc: 'Meter telemetry, outage consoles, predictive maintenance, and customer utility service portals.',
-    metrics: 'IoT ingest • Outage clarity • Field apps',
-  },
-  {
-    slug: 'oil-gas',
-    title: 'Oil & Gas',
-    icon: Fuel,
-    badge: 'Energy',
-    desc: 'Remote site monitoring, safety workflows, edge buffering, and incident evidence systems.',
-    metrics: 'Edge resilience • Safety • Telemetry',
-  },
-  {
-    slug: 'media-entertainment',
-    title: 'Media & Entertainment',
-    icon: Film,
-    badge: 'MediaTech',
-    desc: 'Streaming backends, live pipelines, catalogs, recommendations, and audience analytics.',
-    metrics: 'Peak scale • Entitlements • QoE',
-  },
-  {
-    slug: 'education',
-    title: 'Education & EdTech',
-    icon: GraduationCap,
-    badge: 'EduTech',
-    desc: 'LMS platforms, exam engines, adaptive practice, and student/faculty portals that hold under load.',
-    metrics: 'Exam-day scale • Adaptive learning',
-  },
-  {
-    slug: 'hi-tech',
-    title: 'Hi Tech & Semiconductor',
-    icon: Cpu,
-    badge: 'Technology',
-    desc: 'Developer platforms, firmware CI, release governance, and product observability for hardware-software teams.',
-    metrics: 'CI/CD • Dev portals • Verification',
-  },
-  {
-    slug: 'travel-logistics',
-    title: 'Travel & Logistics',
-    icon: Plane,
-    badge: 'Mobility',
-    desc: 'Booking engines, fleet tracking, route assist, warehouse tools, and exception management.',
-    metrics: 'Booking scale • Live track • Exceptions',
-  },
-  {
-    slug: 'private-equity',
-    title: 'Private Equity & M&A',
-    icon: Briefcase,
-    badge: 'Private Capital',
-    desc: 'Technical diligence, carve-out plans, portfolio modernization, and exit-ready documentation.',
-    metrics: 'Diligence • Carve-outs • Value create',
-  },
-  {
-    slug: 'professional-services',
-    title: 'Professional Services',
-    icon: Scale,
-    badge: 'Legal & Services',
-    desc: 'Contract assist, client vaults, matter operations, billing workflows, and knowledge search.',
-    metrics: 'Document assist • Secure portals',
-  },
-];
+const iconMap = { Landmark, Shield, Radio, Stethoscope, Factory, ShoppingCart, Zap, Film, GraduationCap, Cpu, Fuel, Briefcase, Scale, Plane };
 
 export default function IndustriesPage({ onOpenModal }) {
+  const [industrySectors, setIndustrySectors] = useState([]);
+
+  useEffect(() => {
+    getIndustrySectors().then((data) => {
+      if (data && data.length) setIndustrySectors(data);
+    });
+  }, []);
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <PageHeader
@@ -156,7 +51,7 @@ export default function IndustriesPage({ onOpenModal }) {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {industrySectors.map((ind) => {
-              const Icon = ind.icon;
+              const Icon = typeof ind.icon === "function" ? ind.icon : (iconMap[ind.icon] || Shield);
               return (
                 <div
                   key={ind.slug}

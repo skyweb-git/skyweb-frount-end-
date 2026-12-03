@@ -16,7 +16,7 @@ import {
   Mail
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { teamMembers } from '../data/siteData';
+import { getTeamMembers, getTestimonials } from '../services/api';
 import { ClientReviewsGrid } from '../components/ui/profile-card-testimonial-carousel';
 
 const LinkedInIcon = () => (
@@ -94,40 +94,18 @@ const hubSections = [
   }
 ];
 
-const featuredTestimonials = [
-  {
-    company: "MasterBrush Art Foundation",
-    imageUrl: "/assets/testimonials/card-1.png",
-    quote: "SkyWeb built our philanthropic archival and digital exhibition platform with exceptional UX, robust cloud backup systems, and seamless accessibility across devices."
-  },
-  {
-    company: "ArtArtist",
-    imageUrl: "/assets/testimonials/card-2.png",
-    quote: "SkyWeb architected a high-throughput digital gallery and creator marketplace that scaled past 250,000 active creators seamlessly with flawless uptime."
-  },
-  {
-    company: "The RA Group",
-    imageUrl: "/assets/testimonials/card-7.png",
-    quote: "Cosmetic chemist building The RA Group. Seen in Glamour, Elle, Grazia, Cosmopolitan, PopSugar and more — founder of Rare Aesthetics by Grace Ncubuka, with best-selling products across the USA."
-  },
-  {
-    company: "Value Laden",
-    imageUrl: "/assets/testimonials/card-3.png",
-    quote: "SkyWeb engineered our financial reporting engine and algorithmic advisory dashboard with unyielding accuracy, data privacy, and regulatory auditability."
-  },
-  {
-    company: "Akashya Labs and Tech",
-    imageUrl: "/assets/testimonials/card-4.png",
-    quote: "A brilliant, agile team. They built our next-generation mobile platform on time, with strict adherence to security protocols and zero launch-day defects."
-  },
-  {
-    company: "ServFex",
-    imageUrl: "/assets/testimonials/card-6.png",
-    quote: "The field service management engine and real-time dispatch APIs engineered by SkyWeb reduced technician turnaround times by 48% across thousands of service orders."
-  }
-];
-
 export default function AboutPage({ onOpenModal }) {
+  const [teamMembers, setTeamMembers] = React.useState([]);
+  const [featuredTestimonials, setFeaturedTestimonials] = React.useState([]);
+
+  React.useEffect(() => {
+    getTeamMembers().then((data) => {
+      if (data?.length) setTeamMembers(data);
+    });
+    getTestimonials().then((data) => {
+      if (data?.length) setFeaturedTestimonials(data);
+    });
+  }, []);
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans'] pb-24">
       <PageHeader

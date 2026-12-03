@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, ArrowLeft, Clock, Layers, ShoppingBag, Palette, Server, Code2, Cpu, Cloud, Smartphone, ShieldCheck } from 'lucide-react';
-import { insightsArticles } from '../data/insightsArticles';
-import { provisions, industries, whyPillars, projects } from '../data/siteData';
+import { getSiteData, getInsights, getMarkets, getLogos } from '../services/api';
 import TechStackShowcase from '../components/TechStackShowcase';
 import MethodologyProcessCards from '../components/MethodologyProcessCards';
 import TrustedByFlowShowcase from '../components/TrustedByFlowShowcase';
@@ -11,101 +10,46 @@ import { NotchedProjectCard } from '../components/ui/notched-project-card';
 
 const capabilityIcons = [Server, Code2, Cpu, Cloud, Smartphone, ShieldCheck];
 
-const latestThinkingCards = [
-  {
-    to: '/insights/ai-machine-learning',
-    image: '/assets/insights/1.png',
-    title: 'From AI Adoption to AI Advantage',
-    tall: true,
-  },
-  {
-    to: '/insights/software-engineering',
-    image: '/assets/insights/2.png',
-    title: 'Next-Gen AI Pipelines & Enterprise Foundation Models',
-  },
-  {
-    to: '/insights/business-technology',
-    image: '/assets/insights/3.png',
-    title: 'Open Banking at an Inflection Point: Why Banks Must Act Now',
-  },
-  {
-    to: '/insights/cloud-infrastructure',
-    image: '/assets/insights/4.png',
-    title: 'Security by Design: A GenAI Model for Trust and Growth',
-  },
-  {
-    to: '/insights/digital-platforms',
-    image: '/assets/insights/5.png',
-    title: 'Modern Omnichannel Infrastructure for Global Teams',
-  },
-  {
-    to: '/insights/technology-consulting',
-    image: '/assets/insights/6.png',
-    title: 'Agentic AI for Oil and Gas Upstream Operations',
-  },
-  {
-    to: '/insights/software-engineering',
-    image: '/assets/insights/7.png',
-    title: 'Autonomous Enterprise Platforms: Modular Architecture for Scale',
-    tall: true,
-  },
-];
 
-const globalServedMarkets = [
-  {
-    id: "south-africa",
-    location: "South Africa",
-    stats: "Cape Town Hub • Enterprise FinTech & Cloud Architecture",
-    imageUrl: "https://images.unsplash.com/photo-1576485290814-1c72aa4bbb8e?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "saudi-arabia",
-    location: "Saudi Arabia",
-    stats: "Riyadh & GCC • Vision 2030 Enterprise Modernization",
-    imageUrl: "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "uk",
-    location: "United Kingdom",
-    stats: "London Corridor • Cross-Border SaaS, AI & FinTech",
-    imageUrl: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "japan",
-    location: "Japan",
-    stats: "Tokyo Tech Hub • High-Concurrency Platforms & Systems",
-    imageUrl: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "india",
-    location: "India",
-    stats: "Hyderabad R&D Core • Elite IIT Engineering & AI Squads",
-    imageUrl: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: "uae",
-    location: "UAE (Dubai)",
-    stats: "Dubai DIFC • High-Throughput Cloud & Banking Infrastructure",
-    imageUrl: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
-  }
-];
-
-const trustedLogos = [
-  { name: "ArtArtist", src: "/assets/client-showcase/1.png" },
-  { name: "Sanghi City", src: "/assets/client-showcase/2.png" },
-  { name: "Ambhuja by Maytri", src: "/assets/client-showcase/3.png" },
-  { name: "MasterBrush Art Foundation", src: "/assets/client-showcase/4.png" },
-  { name: "ServFex", src: "/assets/client-showcase/5.png" },
-  { name: "Yash Education", src: "/assets/client-showcase/6.png" },
-  { name: "Easy BG Remover", src: "/assets/client-showcase/7.png" },
-  { name: "Swayamkrushi", src: "/assets/client-showcase/8.png" },
-  { name: "Value Laden", src: "/assets/client-showcase/9.png" },
-  { name: "Akashya Labs and Tech", src: "/assets/client-showcase/10.png" },
-  { name: "Edion Royal Guesthouse", src: "/assets/client-showcase/edion-royal-guesthouse.png" },
-  { name: "The RA Group", src: "/assets/client-showcase/ra-group.png" },
-];
 
 export default function HomePage({ onOpenModal }) {
+  const [provisions, setProvisions] = React.useState([]);
+  const [industries, setIndustries] = React.useState([]);
+  const [whyPillars, setWhyPillars] = React.useState([]);
+  const [projects, setProjects] = React.useState([]);
+  const [insightsArticles, setInsightsArticles] = React.useState([]);
+  const [globalServedMarkets, setGlobalServedMarkets] = React.useState([]);
+  const [trustedLogos, setTrustedLogos] = React.useState([]);
+
+  const latestThinkingCards = React.useMemo(() => {
+    return insightsArticles.slice(0, 7).map((a, i) => ({
+      to: `/insights/${a.slug}`,
+      image: a.image || `/assets/insights/${(i % 7) + 1}.png`,
+      title: a.title,
+      tall: i === 0 || i === 6,
+    }));
+  }, [insightsArticles]);
+
+  React.useEffect(() => {
+    getSiteData().then((data) => {
+      if (data) {
+        if (data.provisions?.length) setProvisions(data.provisions);
+        if (data.industries?.length) setIndustries(data.industries);
+        if (data.whyPillars?.length) setWhyPillars(data.whyPillars);
+        if (data.projects?.length) setProjects(data.projects);
+      }
+    });
+    getInsights().then((articles) => {
+      if (articles?.length) setInsightsArticles(articles);
+    });
+    getMarkets().then((m) => {
+      if (m?.length) setGlobalServedMarkets(m);
+    });
+    getLogos().then((l) => {
+      if (l?.length) setTrustedLogos(l);
+    });
+  }, []);
+
   const heroVideoRef = React.useRef(null);
   const marketsTrackRef = React.useRef(null);
   const marketsSectionRef = React.useRef(null);
@@ -341,74 +285,87 @@ export default function HomePage({ onOpenModal }) {
           </div>
 
           {/* Desktop: bento grid */}
-          <div className="hidden lg:grid grid-cols-3 gap-5 items-stretch">
-            <div className="flex flex-col gap-5">
-              <Link
-                to={latestThinkingCards[0].to}
-                className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[490px]"
-              >
-                <img src={latestThinkingCards[0].image} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-40% to-black/20" />
-                <div className="relative z-10 p-6 mt-auto">
-                  <h3 className="text-2xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[0].title}</h3>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
-                </div>
-              </Link>
-              <Link
-                to={latestThinkingCards[1].to}
-                className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[250px]"
-              >
-                <img src={latestThinkingCards[1].image} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-45% to-black/20" />
-                <div className="relative z-10 p-6 mt-auto">
-                  <h3 className="text-xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[1].title}</h3>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
-                </div>
-              </Link>
-            </div>
+          {latestThinkingCards.length > 0 && (
+            <div className="hidden lg:grid grid-cols-3 gap-5 items-stretch">
+              <div className="flex flex-col gap-5">
+                {latestThinkingCards[0] && (
+                  <Link
+                    to={latestThinkingCards[0].to}
+                    className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[490px]"
+                  >
+                    <img src={latestThinkingCards[0].image || ""} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-40% to-black/20" />
+                    <div className="relative z-10 p-6 mt-auto">
+                      <h3 className="text-2xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[0].title}</h3>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
+                    </div>
+                  </Link>
+                )}
+                {latestThinkingCards[1] && (
+                  <Link
+                    to={latestThinkingCards[1].to}
+                    className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[250px]"
+                  >
+                    <img src={latestThinkingCards[1].image || ""} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-45% to-black/20" />
+                    <div className="relative z-10 p-6 mt-auto">
+                      <h3 className="text-xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[1].title}</h3>
+                      <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
+                    </div>
+                  </Link>
+                )}
+              </div>
 
-            <div className="flex flex-col gap-5">
-              {[2, 3, 4].map((i) => (
-                <Link
-                  key={latestThinkingCards[i].title}
-                  to={latestThinkingCards[i].to}
-                  className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[233px]"
-                >
-                  <img src={latestThinkingCards[i].image} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 via-45% to-black/20" />
-                  <div className="relative z-10 p-6 mt-auto">
-                    <h3 className="text-xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[i].title}</h3>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+              <div className="flex flex-col gap-5">
+                {[2, 3, 4].filter((i) => latestThinkingCards[i]).map((i) => {
+                  const card = latestThinkingCards[i];
+                  return (
+                    <Link
+                      key={card.to || card.title || i}
+                      to={card.to}
+                      className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[233px]"
+                    >
+                      <img src={card.image || ""} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 via-45% to-black/20" />
+                      <div className="relative z-10 p-6 mt-auto">
+                        <h3 className="text-xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{card.title}</h3>
+                        <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
 
-            <div className="flex flex-col gap-5">
-              <Link
-                to={latestThinkingCards[5].to}
-                className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[250px]"
-              >
-                <img src={latestThinkingCards[5].image} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 via-45% to-black/20" />
-                <div className="relative z-10 p-6 mt-auto">
-                  <h3 className="text-xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[5].title}</h3>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
-                </div>
-              </Link>
-              <Link
-                to={latestThinkingCards[6].to}
-                className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[490px]"
-              >
-                <img src={latestThinkingCards[6].image} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-40% to-black/20" />
-                <div className="relative z-10 p-6 mt-auto">
-                  <h3 className="text-2xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[6].title}</h3>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
-                </div>
-              </Link>
+              <div className="flex flex-col gap-5">
+                {latestThinkingCards[5] && (
+                  <Link
+                    to={latestThinkingCards[5].to}
+                    className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[250px]"
+                  >
+                    <img src={latestThinkingCards[5].image || ""} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 via-45% to-black/20" />
+                    <div className="relative z-10 p-6 mt-auto">
+                      <h3 className="text-xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[5].title}</h3>
+                      <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
+                    </div>
+                  </Link>
+                )}
+                {latestThinkingCards[6] && (
+                  <Link
+                    to={latestThinkingCards[6].to}
+                    className="group relative overflow-hidden rounded-xl cursor-pointer border border-slate-200/80 bg-slate-950 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col justify-between h-[490px]"
+                  >
+                    <img src={latestThinkingCards[6].image || ""} alt="" className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-40% to-black/20" />
+                    <div className="relative z-10 p-6 mt-auto">
+                      <h3 className="text-2xl font-bold text-white leading-snug tracking-tight font-['DM_Sans'] group-hover:text-sky-300 transition-colors">{latestThinkingCards[6].title}</h3>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">Read More <ArrowRight className="h-4 w-4" /></span>
+                    </div>
+                  </Link>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Countries We Serve — slideshow on mobile + desktop */}
           <div

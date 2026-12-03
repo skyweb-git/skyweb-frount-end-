@@ -1,41 +1,18 @@
 import React, { useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import { Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { submitContactForm, getLocations } from '../services/api';
 
-const LOCATIONS = [
-  {
-    id: 'hyderabad',
-    label: 'Hyderabad',
-    mapTitle: 'SkyWeb Hyderabad Core Hub — Cohort',
-    mapEmbedUrl:
-      'https://maps.google.com/maps?q=Cohort%20Coworking%20Kondapur%20Hyderabad&z=16&output=embed',
-    mapShareUrl: 'https://share.google/eOzV5bz83sB9MPWcI',
-    addressLines: [
-      'Cohort, HITEC City, Madhapur,',
-      'Hyderabad, Telangana 500081, India',
-    ],
-    hub: 'Hyderabad Core Hub · Primary R&D Center (IIT Alumni)',
-    email: 'offical@skywebitsolutions.com',
-    phone: '+91 9121428210',
-    phoneHref: 'tel:+919121428210',
-  },
-  {
-    id: 'cape-town',
-    label: 'Cape Town',
-    mapTitle: 'SkyWeb Cape Town Hub',
-    mapEmbedUrl:
-      'https://maps.google.com/maps?q=Cape%20Town%2C%20South%20Africa&z=12&output=embed',
-    mapShareUrl:
-      'https://www.google.com/maps/search/?api=1&query=Cape%20Town%2C%20South%20Africa',
-    addressLines: ['Cape Town, Western Cape,', 'South Africa'],
-    hub: 'Cape Town Hub · EMEA & African Markets',
-    email: 'offical@skywebitsolutions.com',
-    phone: '+27 81 343 5207',
-    phoneHref: 'tel:+27813435207',
-  },
-];
 
 export default function ContactPage({ onOpenModal }) {
+  const [LOCATIONS, setLocations] = useState([]);
+
+  React.useEffect(() => {
+    getLocations().then((locs) => {
+      if (locs?.length) setLocations(locs);
+    });
+  }, []);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -46,8 +23,13 @@ export default function ContactPage({ onOpenModal }) {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      await submitContactForm(formData);
+    } catch (err) {
+      console.warn('Failed to submit contact to backend:', err);
+    }
     setIsSubmitted(true);
   };
 
@@ -154,7 +136,7 @@ export default function ContactPage({ onOpenModal }) {
                     </label>
                     <input
                       type="tel"
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="+91 00000 00000"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#004AAD] transition-all"

@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
-import { solutions } from '../data/siteData';
+import { getSolutions } from '../services/api';
 
 export default function SolutionsPage({ onOpenModal }) {
+  const [solutions, setSolutions] = useState([]);
+
+  useEffect(() => {
+    getSolutions().then((data) => {
+      if (data?.length) setSolutions(data);
+    });
+  }, []);
   return (
     <div>
       <PageHeader

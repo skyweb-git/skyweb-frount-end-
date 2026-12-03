@@ -12,19 +12,29 @@ import {
   FolderGit2
 } from 'lucide-react';
 import PageHeader from './PageHeader';
-import { insightsArticles } from '../data/insightsArticles';
-import { getPillarBySlug, howSkyWebBuilds } from '../data/capabilityCatalog';
+import { getInsights, getCapabilities } from '../services/api';
 
 export default function CapabilityServiceDetail({ serviceData, onOpenModal }) {
-  const catalogPillar = getPillarBySlug(serviceData.slug);
-  const offerings = (catalogPillar?.services || serviceData.offerings || []).map((item) => ({
+  const [insightsArticles, setInsightsArticles] = React.useState([]);
+  const [buildSteps, setBuildSteps] = React.useState([]);
+
+  useEffect(() => {
+    getInsights().then((data) => {
+      if (data?.length) setInsightsArticles(data);
+    });
+    getCapabilities().then((data) => {
+      if (data?.howWeBuild?.length) setBuildSteps(data.howWeBuild);
+      else if (data?.howSkyWebBuilds?.length) setBuildSteps(data.howSkyWebBuilds);
+    });
+  }, []);
+
+  const offerings = (serviceData?.offerings || []).map((item) => ({
     title: item.title,
     desc: item.desc,
     capabilities: item.capabilities || item.tech || [],
     implementation: item.implementation || null,
     tech: item.tech || null,
   }));
-  const buildSteps = howSkyWebBuilds;
   // Update document title and meta description dynamically
   useEffect(() => {
     const previousTitle = document.title;

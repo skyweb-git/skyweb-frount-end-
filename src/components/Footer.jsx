@@ -61,6 +61,8 @@ export default function Footer({ onOpenModal }) {
             <div className="footer-contact-details">
               <a href="mailto:offical@skywebitsolutions.com">offical@skywebitsolutions.com</a>
               <a href="tel:+919121428210">+91 9121428210</a>
+              <a href="tel:+918341339097">+91 83413 39097</a>
+              <a href="tel:+919912937061">+91 99129 37061</a>
               <span>Hyderabad, Telangana, India</span>
             </div>
           </div>

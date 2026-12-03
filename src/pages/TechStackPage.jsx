@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
-import { techCategories } from '../data/siteData';
+import { getTechCategories } from '../services/api';
 import TechStackShowcase from '../components/TechStackShowcase';
 
 export default function TechStackPage({ onOpenModal }) {
+  const [techCategories, setTechCategories] = useState([]);
+
+  useEffect(() => {
+    getTechCategories().then((data) => {
+      if (data?.length) setTechCategories(data);
+    });
+  }, []);
   return (
     <div>
       <PageHeader
@@ -28,7 +35,7 @@ export default function TechStackPage({ onOpenModal }) {
                     {cat.category}
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {cat.items.map((item, iIdx) => (
+                    {(cat.items || cat.technologies || []).map((item, iIdx) => (
                       <span
                         key={iIdx}
                         className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700"

@@ -1,33 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import OrbitingCirclesGlobeDemo, { TechSvgIcons } from './ui/orbiting-circles-02';
+import { getTechShowcase } from '../services/api';
 
 export const TechIcons = TechSvgIcons;
 
-export const technologiesData = [
-  { name: "MongoDB", category: "Databases", tag: "NoSQL Database", color: "#13AA52" },
-  { name: "Express.js", category: "Backend", tag: "Web Framework", color: "#0f172a" },
-  { name: "React", category: "Frontend", tag: "UI Library", color: "#61DAFB" },
-  { name: "Node.js", category: "Backend", tag: "JavaScript Runtime", color: "#339933" },
-  { name: "JavaScript", category: "Languages", tag: "ECMAScript Core", color: "#F7DF1E" },
-  { name: "TypeScript", category: "Languages", tag: "Static Typing", color: "#3178C6" },
-  { name: "React Native", category: "Frontend", tag: "Mobile Apps", color: "#004AAD" },
-  { name: "Python", category: "Languages", tag: "Core Language", color: "#3776AB" },
-  { name: "AI / ML", category: "AI & ML", tag: "Intelligent Systems", color: "#7C3AED" },
-  { name: "FastAPI", category: "Backend", tag: "Async APIs", color: "#009688" },
-  { name: "TensorFlow", category: "AI & ML", tag: "Deep Learning", color: "#FF6F00" },
-  { name: "PyTorch", category: "AI & ML", tag: "Neural Networks", color: "#EE4C2C" },
-  { name: "AWS", category: "Cloud & DevOps", tag: "Cloud Computing", color: "#FF9900" },
-  { name: "Firebase", category: "Backend", tag: "Backend as a Service", color: "#FFA000" },
-  { name: "Docker", category: "Cloud & DevOps", tag: "Containers", color: "#2496ED" },
-  { name: "Nginx", category: "Cloud & DevOps", tag: "Reverse Proxy", color: "#009639" },
-  { name: "Vercel", category: "Cloud & DevOps", tag: "Edge Deployments", color: "#000000" },
-  { name: "DigitalOcean", category: "Cloud & DevOps", tag: "Cloud Infrastructure", color: "#0080FF" },
-  { name: "Cloud Infrastructure", category: "Cloud & DevOps", tag: "Scalable Systems", color: "#004AAD" },
-  { name: "APIs", category: "Backend", tag: "REST & GraphQL", color: "#0284C7" }
-];
-
 export default function TechStackShowcase() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [technologiesData, setTechnologiesData] = useState([]);
+
+  useEffect(() => {
+    getTechShowcase().then((data) => {
+      if (data?.length) setTechnologiesData(data);
+    });
+  }, []);
 
   const categories = ["All", "Frontend", "Backend", "Languages", "AI & ML", "Cloud & DevOps", "Databases"];
 
@@ -44,9 +29,9 @@ export default function TechStackShowcase() {
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+              className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 ${
                 isActive
-                  ? "bg-[#004AAD] text-white shadow-sm ring-2 ring-[#004AAD]/20"
+                  ? "bg-[#004AAD] text-white shadow-sm"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
               }`}
             >
@@ -56,9 +41,9 @@ export default function TechStackShowcase() {
         })}
       </div>
 
-      {/* 3D Orbiting Sphere Centerpiece - Spacious, fully visible, never clipped */}
-      <div className="w-full relative flex items-center justify-center">
-        <OrbitingCirclesGlobeDemo activeCategory={activeFilter} />
+      {/* Center 3D Interactive Orbiting Globe & Circles */}
+      <div className="w-full flex items-center justify-center -mt-6">
+        <OrbitingCirclesGlobeDemo activeFilter={activeFilter} technologies={technologiesData} />
       </div>
     </div>
   );

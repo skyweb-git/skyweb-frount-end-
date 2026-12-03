@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
-import { subpagesData } from '../data/subpagesData';
-import { capabilitiesServicesData } from '../data/capabilitiesServicesData';
+import { getSubpageData } from '../services/api';
 import CapabilityServiceDetail from '../components/CapabilityServiceDetail';
 import LeadershipPage from './LeadershipPage';
 import { ClientReviewsGrid } from '../components/ui/profile-card-testimonial-carousel';
@@ -24,6 +23,36 @@ const LinkedInIcon = () => (
   </svg>
 );
 
+// Direct lookup or aliases
+const aliases = {
+  'industries/telecom': 'industries/communications',
+  'industries/retail': 'industries/retail-consumer',
+  'industries/healthcare-life-sciences': 'industries/healthcare-lifesciences',
+  'industries/public-sector': 'industries/education',
+  'industries/insurance-insurtech': 'industries/insurance',
+  'industries/insurtech': 'industries/insurance',
+  'industries/banking': 'industries/banking-financial',
+  'industries/fintech': 'industries/banking-financial',
+  'industries/energy': 'industries/energy-utilities',
+  'industries/healthcare': 'industries/healthcare-lifesciences',
+  'industries/travel': 'industries/travel-logistics',
+  'industries/logistics': 'industries/travel-logistics',
+  'industries/media': 'industries/media-entertainment',
+  'capabilities/scale-at-speed': 'capabilities/nano-profiles',
+  'capabilities/nano': 'capabilities/nano-profiles',
+  'capabilities/artcoin': 'capabilities/art-coin',
+  'capabilities/ai-delivered-right': 'about/ai-delivered-right',
+  'capabilities/agentic-modernization': 'capabilities/agentic-development',
+  'capabilities/digital-enterprise-apps': 'capabilities/digital-enterprise-applications',
+  'capabilities/global-capability-centers': 'capabilities/gcc',
+  'about/foundation': 'about/citizenship',
+  'about/educational-institutions': 'about/citizenship',
+  'about/social-responsibility': 'about/citizenship',
+  'insights/research-reports': 'insights/analyst-insights',
+  'insights/tech-talks': 'insights/views',
+  'insights/news-press': 'insights/news',
+};
+
 export default function SubpageView({ category: propCategory, onOpenModal }) {
   const { slug } = useParams();
   const location = useLocation();
@@ -32,88 +61,44 @@ export default function SubpageView({ category: propCategory, onOpenModal }) {
   const pathParts = location.pathname.split('/').filter(Boolean);
   const category = propCategory || pathParts[0] || 'capabilities';
   const currentKey = `${category}/${slug}`;
+  const lookupKey = aliases[currentKey] || currentKey;
+
+  const [pageData, setPageData] = useState(null);
+
+  useEffect(() => {
+    getSubpageData(lookupKey).then((data) => {
+      if (data) setPageData(data);
+    });
+  }, [lookupKey]);
 
   // If this is the leadership page, render the bespoke Tech Mahindra style leadership template
   if (slug === 'leadership' || currentKey === 'about/leadership') {
     return <LeadershipPage onOpenModal={onOpenModal} />;
   }
 
-  // If this is one of our 6 enterprise capability services, render the comprehensive enterprise template
-  if (category === 'capabilities' && capabilitiesServicesData[slug]) {
+  if (!pageData) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center py-24 text-slate-500 font-['DM_Sans']">
+        <div className="text-center">
+          <div className="inline-block animate-spin w-8 h-8 border-4 border-[#004AAD] border-t-transparent rounded-full mb-3"></div>
+          <p className="text-sm font-medium">Fetching content from backend API...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // If this is one of our enterprise capability services, render the comprehensive enterprise template
+  if (category === 'capabilities' && (pageData.businessChallenges || pageData.offerings)) {
     return (
       <CapabilityServiceDetail 
-        serviceData={capabilitiesServicesData[slug]} 
+        serviceData={pageData} 
         onOpenModal={onOpenModal} 
       />
     );
   }
 
-  // Direct lookup or aliases
-  const aliases = {
-    'industries/telecom': 'industries/communications',
-    'industries/retail': 'industries/retail-consumer',
-    'industries/healthcare-life-sciences': 'industries/healthcare-lifesciences',
-    'industries/public-sector': 'industries/education',
-    'industries/insurance-insurtech': 'industries/insurance',
-    'industries/insurtech': 'industries/insurance',
-    'industries/banking': 'industries/banking-financial',
-    'industries/fintech': 'industries/banking-financial',
-    'industries/energy': 'industries/energy-utilities',
-    'industries/healthcare': 'industries/healthcare-lifesciences',
-    'industries/travel': 'industries/travel-logistics',
-    'industries/logistics': 'industries/travel-logistics',
-    'industries/media': 'industries/media-entertainment',
-    'capabilities/scale-at-speed': 'capabilities/nano-profiles',
-    'capabilities/nano': 'capabilities/nano-profiles',
-    'capabilities/artcoin': 'capabilities/art-coin',
-    'capabilities/ai-delivered-right': 'about/ai-delivered-right',
-    'capabilities/agentic-modernization': 'capabilities/agentic-development',
-    'capabilities/digital-enterprise-apps': 'capabilities/digital-enterprise-applications',
-    'capabilities/global-capability-centers': 'capabilities/gcc',
-    'about/foundation': 'about/citizenship',
-    'about/educational-institutions': 'about/citizenship',
-    'about/social-responsibility': 'about/citizenship',
-    'insights/research-reports': 'insights/analyst-insights',
-    'insights/tech-talks': 'insights/views',
-    'insights/news-press': 'insights/news',
-  };
-
-  const lookupKey = aliases[currentKey] || currentKey;
-  const pageData = subpagesData[lookupKey] || {
-    category: category.charAt(0).toUpperCase() + category.slice(1),
-    categoryHref: `/${category}`,
-    badge: 'Enterprise Capability',
-    title: slug
-      ? slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
-      : 'Engineering Overview',
-    subtitle: 'Enterprise-grade architecture, scalable cloud infrastructure, and mission-critical deployment engineered for global velocity.',
-    description: 'SkyWeb deploys specialized squads of senior engineers, researchers, and systems architects to deliver robust, high-availability solutions built on zero-trust and modern computational paradigms.',
-    highlights: [
-      { metric: '99.99%', label: 'Guaranteed Availability SLA' },
-      { metric: '10x', label: 'Faster Enterprise Delivery' },
-      { metric: '100%', label: 'Zero-Trust Architecture' },
-      { metric: '24/7', label: 'Continuous Squad Oversight' }
-    ],
-    pillars: [
-      { title: 'Architectural Excellence', desc: 'Rigorous engineering standards with clean codebases, automated validation, and resilient fault isolation.' },
-      { title: 'Enterprise Scalability', desc: 'Elastic compute orchestration and microservices capable of processing millions of concurrent transactions with sub-millisecond latencies.' },
-      { title: 'Security & Compliance', desc: 'Built-in SOC2 Type II, ISO 27001, and GDPR compliance embedded directly into deployment pipelines.' }
-    ]
-  };
-
-  // Find related sibling pages in the same category
-  const siblingPages = Object.keys(subpagesData)
-    .filter(k => k.startsWith(`${category}/`) && k !== lookupKey && k !== currentKey)
-    .slice(0, 4)
-    .map(k => {
-      const page = subpagesData[k];
-      const sSlug = k.split('/')[1];
-      return {
-        title: page.title,
-        href: `/${category}/${sSlug}`,
-        badge: page.badge || page.category
-      };
-    });
+  // Related sibling pages if provided by backend
+  const siblingPages = pageData.siblingPages || [];
 
   const categoryName = pageData.category || (category.charAt(0).toUpperCase() + category.slice(1));
   const categoryHref = pageData.categoryHref || `/${category}`;

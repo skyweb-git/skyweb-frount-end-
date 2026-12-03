@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
-import { provisions } from '../data/siteData';
+import { getServices } from '../services/api';
 
 export default function ServicesPage({ onOpenModal }) {
+  const [provisions, setProvisions] = useState([]);
+
+  useEffect(() => {
+    getServices().then((data) => {
+      if (data?.length) setProvisions(data);
+    });
+  }, []);
   return (
     <div>
       <PageHeader
