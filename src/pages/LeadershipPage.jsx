@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { getLeaders } from '../services/api';
 
 const LinkedInIcon = () => (
@@ -54,6 +55,16 @@ export default function LeadershipPage({ onOpenModal }) {
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-slate-900 font-['DM_Sans']">
+      <SEO
+        title="Executive Leadership & Board of Directors"
+        description="Meet the founders, directors, and engineering executives leading SkyWeb IT Solutions across India and international markets."
+        keywords="SkyWeb Leadership, Mohammed Rabbani Pasha, Tudigonda Vamshi, Arpan Varma, Nimmalapudi Vikhyath, Executive Team"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'About Us', url: '/about' },
+          { name: 'Leadership', url: '/about/leadership' },
+        ]}
+      />
       <PageHeader
         title="Leadership"
         subtitle="Executive stewardship and the engineering leaders building SkyWeb."

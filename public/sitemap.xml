@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Core Pages -->
+  <url><loc>https://skywebitsolutions.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://skywebitsolutions.com/about</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/careers</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/services</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/solutions</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/process</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/tech-stack</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/work</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Leadership Profiles -->
+  <url><loc>https://skywebitsolutions.com/about/leadership/mohammed-rabbani-pasha</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership/tudigonda-vamshi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership/arpan-varma</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership/nimmalapudi-vikhyath</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership/uday-kumar-sangisetti</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership/muskaan-fathima</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership/ch-kalyan</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/about/leadership/ian-tapiwa-chenjerai</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Insights & Press Articles -->
+  <url><loc>https://skywebitsolutions.com/insights/software-engineering</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/ai-machine-learning</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/cloud-infrastructure</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/digital-platforms</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/business-technology</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/technology-consulting</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/codestars-2k26-national-hackathon-hyderabad</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/audisankara-university-codesprint-2026-hackathon</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/designathon-2026-hyderabad-uiux-hackathon-workshop</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/insights/swayamkrushi-website-launch-coral-jubilee-the-hindu</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Capabilities -->
+  <url><loc>https://skywebitsolutions.com/capabilities/application-services</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/artificial-intelligence</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/cloud-infrastructure</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/products-platforms</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/business-technology</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/experience-services</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/agentic-development</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/intelligent-automation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/cyber-security</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/capabilities/data-analytics</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Industries -->
+  <url><loc>https://skywebitsolutions.com/industries/banking-financial</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries/healthcare-lifesciences</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries/retail-consumer</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries/manufacturing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries/communications</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries/education</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries/insurance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skywebitsolutions.com/industries/travel-logistics</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

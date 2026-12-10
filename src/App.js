@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import './App.css';
 
 // Components
@@ -34,7 +35,8 @@ function App() {
   };
 
   return (
-    <Router>
+    <HelmetProvider>
+      <Router>
       <ScrollToTop />
       <div className="app-container min-h-screen flex flex-col justify-between">
         <Navbar onOpenModal={handleOpenModal} />
@@ -76,7 +78,8 @@ function App() {
 
         <Footer onOpenModal={handleOpenModal} />
       </div>
-    </Router>
+      </Router>
+    </HelmetProvider>
   );
 }
 

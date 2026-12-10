@@ -16,6 +16,7 @@ import {
   Mail
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
@@ -87,24 +88,53 @@ export default function SubpageView({ category: propCategory, onOpenModal }) {
     );
   }
 
+  const categoryName = pageData.category || (category.charAt(0).toUpperCase() + category.slice(1));
+  const categoryHref = pageData.categoryHref || `/${category}`;
+  const seoTitle = pageData.seoTitle || pageData.title || `${categoryName} — ${slug}`;
+  const seoDescription = pageData.metaDescription || pageData.description || pageData.subtitle || pageData.heroSubtitle;
+  const seoBreadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: categoryName, url: categoryHref },
+    { name: pageData.badge || pageData.title || slug },
+  ];
+
   // If this is one of our enterprise capability services, render the comprehensive enterprise template
   if (category === 'capabilities' && (pageData.businessChallenges || pageData.offerings)) {
     return (
-      <CapabilityServiceDetail 
-        serviceData={pageData} 
-        onOpenModal={onOpenModal} 
-      />
+      <>
+        <SEO
+          title={seoTitle}
+          description={seoDescription}
+          breadcrumbs={seoBreadcrumbs}
+          schema={{
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: pageData.title,
+            description: seoDescription,
+            provider: {
+              '@type': 'Organization',
+              name: 'SkyWeb IT Solutions Pvt. Ltd.',
+            },
+          }}
+        />
+        <CapabilityServiceDetail 
+          serviceData={pageData} 
+          onOpenModal={onOpenModal} 
+        />
+      </>
     );
   }
 
   // Related sibling pages if provided by backend
   const siblingPages = pageData.siblingPages || [];
 
-  const categoryName = pageData.category || (category.charAt(0).toUpperCase() + category.slice(1));
-  const categoryHref = pageData.categoryHref || `/${category}`;
-
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans'] pb-24">
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
+        breadcrumbs={seoBreadcrumbs}
+      />
       <PageHeader
         title={pageData.title}
         subtitle={pageData.description || pageData.subtitle}

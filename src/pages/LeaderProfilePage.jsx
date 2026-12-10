@@ -14,6 +14,7 @@ import {
   MapPin
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
@@ -67,6 +68,32 @@ export default function LeaderProfilePage({ onOpenModal }) {
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-slate-900 font-['DM_Sans'] antialiased">
+      <SEO
+        title={`${leader.name} — ${leader.role}`}
+        description={leader.bio || leader.summary || leader.headline || `${leader.name}, ${leader.role} at SkyWeb IT Solutions Pvt. Ltd.`}
+        image={leader.image}
+        type="profile"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'About Us', url: '/about' },
+          { name: 'Leadership', url: '/about/leadership' },
+          { name: leader.name },
+        ]}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: leader.name,
+          jobTitle: leader.role,
+          description: leader.bio || leader.summary || leader.headline,
+          image: leader.image,
+          email: leader.email ? `mailto:${leader.email}` : undefined,
+          sameAs: [leader.linkedin, leader.twitter].filter(Boolean),
+          worksFor: {
+            '@type': 'Organization',
+            name: leader.company || 'SkyWeb IT Solutions Pvt. Ltd.',
+          },
+        }}
+      />
       
       <PageHeader
         title={leader.name}

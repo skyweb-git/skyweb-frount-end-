@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Clock, Calendar, Search, ExternalLink } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { getInsights } from '../services/api';
 
 export default function InsightsPage({ onOpenModal }) {
@@ -20,20 +21,6 @@ export default function InsightsPage({ onOpenModal }) {
       }
       setLoading(false);
     });
-  }, []);
-
-  useEffect(() => {
-    document.title = "Engineering the Future of Business | SkyWeb Insights & News";
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Explore technology insights, engineering perspectives, digital transformation strategies, and official press coverage from SkyWeb IT Solutions Pvt. Ltd.'
-    );
   }, []);
 
   const newsArticles = useMemo(() => {
@@ -57,6 +44,15 @@ export default function InsightsPage({ onOpenModal }) {
 
   return (
     <div className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans']">
+      <SEO
+        title="Insights & News — Engineering Perspectives & Press"
+        description="Explore technology insights, engineering perspectives, digital transformation strategies, and official press coverage from SkyWeb IT Solutions Pvt. Ltd."
+        keywords="SkyWeb Insights, Engineering Blog, AI Transformation Papers, Tech News & Press"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Insights', url: '/insights' },
+        ]}
+      />
       <PageHeader
         title="Insights & News"
         subtitle="Engineering notes, press coverage, and practical perspectives from SkyWeb."

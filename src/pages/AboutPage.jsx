@@ -16,6 +16,7 @@ import {
   Mail
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SEO, { ORGANIZATION_SCHEMA } from '../components/SEO';
 import { getTeamMembers, getTestimonials } from '../services/api';
 import { ClientReviewsGrid } from '../components/ui/profile-card-testimonial-carousel';
 
@@ -108,6 +109,16 @@ export default function AboutPage({ onOpenModal }) {
   }, []);
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans'] pb-24">
+      <SEO
+        title="About Us — Engineering, Leadership & Global Delivery"
+        description="Meet SkyWeb IT Solutions' leadership and engineering teams across Hyderabad, Dubai, and Cape Town building enterprise software, AI, and cloud platforms."
+        keywords="About SkyWeb IT Solutions, SkyWeb Leadership, Hyderabad Engineering Team, Enterprise AI & Cloud Company"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'About Us', url: '/about' },
+        ]}
+        schema={ORGANIZATION_SCHEMA}
+      />
       <PageHeader
         title="Software. AI. Cloud."
         subtitle="Explore SkyWeb — our people, leadership, and how we build."

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { getSolutions } from '../services/api';
 
 export default function SolutionsPage({ onOpenModal }) {
@@ -12,6 +13,14 @@ export default function SolutionsPage({ onOpenModal }) {
   }, []);
   return (
     <div>
+      <SEO
+        title="Enterprise Technology Solutions"
+        description="End-to-end software, AI, and cloud solutions designed for business operations, digital products, and scalable enterprise growth."
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Solutions', url: '/solutions' },
+        ]}
+      />
       <PageHeader
         title="Solutions"
         subtitle="End-to-end technology for operations, products, and growth — without the fluff."

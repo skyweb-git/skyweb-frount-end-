@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { ArrowRight } from 'lucide-react';
 import { getProcessSteps } from '../services/api';
 
@@ -13,6 +14,14 @@ export default function ProcessPage({ onOpenModal }) {
   }, []);
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
+      <SEO
+        title="Engineering Delivery Process — Discovery to Production"
+        description="A structured engineering delivery path from technical discovery and architecture design to production deployment and SLA support."
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Process', url: '/process' },
+        ]}
+      />
       <PageHeader
         title="How We Work"
         subtitle="A clear path from discovery to production — less rework, more predictable delivery."

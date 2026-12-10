@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { ArrowUpRight, Layers, ShoppingBag, Palette } from 'lucide-react';
 import { getProjects } from '../services/api';
 
@@ -13,6 +14,14 @@ export default function WorkPage({ onOpenModal }) {
   }, []);
   return (
     <div>
+      <SEO
+        title="Our Work — Case Studies & Delivered Enterprise Platforms"
+        description="Products, AI platforms, e-commerce systems, and enterprise software delivered by SkyWeb IT Solutions across global markets."
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Work', url: '/work' },
+        ]}
+      />
       <PageHeader
         title="Our Work"
         subtitle="Products, platforms, and systems we have delivered for clients across markets."

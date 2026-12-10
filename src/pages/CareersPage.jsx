@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { ArrowRight, MapPin, Briefcase, Zap, Award, HeartHandshake } from 'lucide-react';
 import { getCareers } from '../services/api';
 
@@ -13,6 +14,15 @@ export default function CareersPage({ onOpenModal }) {
   }, []);
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
+      <SEO
+        title="Careers — Software, AI & Cloud Engineering Roles"
+        description="Join SkyWeb IT Solutions. Work on high-ownership enterprise software, AI agent systems, and cloud infrastructure with engineering teams in Hyderabad and globally."
+        keywords="SkyWeb Careers, Software Engineer Jobs Hyderabad, AI Engineer Jobs, Full-Stack Developer Openings"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Careers', url: '/careers' },
+        ]}
+      />
       <PageHeader
         title="Careers at SkyWeb"
         subtitle="Build real systems with engineers who care about clarity, quality, and ownership."

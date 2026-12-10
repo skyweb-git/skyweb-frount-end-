@@ -17,6 +17,7 @@ import {
   Calendar
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { getCapabilities, getInsights, getConfirmedProjects, getCapabilitiesTechStack, getBusinessValues } from '../services/api';
 
 const pillarIcons = {
@@ -62,14 +63,6 @@ export default function CapabilitiesPage({ onOpenModal }) {
     });
   }, []);
   useEffect(() => {
-    document.title = "Enterprise Technology Capabilities & Services | SkyWeb IT Solutions";
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Explore SkyWeb IT Solutions enterprise capabilities: Software Engineering, Applied AI, Cloud & Infrastructure, Digital Platforms, Business Technology, and UI/UX.'
-      );
-    }
     window.scrollTo(0, 0);
   }, []);
 
@@ -78,6 +71,15 @@ export default function CapabilitiesPage({ onOpenModal }) {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
+      <SEO
+        title="Enterprise Technology Capabilities & Services"
+        description="Explore SkyWeb IT Solutions enterprise capabilities: Software Engineering, Applied AI, Cloud & Infrastructure, Digital Platforms, Business Technology, and UI/UX."
+        keywords="Software Engineering, Applied AI, Cloud Infrastructure, Digital Platforms, Business Technology, Experience Services, SkyWeb Capabilities"
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Capabilities', url: '/capabilities' },
+        ]}
+      />
       
       <PageHeader
         title="Capabilities"

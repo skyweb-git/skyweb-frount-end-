@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { getTechCategories } from '../services/api';
 import TechStackShowcase from '../components/TechStackShowcase';
 
@@ -13,6 +14,14 @@ export default function TechStackPage({ onOpenModal }) {
   }, []);
   return (
     <div>
+      <SEO
+        title="Technology Stack — Cloud, AI, Frontend & Backend Frameworks"
+        description="Explore the frameworks, cloud infrastructure, databases, and AI toolchains SkyWeb IT Solutions uses to ship resilient enterprise platforms."
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Tech Stack', url: '/tech-stack' },
+        ]}
+      />
       <PageHeader
         title="Tech Stack"
         subtitle="Frameworks, cloud, databases, and AI toolchains we use to ship reliable systems."

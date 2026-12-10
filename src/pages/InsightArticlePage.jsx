@@ -12,6 +12,7 @@ import {
   X
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import SEO from '../components/SEO';
 import { getInsightBySlug, getInsights } from '../services/api';
 
 export default function InsightArticlePage({ onOpenModal }) {
@@ -30,46 +31,9 @@ export default function InsightArticlePage({ onOpenModal }) {
     });
   }, [slug]);
 
-  // SEO & Head Metadata
   useEffect(() => {
-    if (!article) return undefined;
-
-    const previousTitle = document.title;
-    document.title = `${article.seoTitle || article.title} | SkyWeb Insights`;
-
-    let descriptionTag = document.querySelector('meta[name="description"]');
-    const createdDescriptionTag = !descriptionTag;
-    if (!descriptionTag) {
-      descriptionTag = document.createElement('meta');
-      descriptionTag.setAttribute('name', 'description');
-      document.head.appendChild(descriptionTag);
-    }
-    const previousDescription = descriptionTag.getAttribute('content');
-    descriptionTag.setAttribute('content', article.metaDescription || article.description);
-
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
-    const createdCanonicalTag = !canonicalTag;
-    if (!canonicalTag) {
-      canonicalTag = document.createElement('link');
-      canonicalTag.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalTag);
-    }
-    const previousCanonical = canonicalTag.getAttribute('href');
-    canonicalTag.setAttribute('href', article.canonicalUrl || `${window.location.origin}/insights/${article.slug}`);
-
-    // Scroll to top on slug change
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    return () => {
-      document.title = previousTitle;
-      if (previousDescription === null) descriptionTag.removeAttribute('content');
-      else descriptionTag.setAttribute('content', previousDescription);
-      if (createdDescriptionTag) descriptionTag.remove();
-      if (previousCanonical === null) canonicalTag.removeAttribute('href');
-      else canonicalTag.setAttribute('href', previousCanonical);
-      if (createdCanonicalTag) canonicalTag.remove();
-    };
-  }, [article, slug]);
+  }, [slug]);
 
   if (!article) {
     return (
@@ -94,6 +58,36 @@ export default function InsightArticlePage({ onOpenModal }) {
 
   return (
     <main className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans'] pb-20">
+      <SEO
+        title={article.seoTitle || article.title}
+        description={article.metaDescription || article.description || article.excerpt}
+        canonical={article.canonicalUrl}
+        image={article.image}
+        type="article"
+        publishedTime={article.date}
+        author={article.author?.name || 'SkyWeb Engineering'}
+        breadcrumbs={[
+          { name: 'Home', url: '/' },
+          { name: 'Insights', url: '/insights' },
+          { name: article.title },
+        ]}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: article.seoTitle || article.title,
+          description: article.metaDescription || article.description || article.excerpt,
+          image: article.image,
+          datePublished: article.date,
+          author: {
+            '@type': 'Person',
+            name: article.author?.name || 'SkyWeb Editorial',
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'SkyWeb IT Solutions Pvt. Ltd.',
+          },
+        }}
+      />
       <PageHeader
         title={article.title}
         subtitle={article.description}
