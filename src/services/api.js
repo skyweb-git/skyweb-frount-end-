@@ -4,9 +4,17 @@
  * NO static / hardcoded fallbacks are used.
  */
 
+const isLocalhostOrigin =
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
 function normalizeApiBase(rawUrl) {
-  const cleaned = (rawUrl || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
-  if (!cleaned) return 'http://localhost:5000/api';
+  const defaultBase = isLocalhostOrigin ? 'http://localhost:5000/api' : '/api';
+  const cleaned = (rawUrl || defaultBase).trim().replace(/\/+$/, '');
+  if (!cleaned) return defaultBase;
+  if (!isLocalhostOrigin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(cleaned)) {
+    return '/api';
+  }
   return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
 }
 
@@ -14,7 +22,7 @@ const API_BASE = normalizeApiBase(process.env.REACT_APP_API_URL);
 
 async function request(endpoint, options = {}) {
   const urls = [API_BASE];
-  if (API_BASE.includes(':5000')) {
+  if (isLocalhostOrigin && API_BASE.includes(':5000')) {
     urls.push(API_BASE.replace(':5000', ':5001'));
   }
 
