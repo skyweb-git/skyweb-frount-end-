@@ -349,21 +349,165 @@ function buildOrganizationSchema(leaders = [], origin = SITE_URL) {
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: 'SkyWeb IT Solutions Pvt. Ltd.',
-    alternateName: ['SkyWeb', 'SkyWeb Private Limited'],
+    alternateName: ['SkyWeb', 'SkyWeb Private Limited', 'SkyWeb Website', 'SkyWeb IT Solutions'],
     url: baseUrl,
     logo: `${baseUrl}/logo512.png`,
+    email: 'offical@skywebitsolutions.com',
+    telephone: '+91-9121428210',
     description:
-      'SkyWeb IT Solutions Pvt. Ltd. engineers scalable software, autonomous AI systems, cloud infrastructure, and enterprise digital platforms across India, UAE, and South Africa.',
+      'SkyWeb IT Solutions Pvt. Ltd. engineers custom websites, web applications, scalable enterprise software, autonomous AI systems, and cloud infrastructure across India, UAE, and South Africa.',
+    knowsAbout: [
+      'Website Development',
+      'Custom Website Design',
+      'Web Application Development',
+      'E-Commerce Websites',
+      'Enterprise Software Engineering',
+      'Agentic AI Systems',
+      'Cloud Infrastructure',
+      'Digital Platforms',
+    ],
+    areaServed: ['India', 'United Arab Emirates', 'South Africa', 'Global'],
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Cohort, HITEC City, Madhapur',
       addressLocality: 'Hyderabad',
       addressRegion: 'Telangana',
+      postalCode: '500081',
       addressCountry: 'IN',
     },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91-9121428210',
+        email: 'offical@skywebitsolutions.com',
+        contactType: 'sales',
+        areaServed: ['IN', 'AE', 'ZA', 'US', 'GB'],
+        availableLanguage: ['English'],
+      },
+    ],
     sameAs: ['https://www.linkedin.com/company/skyweb-it-solutions/'],
     ...(founders.length ? { founder: founders } : {}),
     ...(employees.length ? { employee: employees } : {}),
   };
+}
+
+function buildWebsiteServiceSchemas(origin = SITE_URL) {
+  const baseUrl = toAbsoluteUrl('/', origin).replace(/\/+$/, '');
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${baseUrl}/#website`,
+    name: 'SkyWeb IT Solutions',
+    alternateName: ['SkyWeb', 'SkyWeb Website', 'SkyWeb Private Limited'],
+    url: `${baseUrl}/`,
+    publisher: {
+      '@id': `${baseUrl}/#organization`,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${baseUrl}/about/leadership?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
+  const professionalServiceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${baseUrl}/#service`,
+    name: 'SkyWeb IT Solutions — Website, Software & AI Engineering',
+    url: `${baseUrl}/`,
+    image: `${baseUrl}/logo512.png`,
+    telephone: '+91-9121428210',
+    email: 'offical@skywebitsolutions.com',
+    priceRange: '$$',
+    description:
+      'Custom website development, high-conversion business websites, e-commerce platforms, web applications, enterprise software, AI automation, and cloud engineering.',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Cohort, HITEC City, Madhapur',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      postalCode: '500081',
+      addressCountry: 'IN',
+    },
+    areaServed: ['Hyderabad', 'India', 'Dubai', 'UAE', 'Cape Town', 'South Africa', 'Global'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Website, Software, AI & Cloud Services',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Custom Website Design & Web Development',
+            description: 'Fast, SEO-ready business websites, corporate portals, and responsive web applications built with React and Next.js.',
+            url: `${baseUrl}/capabilities/application-services`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'E-Commerce Websites & Digital Platforms',
+            description: 'High-conversion online stores, multi-vendor marketplaces, and interactive web platforms.',
+            url: `${baseUrl}/capabilities/products-platforms`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Enterprise Software & API Engineering',
+            description: 'Scalable custom software, microservices, and backend APIs engineered for growing businesses.',
+            url: `${baseUrl}/services`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Applied AI, Agentic Systems & Cloud Infrastructure',
+            description: 'Autonomous AI workflows, LLM integration, and resilient AWS/GCP cloud architectures.',
+            url: `${baseUrl}/capabilities/artificial-intelligence`,
+          },
+        },
+      ],
+    },
+  };
+
+  const homeFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What does SkyWeb IT Solutions build?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'SkyWeb IT Solutions Pvt. Ltd. builds custom business websites, high-performance web applications, e-commerce websites, enterprise software platforms, applied AI and agentic automation systems, and scalable cloud infrastructure.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does SkyWeb build custom websites and web applications for businesses?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. SkyWeb designs and engineers custom SEO-ready websites, corporate web portals, SaaS products, and full-stack web applications using modern React, Next.js, TypeScript, Node.js, and cloud-native stacks.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Where is SkyWeb IT Solutions located?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'SkyWeb IT Solutions is headquartered at HITEC City, Madhapur, Hyderabad, Telangana, India, with international delivery hubs serving UAE and Cape Town, South Africa.',
+        },
+      },
+    ],
+  };
+
+  return [websiteSchema, professionalServiceSchema, homeFaqSchema];
 }
 
 function matchesLeaderSearch(leader = {}, query = '') {
@@ -461,6 +605,7 @@ module.exports = {
   buildLeaderSchemas,
   buildLeadershipDirectorySchema,
   buildOrganizationSchema,
+  buildWebsiteServiceSchemas,
   matchesLeaderSearch,
   buildLeadershipTabsFromList,
 };

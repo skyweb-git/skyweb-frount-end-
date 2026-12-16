@@ -14,8 +14,9 @@ export default function ServicesPage({ onOpenModal }) {
   return (
     <div>
       <SEO
-        title="Software, AI & Cloud Engineering Services"
-        description="Systems, custom software, AI integration, and scalable digital infrastructure built to launch, operate, and scale enterprise businesses."
+        title="Website Development, Software, AI & Cloud Engineering Services"
+        description="Custom websites, web applications, enterprise software, AI integration, and scalable digital infrastructure built to launch, operate, and grow businesses."
+        keywords="Website Development Services, Custom Website Design, Web App Development, Enterprise Software Services, AI Integration, Cloud Infrastructure, SkyWeb IT Solutions"
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'Services', url: '/services' },

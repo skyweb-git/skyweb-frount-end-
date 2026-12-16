@@ -8,6 +8,7 @@ import TrustedByFlowShowcase from '../components/TrustedByFlowShowcase';
 import { DestinationCard } from '../components/ui/card-21';
 import { NotchedProjectCard } from '../components/ui/notched-project-card';
 import SEO, { ORGANIZATION_SCHEMA } from '../components/SEO';
+import { buildWebsiteServiceSchemas } from '../utils/leaderSeo';
 
 const capabilityIcons = [Server, Code2, Cpu, Cloud, Smartphone, ShieldCheck];
 
@@ -187,23 +188,13 @@ export default function HomePage({ onOpenModal }) {
   return (
     <>
       <SEO
-        title="SkyWeb IT Solutions — Enterprise Software, AI & Cloud Engineering"
+        title="SkyWeb IT Solutions — Website Development, Software, AI & Cloud Engineering"
         rawTitle
-        description="SkyWeb IT Solutions Pvt. Ltd. builds scalable software, agentic AI workflows, cloud infrastructure, and enterprise digital platforms for businesses across India, UAE, and global markets."
-        keywords="SkyWeb IT Solutions, Enterprise Software Engineering, Agentic AI Solutions, Cloud Infrastructure, Custom Web & Mobile Apps, Hyderabad IT Company"
+        description="SkyWeb IT Solutions Pvt. Ltd. builds custom websites, scalable web applications, enterprise software, agentic AI workflows, and cloud infrastructure for businesses across India, UAE, and global markets."
+        keywords="SkyWeb, SkyWeb IT Solutions, SkyWeb Website, skywebitsolutions.com, Website Development Company, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Engineering, Agentic AI Solutions, Cloud Infrastructure, Hyderabad Software & Website Company"
         schema={[
           ORGANIZATION_SCHEMA,
-          {
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: 'SkyWeb IT Solutions',
-            url: 'https://skywebitsolutions.com',
-            potentialAction: {
-              '@type': 'SearchAction',
-              target: 'https://skywebitsolutions.com/about/leadership?q={search_term_string}',
-              'query-input': 'required name=search_term_string',
-            },
-          },
+          ...buildWebsiteServiceSchemas('https://skywebitsolutions.com'),
         ]}
       />
       {/* ================= HERO SECTION (CLEAN & ENTERPRISE-READY) ================= */}

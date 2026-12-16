@@ -12,7 +12,7 @@ import {
   X
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import SEO from '../components/SEO';
+import SEO, { toAbsoluteUrl } from '../components/SEO';
 import { getInsightBySlug, getInsights } from '../services/api';
 
 export default function InsightArticlePage({ onOpenModal }) {
@@ -56,28 +56,35 @@ export default function InsightArticlePage({ onOpenModal }) {
     .filter((item) => item.slug !== article.slug)
     .slice(0, 3);
 
+  const canonicalPath = `/insights/${article.slug}`;
+  const normalizedCanonical =
+    article.canonicalUrl && !/skywebit\.com/i.test(article.canonicalUrl)
+      ? article.canonicalUrl
+      : canonicalPath;
+
   return (
     <main className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans'] pb-20">
       <SEO
         title={article.seoTitle || article.title}
         description={article.metaDescription || article.description || article.excerpt}
-        canonical={article.canonicalUrl}
+        canonical={normalizedCanonical}
         image={article.image}
         type="article"
-        publishedTime={article.date}
+        publishedTime={article.date || article.publishedDate}
         author={article.author?.name || 'SkyWeb Engineering'}
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'Insights', url: '/insights' },
-          { name: article.title },
+          { name: article.title, url: canonicalPath },
         ]}
         schema={{
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: article.seoTitle || article.title,
           description: article.metaDescription || article.description || article.excerpt,
-          image: article.image,
-          datePublished: article.date,
+          image: toAbsoluteUrl(article.image),
+          mainEntityOfPage: toAbsoluteUrl(canonicalPath),
+          datePublished: article.date || article.publishedDate,
           author: {
             '@type': 'Person',
             name: article.author?.name || 'SkyWeb Editorial',

@@ -18,13 +18,16 @@ const {
   buildLeaderSchemas,
   buildLeadershipDirectorySchema,
   buildOrganizationSchema,
+  buildWebsiteServiceSchemas,
 } = require('../src/utils/leaderSeo');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const BUILD_DIR = path.join(ROOT_DIR, 'build');
 const LOCAL_SNAPSHOT_PATH = path.join(ROOT_DIR, 'src', 'data', 'leadersSeoData.json');
-const BACKEND_LEADERS_PATH = path.resolve(ROOT_DIR, '../backend/data/allLeadersList.json');
+const LOCAL_SITE_SNAPSHOT_PATH = path.join(ROOT_DIR, 'src', 'data', 'siteSeoData.json');
+const BACKEND_DATA_DIR = path.resolve(ROOT_DIR, '../backend/data');
+const BACKEND_LEADERS_PATH = path.join(BACKEND_DATA_DIR, 'allLeadersList.json');
 
 function escapeHtml(value = '') {
   return String(value)
@@ -46,6 +49,43 @@ function escapeXml(value = '') {
 
 function safeJsonLd(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+function readJsonSafe(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (err) {
+    console.warn(`[SEO] Skipping ${filePath}:`, err.message);
+    return null;
+  }
+}
+
+function loadSiteData() {
+  const snapshot = readJsonSafe(LOCAL_SITE_SNAPSHOT_PATH) || {};
+  const backendOrSnapshot = (filename, fallbackKey) => {
+    const backendData = readJsonSafe(path.join(BACKEND_DATA_DIR, filename));
+    if (backendData) return backendData;
+    return snapshot[fallbackKey];
+  };
+
+  const insightsRaw = backendOrSnapshot('insightsArticles.json', 'insights') || [];
+  const subpagesRaw = backendOrSnapshot('subpagesData.json', 'subpages') || {};
+
+  return {
+    provisions: backendOrSnapshot('provisions.json', 'provisions') || [],
+    solutions: backendOrSnapshot('solutions.json', 'solutions') || [],
+    capabilityPillars: backendOrSnapshot('capabilityPillars.json', 'capabilityPillars') || [],
+    projects: backendOrSnapshot('projects.json', 'projects') || [],
+    industries: backendOrSnapshot('industries.json', 'industries') || [],
+    industrySectors: backendOrSnapshot('industrySectors.json', 'industrySectors') || [],
+    locations: backendOrSnapshot('locations.json', 'locations') || [],
+    processSteps: backendOrSnapshot('processSteps.json', 'processSteps') || [],
+    techCategories: backendOrSnapshot('techCategories.json', 'techCategories') || [],
+    openRoles: backendOrSnapshot('openRoles.json', 'openRoles') || [],
+    insights: Array.isArray(insightsRaw) ? insightsRaw : [],
+    subpages: subpagesRaw && typeof subpagesRaw === 'object' ? subpagesRaw : {},
+  };
 }
 
 async function loadLeadersData() {
@@ -92,6 +132,172 @@ async function loadLeadersData() {
   }
 
   return Array.from(merged.values());
+}
+
+function makeBreadcrumbSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url ? toAbsoluteUrl(item.url, SITE_URL) : undefined,
+    })),
+  };
+}
+
+function renderNavLinks() {
+  const links = [
+    { href: '/', label: 'Home' },
+    { href: '/services', label: 'Services' },
+    { href: '/capabilities', label: 'Capabilities' },
+    { href: '/solutions', label: 'Solutions' },
+    { href: '/work', label: 'Our Work' },
+    { href: '/industries', label: 'Industries' },
+    { href: '/insights', label: 'Insights & News' },
+    { href: '/about', label: 'About Us' },
+    { href: '/about/leadership', label: 'Executive Leadership' },
+    { href: '/process', label: 'Process' },
+    { href: '/tech-stack', label: 'Tech Stack' },
+    { href: '/careers', label: 'Careers' },
+    { href: '/contact', label: 'Contact' },
+  ];
+  return `<nav aria-label="Primary Navigation" style="font-size:13px;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:12px;">${links
+    .map((l) => `<a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a>`)
+    .join('')}</nav>`;
+}
+
+function renderShell({ breadcrumbs, title, subtitle, bodyHtml }) {
+  return `
+<main class="seo-prerender-shell" style="max-width:1120px;margin:0 auto;padding:48px 24px;font-family:'DM Sans',system-ui,sans-serif;color:#0f172a;background:#f6f4ee;">
+  ${renderNavLinks()}
+  ${breadcrumbs?.length ? `
+  <nav aria-label="Breadcrumb" style="font-size:12px;margin-bottom:16px;">
+    ${breadcrumbs
+      .map((b, idx) =>
+        b.url && idx < breadcrumbs.length - 1
+          ? `<a href="${escapeHtml(b.url)}">${escapeHtml(b.name)}</a>`
+          : `<span>${escapeHtml(b.name)}</span>`
+      )
+      .join(' &rsaquo; ')}
+  </nav>` : ''}
+  <header style="margin-bottom:32px;">
+    <h1 style="font-size:36px;font-weight:800;color:#004AAD;margin:0 0 10px;">${escapeHtml(title)}</h1>
+    ${subtitle ? `<p style="font-size:17px;line-height:1.6;color:#334155;margin:0;">${escapeHtml(subtitle)}</p>` : ''}
+  </header>
+  ${bodyHtml}
+</main>`.trim();
+}
+
+function renderHomePrerenderHtml(siteData, leaders) {
+  const faqs = buildWebsiteServiceSchemas(SITE_URL).find((s) => s['@type'] === 'FAQPage')?.mainEntity || [];
+
+  const bodyHtml = `
+  <section style="margin-bottom:32px;">
+    <h2>Website Development, Software Engineering, AI &amp; Cloud Services</h2>
+    <p>SkyWeb IT Solutions Pvt. Ltd. (SkyWeb) designs and engineers custom business websites, responsive web applications, e-commerce platforms, enterprise software, autonomous AI workflows, and resilient cloud infrastructure across India, UAE, and South Africa.</p>
+    <ul>
+      ${siteData.provisions
+        .map(
+          (item) => `
+      <li>
+        <h3><a href="${escapeHtml(item.href || '/services')}">${escapeHtml(item.title)}</a></h3>
+        <p>${escapeHtml(item.desc)}${Array.isArray(item.highlights) && item.highlights.length ? ` — ${escapeHtml(item.highlights.join(', '))}` : ''}</p>
+      </li>`
+        )
+        .join('')}
+    </ul>
+  </section>
+
+  <section style="margin-bottom:32px;">
+    <h2>Technology Solutions</h2>
+    <ul>
+      ${siteData.solutions
+        .map(
+          (sol) => `
+      <li>
+        <h3><a href="/solutions#${escapeHtml(sol.id)}">${escapeHtml(sol.title)}</a></h3>
+        <p>${escapeHtml(sol.desc)} ${escapeHtml(sol.details || '')}</p>
+      </li>`
+        )
+        .join('')}
+    </ul>
+  </section>
+
+  <section style="margin-bottom:32px;">
+    <h2>Delivered Websites, Digital Platforms &amp; Client Work</h2>
+    <ul>
+      ${siteData.projects
+        .map(
+          (proj) => `
+      <li>
+        <h3><a href="/work">${escapeHtml(proj.title)}</a> (${escapeHtml(proj.badge || proj.category || 'Platform')})</h3>
+        <p>${escapeHtml(proj.fullDesc || proj.desc)}</p>
+      </li>`
+        )
+        .join('')}
+    </ul>
+  </section>
+
+  <section style="margin-bottom:32px;">
+    <h2>Latest Engineering Insights &amp; Press</h2>
+    <ul>
+      ${siteData.insights
+        .slice(0, 8)
+        .map(
+          (article) => `
+      <li>
+        <a href="/insights/${escapeHtml(article.slug)}">${escapeHtml(article.title)}</a>
+        ${article.description ? ` — ${escapeHtml(article.description)}` : ''}
+      </li>`
+        )
+        .join('')}
+    </ul>
+  </section>
+
+  <section style="margin-bottom:32px;">
+    <h2>Executive Leadership</h2>
+    <ul>
+      ${leaders
+        .map(
+          (leader) => `
+      <li><a href="${escapeHtml(getLeaderCanonicalPath(leader))}">${escapeHtml(leader.name)}</a> — ${escapeHtml(leader.role)}</li>`
+        )
+        .join('')}
+    </ul>
+  </section>
+
+  <section style="margin-bottom:32px;">
+    <h2>Global Engineering Hubs &amp; Contact</h2>
+    <ul>
+      ${siteData.locations
+        .map(
+          (loc) => `
+      <li><strong>${escapeHtml(loc.label)}</strong>: ${escapeHtml((loc.addressLines || []).join(' '))} | Email: <a href="mailto:${escapeHtml(loc.email)}">${escapeHtml(loc.email)}</a> | Phone: ${escapeHtml(loc.phone)}</li>`
+        )
+        .join('')}
+    </ul>
+  </section>
+
+  ${faqs.length ? `
+  <section>
+    <h2>Frequently Asked Questions</h2>
+    <dl>
+      ${faqs
+        .map(
+          (q) => `<dt><strong>${escapeHtml(q.name)}</strong></dt><dd>${escapeHtml(q.acceptedAnswer?.text || '')}</dd>`
+        )
+        .join('')}
+    </dl>
+  </section>` : ''}`;
+
+  return renderShell({
+    breadcrumbs: [],
+    title: 'SkyWeb IT Solutions — Custom Websites, Enterprise Software, AI & Cloud Engineering',
+    subtitle: 'Technology that drives business growth. We build custom websites, scalable web platforms, AI solutions, and cloud systems for businesses worldwide.',
+    bodyHtml,
+  });
 }
 
 function renderLeaderPrerenderHtml(leader, allLeaders) {
@@ -222,6 +428,7 @@ function renderLeaderPrerenderHtml(leader, allLeaders) {
 function renderDirectoryPrerenderHtml(leaders, pageHeading = 'Executive Leadership & Board of Directors') {
   return `
 <main class="seo-prerender-shell" style="max-width:1120px;margin:0 auto;padding:48px 24px;font-family:'DM Sans',system-ui,sans-serif;color:#0f172a;background:#f6f4ee;">
+  ${renderNavLinks()}
   <nav aria-label="Breadcrumb" style="font-size:12px;margin-bottom:16px;">
     <a href="/">Home</a> &rsaquo;
     <a href="/about">About Us</a> &rsaquo;
@@ -251,6 +458,22 @@ function renderDirectoryPrerenderHtml(leaders, pageHeading = 'Executive Leadersh
 </main>`.trim();
 }
 
+function stripInjectedSeoTags(html) {
+  let cleaned = html;
+  cleaned = cleaned.replace(/<meta\s+name="keywords"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+name="author"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<link\s+rel="canonical"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+property="og:locale"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+property="og:url"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+property="og:image:alt"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+name="twitter:image:alt"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+property="profile:(?:first_name|last_name|username)"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+property="article:(?:published_time|modified_time|author)"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<script\s+type="application\/ld\+json"[^>]*data-rh="true"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+  cleaned = cleaned.replace(/<div id="root">[\s\S]*<\/div>(\s*<\/body>)/i, '<div id="root"></div>$1');
+  return cleaned;
+}
+
 function injectHeadAndRoot(baseHtml, {
   title,
   description,
@@ -263,12 +486,13 @@ function injectHeadAndRoot(baseHtml, {
   profileFirstName,
   profileLastName,
   profileUsername,
+  publishedTime,
+  articleAuthor,
   schemas = [],
   rootHtml = '',
 }) {
-  let html = baseHtml;
+  let html = stripInjectedSeoTags(baseHtml);
 
-  // Replace existing title and default data-rh meta tags cleanly
   html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title data-rh="true">${escapeHtml(title)}</title>`);
   html = html.replace(/<meta\s+name="description"[^>]*\/?>/i, `<meta name="description" content="${escapeHtml(description)}" data-rh="true" />`);
   html = html.replace(/<meta\s+property="og:title"[^>]*\/?>/i, `<meta property="og:title" content="${escapeHtml(title)}" data-rh="true" />`);
@@ -301,7 +525,16 @@ function injectHeadAndRoot(baseHtml, {
     }
   }
 
-  for (const schema of schemas) {
+  if (ogType === 'article') {
+    if (publishedTime) {
+      extraHeadTags.push(`<meta property="article:published_time" content="${escapeHtml(publishedTime)}" data-rh="true" />`);
+    }
+    if (articleAuthor) {
+      extraHeadTags.push(`<meta property="article:author" content="${escapeHtml(articleAuthor)}" data-rh="true" />`);
+    }
+  }
+
+  for (const schema of schemas.filter(Boolean)) {
     extraHeadTags.push(`<script type="application/ld+json" data-rh="true">${safeJsonLd(schema)}</script>`);
   }
 
@@ -316,9 +549,11 @@ function injectHeadAndRoot(baseHtml, {
 
 function writeRouteHtml(routePath, htmlContent) {
   const cleaned = routePath.replace(/^\/+|\/+$/g, '');
-  if (!cleaned) return;
+  if (!cleaned) {
+    fs.writeFileSync(path.join(BUILD_DIR, 'index.html'), htmlContent, 'utf8');
+    return;
+  }
 
-  // Write both /route/index.html and /route.html for cleanUrls + directory compatibility
   const dirFile = path.join(BUILD_DIR, cleaned, 'index.html');
   const flatFile = path.join(BUILD_DIR, `${cleaned}.html`);
 
@@ -329,75 +564,49 @@ function writeRouteHtml(routePath, htmlContent) {
   fs.writeFileSync(flatFile, htmlContent, 'utf8');
 }
 
-function generateSitemapXml(leaders) {
+const SKIP_SUBPAGE_SITEMAP_KEYS = new Set([
+  'about/leadership',
+  'capabilities/nano',
+]);
+
+function generateSitemapXml(leaders, siteData) {
   const today = new Date().toISOString().split('T')[0];
 
   const coreRoutes = [
     { path: '/', changefreq: 'weekly', priority: '1.0' },
+    { path: '/services', changefreq: 'weekly', priority: '0.95' },
+    { path: '/capabilities', changefreq: 'weekly', priority: '0.9' },
+    { path: '/solutions', changefreq: 'weekly', priority: '0.9' },
+    { path: '/work', changefreq: 'weekly', priority: '0.85' },
     { path: '/about', changefreq: 'weekly', priority: '0.9' },
     { path: '/about/leadership', changefreq: 'weekly', priority: '0.9' },
-    { path: '/capabilities', changefreq: 'weekly', priority: '0.9' },
     { path: '/industries', changefreq: 'weekly', priority: '0.8' },
     { path: '/insights', changefreq: 'weekly', priority: '0.8' },
     { path: '/careers', changefreq: 'weekly', priority: '0.8' },
-    { path: '/contact', changefreq: 'monthly', priority: '0.8' },
-    { path: '/services', changefreq: 'monthly', priority: '0.7' },
-    { path: '/solutions', changefreq: 'monthly', priority: '0.7' },
+    { path: '/contact', changefreq: 'monthly', priority: '0.85' },
     { path: '/process', changefreq: 'monthly', priority: '0.7' },
     { path: '/tech-stack', changefreq: 'monthly', priority: '0.7' },
-    { path: '/work', changefreq: 'monthly', priority: '0.7' },
   ];
 
-  const insightSlugs = [
-    'software-engineering',
-    'ai-machine-learning',
-    'cloud-infrastructure',
-    'digital-platforms',
-    'business-technology',
-    'technology-consulting',
-    'codestars-2k26-national-hackathon-hyderabad',
-    'audisankara-university-codesprint-2026-hackathon',
-    'designathon-2026-hyderabad-uiux-hackathon-workshop',
-    'swayamkrushi-website-launch-coral-jubilee-the-hindu',
-  ];
-
-  const capabilitySlugs = [
-    'application-services',
-    'artificial-intelligence',
-    'cloud-infrastructure',
-    'products-platforms',
-    'business-technology',
-    'experience-services',
-    'agentic-development',
-    'intelligent-automation',
-    'cyber-security',
-    'data-analytics',
-  ];
-
-  const industrySlugs = [
-    'banking-financial',
-    'healthcare-lifesciences',
-    'retail-consumer',
-    'manufacturing',
-    'communications',
-    'education',
-    'insurance',
-    'travel-logistics',
-  ];
-
+  const seenUrls = new Set();
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ];
 
   for (const r of coreRoutes) {
+    const loc = toAbsoluteUrl(r.path, SITE_URL);
+    if (seenUrls.has(loc)) continue;
+    seenUrls.add(loc);
     lines.push(
-      `  <url><loc>${escapeXml(toAbsoluteUrl(r.path, SITE_URL))}</loc><lastmod>${today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority></url>`
+      `  <url><loc>${escapeXml(loc)}</loc><lastmod>${today}</lastmod><changefreq>${r.changefreq}</changefreq><priority>${r.priority}</priority></url>`
     );
   }
 
   for (const leader of leaders) {
     const loc = getLeaderCanonicalUrl(leader, SITE_URL);
+    if (seenUrls.has(loc)) continue;
+    seenUrls.add(loc);
     const imgLoc = toAbsoluteUrl(leader.image, SITE_URL);
     const imgTitle = `${leader.name} — ${leader.role}`;
     const imgCaption = `${leader.name}, ${leader.role} at ${leader.company || 'SkyWeb IT Solutions Pvt. Ltd.'}`;
@@ -416,21 +625,24 @@ function generateSitemapXml(leaders) {
     );
   }
 
-  for (const slug of insightSlugs) {
+  for (const article of siteData.insights) {
+    if (!article?.slug) continue;
+    const loc = toAbsoluteUrl(`/insights/${article.slug}`, SITE_URL);
+    if (seenUrls.has(loc)) continue;
+    seenUrls.add(loc);
     lines.push(
-      `  <url><loc>${escapeXml(toAbsoluteUrl(`/insights/${slug}`, SITE_URL))}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`
+      `  <url><loc>${escapeXml(loc)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.75</priority></url>`
     );
   }
 
-  for (const slug of capabilitySlugs) {
+  for (const key of Object.keys(siteData.subpages)) {
+    if (SKIP_SUBPAGE_SITEMAP_KEYS.has(key)) continue;
+    const loc = toAbsoluteUrl(`/${key}`, SITE_URL);
+    if (seenUrls.has(loc)) continue;
+    seenUrls.add(loc);
+    const priority = key.startsWith('capabilities/') ? '0.8' : '0.7';
     lines.push(
-      `  <url><loc>${escapeXml(toAbsoluteUrl(`/capabilities/${slug}`, SITE_URL))}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`
-    );
-  }
-
-  for (const slug of industrySlugs) {
-    lines.push(
-      `  <url><loc>${escapeXml(toAbsoluteUrl(`/industries/${slug}`, SITE_URL))}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`
+      `  <url><loc>${escapeXml(loc)}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${priority}</priority></url>`
     );
   }
 
@@ -440,11 +652,12 @@ function generateSitemapXml(leaders) {
 
 async function run() {
   const leaders = await loadLeadersData();
-  console.log(`[SEO] Loaded ${leaders.length} executive leadership profiles.`);
+  const siteData = loadSiteData();
+  console.log(`[SEO] Loaded ${leaders.length} executive leadership profiles and ${siteData.insights.length} insight articles.`);
 
-  const sitemapXml = generateSitemapXml(leaders);
+  const sitemapXml = generateSitemapXml(leaders, siteData);
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
-  console.log('[SEO] Updated public/sitemap.xml with leader URLs and image metadata.');
+  console.log('[SEO] Updated public/sitemap.xml with site, service, insight, and leader URLs.');
 
   const buildIndexPath = path.join(BUILD_DIR, 'index.html');
   if (!fs.existsSync(buildIndexPath)) {
@@ -453,22 +666,186 @@ async function run() {
   }
 
   fs.writeFileSync(path.join(BUILD_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
-  const baseHtml = fs.readFileSync(buildIndexPath, 'utf8');
+  const baseHtml = stripInjectedSeoTags(fs.readFileSync(buildIndexPath, 'utf8'));
   const orgSchema = buildOrganizationSchema(leaders, SITE_URL);
   const directorySchema = buildLeadershipDirectorySchema(leaders, SITE_URL);
+  const websiteServiceSchemas = buildWebsiteServiceSchemas(SITE_URL);
   const allNames = leaders.map((l) => l.name).join(', ');
 
-  // 1. Pre-render Leadership Directory (/about/leadership and /leadership)
-  const leadershipBreadcrumbs = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'About Us', item: `${SITE_URL}/about` },
-      { '@type': 'ListItem', position: 3, name: 'Executive Leadership', item: `${SITE_URL}/about/leadership` },
-    ],
-  };
+  // 1. Pre-render Homepage (/) into build/index.html
+  const homeHtml = injectHeadAndRoot(baseHtml, {
+    title: 'SkyWeb IT Solutions — Website Development, Software, AI & Cloud Engineering',
+    description:
+      'SkyWeb IT Solutions Pvt. Ltd. builds custom websites, scalable web applications, enterprise software, agentic AI workflows, and cloud infrastructure across India, UAE, and South Africa.',
+    keywords: `SkyWeb, SkyWeb IT Solutions, SkyWeb Website, skywebitsolutions.com, Website Development Company, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Engineering, Agentic AI Solutions, Cloud Infrastructure, Hyderabad Software & Website Company`,
+    canonicalUrl: `${SITE_URL}/`,
+    ogType: 'website',
+    ogImage: `${SITE_URL}/logo512.png`,
+    ogImageAlt: 'SkyWeb IT Solutions — Website, Software, AI & Cloud Engineering',
+    schemas: [orgSchema, ...websiteServiceSchemas],
+    rootHtml: renderHomePrerenderHtml(siteData, leaders),
+  });
+  writeRouteHtml('', homeHtml);
 
+  // 2. Pre-render Core Website Routes
+  const corePageConfigs = [
+    {
+      route: 'services',
+      title: 'Website Development, Software, AI & Cloud Engineering Services | SkyWeb IT Solutions',
+      description: 'Custom websites, web applications, enterprise software, AI integration, and scalable digital infrastructure built to launch, operate, and grow businesses.',
+      keywords: 'Website Development Services, Custom Website Design, Web App Development, Enterprise Software Services, AI Integration, Cloud Infrastructure, SkyWeb IT Solutions',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }],
+      heading: 'Services',
+      subtitle: 'Custom websites, software systems, AI automation, and cloud infrastructure to build, operate, and scale.',
+      bodyHtml: `<ul>${siteData.provisions
+        .map((p) => `<li><h2><a href="${escapeHtml(p.href || '/capabilities')}">${escapeHtml(p.title)}</a></h2><p>${escapeHtml(p.desc)}</p></li>`)
+        .join('')}</ul>`,
+    },
+    {
+      route: 'capabilities',
+      title: 'Website, Software, AI & Enterprise Technology Capabilities | SkyWeb IT Solutions',
+      description: 'Explore SkyWeb IT Solutions capabilities: Custom Website & Web Engineering, Software Engineering, Applied AI, Cloud & Infrastructure, Digital Platforms, and UI/UX Design.',
+      keywords: 'Website Engineering, Web Development, Software Engineering, Applied AI, Cloud Infrastructure, Digital Platforms, Business Technology, SkyWeb Capabilities',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Capabilities', url: '/capabilities' }],
+      heading: 'Capabilities',
+      subtitle: 'Websites, software, AI, cloud, and digital platforms — designed, built, and operated for real business outcomes.',
+      bodyHtml: siteData.capabilityPillars
+        .map(
+          (pillar) => `
+          <section style="margin-bottom:24px;">
+            <h2><a href="${escapeHtml(pillar.href || `/capabilities/${pillar.slug}`)}">${escapeHtml(pillar.title)}</a></h2>
+            <p>${escapeHtml(pillar.blurb || '')}</p>
+            ${Array.isArray(pillar.services) ? `<ul>${pillar.services.map((s) => `<li><strong>${escapeHtml(s.title)}</strong>: ${escapeHtml(s.desc)}</li>`).join('')}</ul>` : ''}
+          </section>`
+        )
+        .join(''),
+    },
+    {
+      route: 'solutions',
+      title: 'Website, Software, AI & Cloud Business Solutions | SkyWeb IT Solutions',
+      description: 'End-to-end custom websites, web portals, enterprise software, AI, and cloud solutions designed for business operations, digital products, and scalable growth.',
+      keywords: 'Custom Website Solutions, Business Web Portals, E-Commerce Website Development, Enterprise Software Solutions, AI & Cloud Solutions, SkyWeb IT Solutions',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Solutions', url: '/solutions' }],
+      heading: 'Solutions',
+      subtitle: 'End-to-end websites, software, and cloud technology for operations, products, and growth.',
+      bodyHtml: `<ul>${siteData.solutions
+        .map((s) => `<li><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.desc)} ${escapeHtml(s.details || '')}</p></li>`)
+        .join('')}</ul>`,
+    },
+    {
+      route: 'work',
+      title: 'Our Work — Websites, Case Studies & Enterprise Platforms | SkyWeb IT Solutions',
+      description: 'Custom websites, e-commerce storefronts, AI platforms, and enterprise software delivered by SkyWeb IT Solutions across global markets.',
+      keywords: 'SkyWeb Portfolio, Website Case Studies, E-Commerce Websites, Digital Platforms, Software Engineering Work, SkyWeb IT Solutions',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Work', url: '/work' }],
+      heading: 'Our Work',
+      subtitle: 'Websites, digital products, platforms, and enterprise systems delivered for clients across global markets.',
+      bodyHtml: `<ul>${siteData.projects
+        .map((p) => `<li><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.fullDesc || p.desc)}</p></li>`)
+        .join('')}</ul>`,
+    },
+    {
+      route: 'industries',
+      title: 'Industries We Serve — FinTech, Healthcare, Retail, Cloud & Enterprise | SkyWeb IT Solutions',
+      description: 'Sector-ready websites, software, compliance-first architecture, and AI platforms built for banking, healthcare, retail, manufacturing, telecom, and global enterprises.',
+      keywords: 'Enterprise Industries, FinTech Software, Healthcare Tech, Retail & E-Commerce Websites, Regulated Cloud Systems, SkyWeb IT Solutions',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Industries', url: '/industries' }],
+      heading: 'Industries',
+      subtitle: 'Sector-ready websites and software platforms for regulated operations, customer experience, and scale.',
+      bodyHtml: `<ul>${siteData.industrySectors
+        .map((sec) => `<li><h2><a href="/industries/${escapeHtml(sec.slug)}">${escapeHtml(sec.title)}</a></h2><p>${escapeHtml(sec.desc || '')}</p></li>`)
+        .join('')}</ul>`,
+    },
+    {
+      route: 'insights',
+      title: 'Insights & News — Engineering Perspectives & Press | SkyWeb IT Solutions',
+      description: 'Explore technology insights, engineering perspectives, digital transformation strategies, and official press coverage from SkyWeb IT Solutions Pvt. Ltd.',
+      keywords: 'SkyWeb Insights, Engineering Blog, AI Transformation Papers, Tech News & Press, SkyWeb IT Solutions',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Insights', url: '/insights' }],
+      heading: 'Insights & News',
+      subtitle: 'Engineering notes, press coverage, and practical perspectives from SkyWeb.',
+      bodyHtml: `<ul>${siteData.insights
+        .map((a) => `<li><h2><a href="/insights/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.description || a.subtitle || '')}</p></li>`)
+        .join('')}</ul>`,
+    },
+    {
+      route: 'process',
+      title: 'Engineering Delivery Process — Discovery to Production | SkyWeb IT Solutions',
+      description: 'A structured website and software engineering delivery path from technical discovery and architecture design to production deployment and SLA support.',
+      keywords: 'Software Delivery Process, Website Development Process, Agile Engineering, SkyWeb Process',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Process', url: '/process' }],
+      heading: 'How We Work',
+      subtitle: 'A clear path from discovery to production — less rework, more predictable delivery.',
+      bodyHtml: `<ol>${siteData.processSteps
+        .map((step) => `<li><h2>${escapeHtml(step.title)}</h2><p>${escapeHtml(step.desc)} ${escapeHtml(step.details || '')}</p></li>`)
+        .join('')}</ol>`,
+    },
+    {
+      route: 'tech-stack',
+      title: 'Technology Stack — Cloud, AI, Frontend & Backend Frameworks | SkyWeb IT Solutions',
+      description: 'Explore the frameworks, cloud infrastructure, databases, and AI toolchains SkyWeb IT Solutions uses to ship resilient websites and enterprise platforms.',
+      keywords: 'React, Next.js, Node.js, Python, AWS, MongoDB, PostgreSQL, SkyWeb Tech Stack',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Tech Stack', url: '/tech-stack' }],
+      heading: 'Tech Stack',
+      subtitle: 'Frameworks, cloud, databases, and AI toolchains we use to ship reliable websites and enterprise systems.',
+      bodyHtml: `<ul>${siteData.techCategories
+        .map((cat) => `<li><h2>${escapeHtml(cat.name || cat.title)}</h2><p>${escapeHtml(cat.desc || '')}</p></li>`)
+        .join('')}</ul>`,
+    },
+    {
+      route: 'careers',
+      title: 'Careers — Software, AI & Cloud Engineering Roles | SkyWeb IT Solutions',
+      description: 'Join SkyWeb IT Solutions. Work on high-ownership websites, enterprise software, AI agent systems, and cloud infrastructure with engineering teams in Hyderabad and globally.',
+      keywords: 'SkyWeb Careers, Software Engineer Jobs Hyderabad, Web Developer Jobs, AI Engineer Jobs, Full-Stack Developer Openings',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Careers', url: '/careers' }],
+      heading: 'Careers at SkyWeb',
+      subtitle: 'Build real websites and enterprise systems with engineers who care about clarity, quality, and ownership.',
+      bodyHtml: `<ul>${siteData.openRoles
+        .map((role) => `<li><h2>${escapeHtml(role.title)}</h2><p>${escapeHtml(role.department || '')} ${escapeHtml(role.location || '')} — ${escapeHtml(role.summary || role.desc || '')}</p></li>`)
+        .join('')}</ul>`,
+    },
+    {
+      route: 'contact',
+      title: 'Contact Us — Start a Website or Software Project | SkyWeb IT Solutions',
+      description: 'Get in touch with SkyWeb IT Solutions engineers in Hyderabad, India and Cape Town, South Africa for custom websites, enterprise AI, cloud, and software engineering.',
+      keywords: 'Contact SkyWeb IT Solutions, Hire Web Developers India, Website Development Quote Hyderabad, Enterprise AI Consultation',
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact' }],
+      heading: 'Contact SkyWeb IT Solutions',
+      subtitle: 'Tell us what website or software system you are building. An engineer will follow up with clear next steps.',
+      extraSchemas: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact SkyWeb IT Solutions', mainEntity: orgSchema }],
+      bodyHtml: `<ul>${siteData.locations
+        .map((loc) => `<li><h2>${escapeHtml(loc.label)}</h2><p>${escapeHtml((loc.addressLines || []).join(' '))}</p><p>Email: <a href="mailto:${escapeHtml(loc.email)}">${escapeHtml(loc.email)}</a> | Phone: ${escapeHtml(loc.phone)}</p></li>`)
+        .join('')}</ul>`,
+    },
+  ];
+
+  for (const cfg of corePageConfigs) {
+    const canonicalUrl = toAbsoluteUrl(`/${cfg.route}`, SITE_URL);
+    const html = injectHeadAndRoot(baseHtml, {
+      title: cfg.title,
+      description: cfg.description,
+      keywords: cfg.keywords,
+      canonicalUrl,
+      ogType: 'website',
+      ogImage: `${SITE_URL}/logo512.png`,
+      ogImageAlt: cfg.title,
+      schemas: [orgSchema, makeBreadcrumbSchema(cfg.breadcrumbs), ...(cfg.extraSchemas || [])],
+      rootHtml: renderShell({
+        breadcrumbs: cfg.breadcrumbs,
+        title: cfg.heading,
+        subtitle: cfg.subtitle,
+        bodyHtml: cfg.bodyHtml,
+      }),
+    });
+    writeRouteHtml(cfg.route, html);
+  }
+
+  // 3. Pre-render Leadership Directory (/about/leadership and /leadership)
+  const leadershipBreadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: 'About Us', url: '/about' },
+    { name: 'Executive Leadership', url: '/about/leadership' },
+  ];
   const leadershipHtml = injectHeadAndRoot(baseHtml, {
     title: 'Executive Leadership & Board of Directors | SkyWeb IT Solutions',
     description: 'Meet the founders, directors, and executive leadership team at SkyWeb IT Solutions Pvt. Ltd. Browse executive profiles, roles, credentials, and engineering governance.',
@@ -477,54 +854,39 @@ async function run() {
     ogType: 'website',
     ogImage: `${SITE_URL}/logo512.png`,
     ogImageAlt: 'SkyWeb IT Solutions Executive Leadership',
-    schemas: [orgSchema, directorySchema, leadershipBreadcrumbs],
+    schemas: [orgSchema, directorySchema, makeBreadcrumbSchema(leadershipBreadcrumbs)],
     rootHtml: renderDirectoryPrerenderHtml(leaders, 'Executive Leadership & Board of Directors'),
   });
   writeRouteHtml('about/leadership', leadershipHtml);
   writeRouteHtml('leadership', leadershipHtml);
 
-  // 2. Pre-render /about
+  // 4. Pre-render /about
   const aboutHtml = injectHeadAndRoot(baseHtml, {
     title: 'About Us — Engineering, Leadership & Global Delivery | SkyWeb IT Solutions',
-    description: "Meet SkyWeb IT Solutions' executive leadership and engineering teams across Hyderabad, Dubai, and Cape Town building enterprise software, AI, and cloud platforms.",
+    description: "Meet SkyWeb IT Solutions' executive leadership and engineering teams across Hyderabad, Dubai, and Cape Town building custom websites, enterprise software, AI, and cloud platforms.",
     keywords: `About SkyWeb IT Solutions, SkyWeb Executive Leadership, ${allNames}, Hyderabad Software Company`,
     canonicalUrl: `${SITE_URL}/about`,
     ogType: 'website',
     ogImage: `${SITE_URL}/logo512.png`,
     ogImageAlt: 'SkyWeb IT Solutions About & Leadership',
-    schemas: [
-      orgSchema,
-      directorySchema,
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'About Us', item: `${SITE_URL}/about` },
-        ],
-      },
-    ],
+    schemas: [orgSchema, directorySchema, makeBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'About Us', url: '/about' }])],
     rootHtml: renderDirectoryPrerenderHtml(leaders, 'About SkyWeb IT Solutions — Executive Leadership'),
   });
   writeRouteHtml('about', aboutHtml);
 
-  // 3. Pre-render every individual Executive Leadership profile & alias route
+  // 5. Pre-render every individual Executive Leadership profile & alias route
   let profilePagesCount = 0;
   for (const leader of leaders) {
     const canonicalPath = getLeaderCanonicalPath(leader);
     const canonicalUrl = getLeaderCanonicalUrl(leader, SITE_URL);
     const { givenName, familyName } = splitLeaderName(leader.name);
 
-    const breadcrumbsSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'About Us', item: `${SITE_URL}/about` },
-        { '@type': 'ListItem', position: 3, name: 'Leadership', item: `${SITE_URL}/about/leadership` },
-        { '@type': 'ListItem', position: 4, name: leader.name, item: canonicalUrl },
-      ],
-    };
+    const breadcrumbsSchema = makeBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'About Us', url: '/about' },
+      { name: 'Leadership', url: '/about/leadership' },
+      { name: leader.name, url: canonicalPath },
+    ]);
 
     const profileHtml = injectHeadAndRoot(baseHtml, {
       title: getLeaderMetaTitle(leader),
@@ -542,12 +904,10 @@ async function run() {
       rootHtml: renderLeaderPrerenderHtml(leader, leaders),
     });
 
-    // Primary canonical path (/about/leadership/:id) and /leadership/:id
     writeRouteHtml(canonicalPath, profileHtml);
     writeRouteHtml(`leadership/${leader.id}`, profileHtml);
     profilePagesCount += 2;
 
-    // Alias slugs pointing to canonical URL
     for (const [aliasSlug, targetId] of Object.entries(LEADER_ALIAS_MAP)) {
       if (targetId === leader.id) {
         writeRouteHtml(`about/leadership/${aliasSlug}`, profileHtml);
@@ -557,7 +917,107 @@ async function run() {
     }
   }
 
-  console.log(`[SEO] Pre-rendered ${profilePagesCount} leader profile routes + directory routes into build/.`);
+  // 6. Pre-render Insights articles (/insights/:slug)
+  let insightPagesCount = 0;
+  for (const article of siteData.insights) {
+    if (!article?.slug) continue;
+    const route = `insights/${article.slug}`;
+    const canonicalUrl = toAbsoluteUrl(`/${route}`, SITE_URL);
+    const breadcrumbs = [
+      { name: 'Home', url: '/' },
+      { name: 'Insights', url: '/insights' },
+      { name: article.title, url: `/${route}` },
+    ];
+    const articleSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.seoTitle || article.title,
+      description: article.metaDescription || article.description,
+      image: toAbsoluteUrl(article.image, SITE_URL),
+      mainEntityOfPage: canonicalUrl,
+      datePublished: article.publishedDate,
+      author: { '@type': 'Person', name: article.author?.name || 'SkyWeb Editorial' },
+      publisher: { '@type': 'Organization', name: 'SkyWeb IT Solutions Pvt. Ltd.' },
+    };
+    const html = injectHeadAndRoot(baseHtml, {
+      title: article.seoTitle || `${article.title} | SkyWeb IT Solutions`,
+      description: article.metaDescription || article.description || article.subtitle || '',
+      keywords: `${article.category || 'Technology'}, ${article.title}, SkyWeb IT Solutions`,
+      author: article.author?.name || 'SkyWeb IT Solutions Pvt. Ltd.',
+      canonicalUrl,
+      ogType: 'article',
+      ogImage: toAbsoluteUrl(article.image, SITE_URL),
+      ogImageAlt: article.title,
+      publishedTime: article.publishedDate,
+      articleAuthor: article.author?.name,
+      schemas: [orgSchema, articleSchema, makeBreadcrumbSchema(breadcrumbs)],
+      rootHtml: renderShell({
+        breadcrumbs,
+        title: article.title,
+        subtitle: article.description || article.subtitle,
+        bodyHtml: `<article><p>${escapeHtml(article.subtitle || '')}</p><p>${escapeHtml(article.description || '')}</p></article>`,
+      }),
+    });
+    writeRouteHtml(route, html);
+    insightPagesCount += 1;
+  }
+
+  // 7. Pre-render Subpages (/capabilities/:slug, /industries/:slug, /about/:slug, etc.)
+  let subpagesCount = 0;
+  for (const [key, pageData] of Object.entries(siteData.subpages)) {
+    if (key === 'about/leadership' || !pageData) continue;
+    const [category] = key.split('/');
+    const categoryName = pageData.category || (category.charAt(0).toUpperCase() + category.slice(1));
+    const categoryHref = pageData.categoryHref || `/${category}`;
+    const canonicalUrl = toAbsoluteUrl(`/${key}`, SITE_URL);
+    const title = pageData.seoTitle || `${pageData.title} | SkyWeb IT Solutions`;
+    const description = pageData.metaDescription || pageData.description || pageData.subtitle || '';
+    const breadcrumbs = [
+      { name: 'Home', url: '/' },
+      { name: categoryName, url: categoryHref },
+      { name: pageData.badge || pageData.title || key, url: `/${key}` },
+    ];
+    const serviceSchema = category === 'capabilities'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: pageData.title,
+          description,
+          url: canonicalUrl,
+          provider: { '@type': 'Organization', name: 'SkyWeb IT Solutions Pvt. Ltd.' },
+        }
+      : null;
+
+    const offeringsHtml = Array.isArray(pageData.offerings) && pageData.offerings.length
+      ? `<ul>${pageData.offerings.map((o) => `<li><strong>${escapeHtml(o.title)}</strong>: ${escapeHtml(o.desc || '')}</li>`).join('')}</ul>`
+      : '';
+    const highlightsHtml = Array.isArray(pageData.highlights) && pageData.highlights.length
+      ? `<ul>${pageData.highlights.map((h) => `<li>${escapeHtml(typeof h === 'string' ? h : h.title || h.label || '')}</li>`).join('')}</ul>`
+      : '';
+
+    const html = injectHeadAndRoot(baseHtml, {
+      title,
+      description,
+      keywords: `${pageData.title}, ${categoryName}, Website & Software Engineering, SkyWeb IT Solutions`,
+      canonicalUrl,
+      ogType: 'website',
+      ogImage: `${SITE_URL}/logo512.png`,
+      ogImageAlt: pageData.title,
+      schemas: [orgSchema, serviceSchema, makeBreadcrumbSchema(breadcrumbs)],
+      rootHtml: renderShell({
+        breadcrumbs,
+        title: pageData.title,
+        subtitle: pageData.description || pageData.subtitle,
+        bodyHtml: `${offeringsHtml}${highlightsHtml}`,
+      }),
+    });
+    writeRouteHtml(key, html);
+    subpagesCount += 1;
+  }
+
+  console.log(
+    `[SEO] Pre-rendered homepage, ${corePageConfigs.length} core pages, ${profilePagesCount} leader routes, ${insightPagesCount} insight articles, and ${subpagesCount} subpages into build/.`
+  );
 }
 
 run().catch((err) => {

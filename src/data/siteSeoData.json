@@ -1,0 +1,2670 @@
+{
+  "provisions": [
+    {
+      "number": "01",
+      "title": "Technology Infrastructure",
+      "desc": "Reliable systems to run and scale digitally.",
+      "image": "/assets/capabilities/tech-infra.jpg",
+      "href": "/capabilities/cloud-infrastructure",
+      "highlights": [
+        "Cloud Hosting",
+        "Disaster Recovery"
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Software Engineering",
+      "desc": "Custom software for real business needs.",
+      "image": "/assets/capabilities/software-eng.jpg",
+      "href": "/capabilities/application-services",
+      "highlights": [
+        "Web Apps",
+        "APIs"
+      ]
+    },
+    {
+      "number": "03",
+      "title": "AI & Automation",
+      "desc": "AI that cuts repetitive work.",
+      "image": "/assets/capabilities/ai-automation.jpg",
+      "href": "/capabilities/artificial-intelligence",
+      "highlights": [
+        "NLP",
+        "Automation"
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Cloud Solutions",
+      "desc": "Deploy, host, and scale with confidence.",
+      "image": "/assets/capabilities/cloud-solutions.jpg",
+      "href": "/capabilities/cloud-infrastructure",
+      "highlights": [
+        "CI/CD",
+        "Containers"
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Digital Products",
+      "desc": "Web and mobile products people use.",
+      "image": "/assets/capabilities/digital-products.jpg",
+      "href": "/capabilities/products-platforms",
+      "highlights": [
+        "Mobile",
+        "Web"
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Technology Support",
+      "desc": "Ongoing care, updates, and tuning.",
+      "image": "/assets/capabilities/tech-support.jpg",
+      "href": "/capabilities/business-technology",
+      "highlights": [
+        "Monitoring",
+        "Patching"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "id": "software-engineering",
+      "title": "Software Engineering",
+      "desc": "Technology platforms engineered around your business — from internal systems and business applications to large-scale digital products.",
+      "details": "Custom backend microservices, robust REST & GraphQL APIs, resilient asynchronous event processing, and enterprise application architectures designed to handle millions of transactions reliably.",
+      "features": [
+        "Custom Web & Enterprise Applications",
+        "High-Throughput API Gateways",
+        "Scalable Microservices Architecture",
+        "Performance Profiling & Refactoring"
+      ]
+    },
+    {
+      "id": "ai-machine-learning",
+      "title": "AI & Machine Learning",
+      "desc": "AI-powered solutions that automate processes, analyze information, improve decision-making, and create new possibilities.",
+      "details": "From LLM integration and retrieval-augmented generation (RAG) pipelines to computer vision and predictive analytics, we bring practical AI that drives measurable efficiency.",
+      "features": [
+        "Enterprise LLM & Agent Pipelines",
+        "Predictive Analytics & Forecasting",
+        "Document Intelligence & OCR",
+        "Automated Decision Support Systems"
+      ]
+    },
+    {
+      "id": "cloud-infrastructure",
+      "title": "Cloud & Infrastructure",
+      "desc": "Reliable cloud environments, deployment systems, APIs, databases, security configurations, and infrastructure designed for scale.",
+      "details": "Multi-cloud architecture across AWS, DigitalOcean, and GCP. Automated CI/CD pipelines, container orchestration with Docker/Kubernetes, and zero-downtime deployments.",
+      "features": [
+        "Cloud Migration & Modernization",
+        "Terraform & Infrastructure-as-Code",
+        "Zero-Downtime CI/CD Pipelines",
+        "Database Replication & High Availability"
+      ]
+    },
+    {
+      "id": "digital-platforms",
+      "title": "Digital Platforms",
+      "desc": "Web and mobile platforms that connect businesses with customers, teams, partners, and services.",
+      "details": "Omnichannel digital experiences across web, progressive web apps (PWAs), and native iOS/Android mobile applications with unified state management and real-time synchronization.",
+      "features": [
+        "Cross-Platform Mobile Apps (React Native)",
+        "High-Conversion Web Portals",
+        "Partner Ecosystem Integrations",
+        "Real-Time Collaboration Engines"
+      ]
+    },
+    {
+      "id": "business-technology",
+      "title": "Business Technology",
+      "desc": "Technology solutions that improve everyday operations — including automation, dashboards, management systems, integrations, and enterprise workflows.",
+      "details": "Eliminate operational bottlenecks through tailored ERP integrations, automated data pipelines, real-time analytics dashboards, and workflow orchestration.",
+      "features": [
+        "Operations & Analytics Dashboards",
+        "ERP & CRM System Integrations",
+        "Automated Billing & Reporting",
+        "Workflow Orchestration & Auditing"
+      ]
+    },
+    {
+      "id": "technology-consulting",
+      "title": "Technology Consulting",
+      "desc": "Technical strategy, architecture, modernization, cloud migration, system integration, and technology planning for businesses.",
+      "details": "Direct architectural advisory from engineers trained at leading technical institutes. Comprehensive system audits, legacy modernization roadmaps, and fractional CTO leadership.",
+      "features": [
+        "Architecture & Security Audits",
+        "Legacy Modernization Roadmaps",
+        "Scalability & Cost Optimization",
+        "Technical Due Diligence"
+      ]
+    }
+  ],
+  "capabilityPillars": [
+    {
+      "slug": "application-services",
+      "href": "/capabilities/application-services",
+      "title": "Software Engineering & Application Services",
+      "shortTitle": "Software Engineering",
+      "blurb": "Custom software, full-stack systems, APIs, modernization, and quality engineering built for long-term maintainability.",
+      "services": [
+        {
+          "title": "Custom Software Development",
+          "desc": "Bespoke applications tailored to your workflows, data models, and growth roadmap.",
+          "implementation": "Domain modeling → modular service layers → React/Node or Python APIs → relational schemas → automated tests → staged release.",
+          "tech": [
+            "TypeScript",
+            "Node.js",
+            "Python",
+            "PostgreSQL",
+            "Docker"
+          ]
+        },
+        {
+          "title": "Full-Stack Web Engineering",
+          "desc": "Responsive web apps with secure auth, clean state management, and production-ready frontends.",
+          "implementation": "Component architecture in React/Next.js, typed API contracts, SSR/CSR strategy, CI lint/test gates, CDN-ready builds.",
+          "tech": [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Zustand/Redux"
+          ]
+        },
+        {
+          "title": "API Architecture & Integration",
+          "desc": "Reliable REST/GraphQL APIs and third-party integrations with clear contracts and observability.",
+          "implementation": "OpenAPI-first design, gateway auth (JWT/OAuth), webhooks, idempotent consumers, rate limits, structured logging.",
+          "tech": [
+            "REST",
+            "GraphQL",
+            "Express/FastAPI",
+            "OpenAPI",
+            "Redis"
+          ]
+        },
+        {
+          "title": "Application Modernization",
+          "desc": "Incremental upgrades of legacy systems without freezing the business.",
+          "implementation": "Strangler-fig migration, runtime upgrades, schema evolution, dual-write cutovers, regression harnesses.",
+          "tech": [
+            "Node.js",
+            "Python",
+            "PostgreSQL",
+            "Docker",
+            "GitHub Actions"
+          ]
+        },
+        {
+          "title": "QA & Performance Engineering",
+          "desc": "Automated quality gates and performance tuning so releases stay stable under load.",
+          "implementation": "Unit/integration/E2E suites in CI, load profiling, query/index tuning, cache layers, budgeted Core Web Vitals.",
+          "tech": [
+            "Jest",
+            "Cypress/Playwright",
+            "k6",
+            "Redis",
+            "APM"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "products-platforms",
+      "href": "/capabilities/products-platforms",
+      "title": "Digital Platforms & Product Engineering",
+      "shortTitle": "Digital Platforms",
+      "blurb": "Multi-tenant SaaS, communities, commerce, and mobile products engineered for engagement and scale.",
+      "services": [
+        {
+          "title": "SaaS Product Engineering",
+          "desc": "Multi-tenant products with billing, roles, onboarding, and admin tooling.",
+          "implementation": "Tenant isolation, RBAC, subscription webhooks, feature flags, usage metering, admin consoles.",
+          "tech": [
+            "React",
+            "Node.js",
+            "PostgreSQL",
+            "Stripe",
+            "AWS"
+          ]
+        },
+        {
+          "title": "Digital Community Platforms",
+          "desc": "Creator and community products with profiles, feeds, media, and messaging.",
+          "implementation": "Profile graphs, media pipelines, feed ranking/filters, realtime channels, moderation tools.",
+          "tech": [
+            "React",
+            "WebSockets",
+            "S3/CDN",
+            "PostgreSQL",
+            "Redis"
+          ]
+        },
+        {
+          "title": "Digital Commerce Architectures",
+          "desc": "Storefronts and marketplaces with catalogs, checkout, and order ops.",
+          "implementation": "Catalog/search, cart state, payment gateways, inventory sync, order lifecycle APIs.",
+          "tech": [
+            "Next.js",
+            "Node.js",
+            "PostgreSQL",
+            "Razorpay/Stripe",
+            "Elasticsearch"
+          ]
+        },
+        {
+          "title": "Mobile Applications (iOS/Android)",
+          "desc": "Cross-platform mobile apps with offline sync and native device capabilities.",
+          "implementation": "React Native shared codebase, secure storage, push pipelines, OTA updates, store release flows.",
+          "tech": [
+            "React Native",
+            "TypeScript",
+            "Expo",
+            "Firebase",
+            "REST APIs"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "artificial-intelligence",
+      "href": "/capabilities/artificial-intelligence",
+      "title": "AI & Machine Learning",
+      "shortTitle": "AI & Machine Learning",
+      "blurb": "Practical AI assistants, automation, vision, and models wired into real business systems.",
+      "services": [
+        {
+          "title": "Conversational AI & Assistants",
+          "desc": "Domain-aware chat assistants with escalation paths and grounded answers.",
+          "implementation": "RAG over your docs, tool/function calling, guardrails, transcript logging, human handoff.",
+          "tech": [
+            "OpenAI/Claude APIs",
+            "LangChain",
+            "Vector DB",
+            "Node/Python",
+            "Webhooks"
+          ]
+        },
+        {
+          "title": "Intelligent Workflow Automation",
+          "desc": "AI that triggers real ops — triage, tagging, summaries, and routing.",
+          "implementation": "Event queues, prompt pipelines, CRM/ERP connectors, approval gates, audit trails.",
+          "tech": [
+            "Python",
+            "FastAPI",
+            "Redis/SQS",
+            "REST",
+            "Zapier-style hooks"
+          ]
+        },
+        {
+          "title": "Computer Vision & OCR",
+          "desc": "Document and image pipelines that extract structured, validated data.",
+          "implementation": "Preprocess → OCR/CV models → field validation → human review UI → export APIs.",
+          "tech": [
+            "Tesseract",
+            "OpenCV",
+            "Python",
+            "FastAPI",
+            "S3"
+          ]
+        },
+        {
+          "title": "Machine Learning Models",
+          "desc": "Classification, scoring, and prediction models trained on your operational data.",
+          "implementation": "Feature store prep, train/eval loops, model registry, batch or realtime inference APIs.",
+          "tech": [
+            "Python",
+            "scikit-learn",
+            "PyTorch",
+            "FastAPI",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "title": "Custom AI Experiences",
+          "desc": "Brand personas, interactive avatars, and productized AI features.",
+          "implementation": "Persona prompts, latency-tuned streaming UI, multi-language support, analytics on engagement.",
+          "tech": [
+            "React",
+            "WebSockets",
+            "LLM APIs",
+            "Node.js",
+            "CDN"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "experience-services",
+      "href": "/capabilities/experience-services",
+      "title": "UI/UX & Experience Engineering",
+      "shortTitle": "UI/UX & Experience",
+      "blurb": "Research-led UX, enterprise UI, design systems, prototypes, and accessibility.",
+      "services": [
+        {
+          "title": "User Experience (UX) Strategy",
+          "desc": "Journey maps, IA, and friction audits that clarify what to build first.",
+          "implementation": "Stakeholder workshops → task flows → wireframes → prioritized UX backlog.",
+          "tech": [
+            "Figma",
+            "FigJam",
+            "User interviews",
+            "Heuristic reviews"
+          ]
+        },
+        {
+          "title": "Enterprise UI Design",
+          "desc": "Clear interfaces for complex dashboards, portals, and operator tools.",
+          "implementation": "Density-aware layouts, hierarchy, empty/error states, responsive breakpoints.",
+          "tech": [
+            "Figma",
+            "Design tokens",
+            "Storybook",
+            "React"
+          ]
+        },
+        {
+          "title": "Design Systems & Guidelines",
+          "desc": "Reusable components and tokens so product UI stays consistent at scale.",
+          "implementation": "Token architecture → Figma library → coded React primitives → usage docs.",
+          "tech": [
+            "Figma",
+            "Tailwind",
+            "CVA",
+            "Storybook"
+          ]
+        },
+        {
+          "title": "Interactive Prototyping",
+          "desc": "Clickable prototypes that validate flows before engineering spend.",
+          "implementation": "High-fidelity Figma prototypes, stakeholder walkthroughs, revision cycles.",
+          "tech": [
+            "Figma Prototype",
+            "User testing scripts"
+          ]
+        },
+        {
+          "title": "Usability & Accessibility Audits",
+          "desc": "WCAG-minded reviews covering contrast, keyboard, and assistive tech.",
+          "implementation": "Audit checklist → remediation backlog → retest → frontend fixes in React.",
+          "tech": [
+            "axe",
+            "Lighthouse",
+            "Semantic HTML",
+            "ARIA"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cloud-infrastructure",
+      "href": "/capabilities/cloud-infrastructure",
+      "title": "Cloud & Infrastructure Services",
+      "shortTitle": "Cloud & Infrastructure",
+      "blurb": "AWS architectures, DevOps pipelines, hardened servers, and reliability engineering.",
+      "services": [
+        {
+          "title": "Cloud Consulting & Architecture",
+          "desc": "Right-sized cloud blueprints aligned to cost, security, and growth.",
+          "implementation": "Workload assessment → landing zone → network/IAM map → cost & DR plan.",
+          "tech": [
+            "AWS",
+            "VPC",
+            "IAM",
+            "Terraform/CloudFormation"
+          ]
+        },
+        {
+          "title": "AWS Infrastructure & Hosting",
+          "desc": "Production hosting on EC2, S3, RDS, and related AWS services.",
+          "implementation": "Provision compute/storage/DB, TLS via NGINX/ALB, backups, env separation.",
+          "tech": [
+            "EC2",
+            "S3",
+            "RDS",
+            "ALB",
+            "Route 53"
+          ]
+        },
+        {
+          "title": "DevOps & CI/CD Pipelines",
+          "desc": "Automated build, test, and deploy paths with safe rollbacks.",
+          "implementation": "GitHub Actions pipelines, artifact builds, blue/green or rolling deploys.",
+          "tech": [
+            "GitHub Actions",
+            "Docker",
+            "NGINX",
+            "Linux"
+          ]
+        },
+        {
+          "title": "Server & Database Optimization",
+          "desc": "Tune servers and databases for throughput, latency, and cost.",
+          "implementation": "Index/query plans, connection pools, cache layers, OS/hardening baselines.",
+          "tech": [
+            "PostgreSQL",
+            "MySQL",
+            "Redis",
+            "Linux",
+            "NGINX"
+          ]
+        },
+        {
+          "title": "Monitoring & Reliability Engineering",
+          "desc": "Observability so incidents are visible and recoverable.",
+          "implementation": "Metrics/logs/alerts, uptime checks, runbooks, on-call friendly dashboards.",
+          "tech": [
+            "CloudWatch",
+            "Prometheus/Grafana",
+            "Sentry",
+            "Uptime monitors"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "business-technology",
+      "href": "/capabilities/business-technology",
+      "title": "Business Technology Solutions",
+      "shortTitle": "Business Technology",
+      "blurb": "CRM, inventory, sales analytics, BI dashboards, and automated reporting.",
+      "services": [
+        {
+          "title": "CRM & Customer Portals",
+          "desc": "Lead pipelines and self-service portals for customers and partners.",
+          "implementation": "Lead stages, activity timelines, RBAC portals, document downloads, alerts.",
+          "tech": [
+            "React",
+            "Node.js",
+            "PostgreSQL",
+            "Auth JWT",
+            "Email/SMS"
+          ]
+        },
+        {
+          "title": "Inventory & Supply Workflows",
+          "desc": "Stock visibility across locations with reorder and audit trails.",
+          "implementation": "SKU models, multi-warehouse levels, low-stock triggers, reconciliation logs.",
+          "tech": [
+            "React",
+            "Node.js",
+            "PostgreSQL",
+            "Redis",
+            "Exports"
+          ]
+        },
+        {
+          "title": "Sales Tracking & Analytics",
+          "desc": "Pipeline and revenue tracking for teams and leadership.",
+          "implementation": "Funnel metrics, quota views, period comparisons, CSV/PDF exports.",
+          "tech": [
+            "React",
+            "Charts",
+            "PostgreSQL",
+            "Node.js"
+          ]
+        },
+        {
+          "title": "Operational BI Dashboards",
+          "desc": "Live operational dashboards for decisions, not spreadsheet archaeology.",
+          "implementation": "Metric definitions → warehouse/views → interactive charts → role filters.",
+          "tech": [
+            "React",
+            "SQL views",
+            "Recharts",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "title": "Automated Reporting Systems",
+          "desc": "Scheduled reports that land in inboxes without manual copy-paste.",
+          "implementation": "Scheduled jobs, templated PDFs/CSVs, email delivery, permissioned archives.",
+          "tech": [
+            "Cron/Workers",
+            "Node/Python",
+            "S3",
+            "SMTP"
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "nano-profiles",
+      "title": "Nano Profiles",
+      "desc": "Digital profile and business identity platform engineered for professionals and digital-first enterprises.",
+      "fullDesc": "Nano Profiles was engineered to solve digital identity fragmentation for modern enterprises. Built with a reactive frontend and high-concurrency microservices, it enables millions of professionals to create verified digital profiles, integrate payment gateways, and manage brand credentials seamlessly.",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "gradient": "linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)",
+      "badge": "Identity Platform",
+      "category": "Digital Identity",
+      "image": "/assets/nano-profiles.png",
+      "imgClass": "object-contain bg-[#09090b] p-6",
+      "deliverables": [
+        "High-speed identity resolution API",
+        "Real-time analytics dashboard",
+        "Custom QR and NFC device integrations",
+        "Multi-tenant cloud architecture"
+      ]
+    },
+    {
+      "id": "craft-hindustan",
+      "title": "Craft Hindustan",
+      "desc": "High-performance e-commerce platform connecting customers with authentic handmade artisanal products at scale.",
+      "fullDesc": "Craft Hindustan empowers local Indian artisans by bringing handmade heritage goods to a worldwide audience. We architected a fault-tolerant marketplace capable of handling flash sales, geo-localized currency conversion, automated shipping carrier integrations, and frictionless one-click checkout.",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "gradient": "linear-gradient(135deg, #064e3b 0%, #0f172a 100%)",
+      "badge": "E-Commerce",
+      "category": "Artisanal Commerce",
+      "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+      "imgClass": "object-cover",
+      "deliverables": [
+        "Optimized sub-second mobile checkout",
+        "Automated vendor inventory portal",
+        "Real-time shipping & GST calculation engine",
+        "High-res media optimization and CDN edge delivery"
+      ]
+    },
+    {
+      "id": "art-artist",
+      "title": "ART ARTIST",
+      "desc": "Global digital platform and interactive portfolio network for contemporary artists and creative communities.",
+      "fullDesc": "ART ARTIST is an international digital ecosystem and interactive portfolio network built for visionary contemporary artists, galleries, and collectors. The platform combines ultra-crisp visual presentation with digital provenance tracking, commission management, and interactive community networking.",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "gradient": "linear-gradient(135deg, #4c1d95 0%, #0f172a 100%)",
+      "badge": "Creative Network",
+      "category": "Creative Platform",
+      "image": "/assets/art-artist.png",
+      "imgClass": "object-contain bg-[#f8fafc] p-6",
+      "deliverables": [
+        "High-fidelity digital art exhibition room",
+        "Artist verification and attribution records",
+        "Direct commissioner bidding engine",
+        "Global CDN asset streaming with lossless compression"
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "title": "E-Commerce",
+      "desc": "Digital commerce platforms, inventory systems, customer experiences and integrations.",
+      "metrics": "Sub-second checkout, high concurrency cart management, multi-gateway payment routing.",
+      "useCases": [
+        "Custom D2C Storefronts",
+        "Multi-Vendor Marketplaces",
+        "Warehouse & Inventory Sync",
+        "Dynamic Pricing Systems"
+      ]
+    },
+    {
+      "title": "Education",
+      "desc": "Learning platforms, academic systems, student management and digital education tools.",
+      "metrics": "Secure content delivery, scalable video streaming, automated grading, LMS compliance.",
+      "useCases": [
+        "Learning Management Systems",
+        "Live Interactive Classrooms",
+        "Automated Assessment Engines",
+        "Institutional Portals"
+      ]
+    },
+    {
+      "title": "Enterprise",
+      "desc": "Business applications, automation, dashboards, integrations and internal platforms.",
+      "metrics": "Role-based access control, SOC2-aligned architectures, comprehensive audit trails.",
+      "useCases": [
+        "Internal Operations Portals",
+        "Custom ERP Solutions",
+        "Automated Document Workflows",
+        "Executive BI Dashboards"
+      ]
+    },
+    {
+      "title": "Healthcare & Services",
+      "desc": "Digital platforms, workflow systems, automation and customer-facing applications.",
+      "metrics": "Strict data privacy standards, HIPAA-ready infrastructure, resilient uptime.",
+      "useCases": [
+        "Patient Scheduling Portals",
+        "Secure Telehealth Interfaces",
+        "Clinical Workflow Automation",
+        "Encrypted Records Management"
+      ]
+    },
+    {
+      "title": "Startups",
+      "desc": "Product engineering, MVP development, infrastructure and technology strategy.",
+      "metrics": "Rapid time-to-market, lean scalable architecture, investor-ready technical foundations.",
+      "useCases": [
+        "Rapid MVP Prototyping",
+        "Scalable Cloud Architecture",
+        "Tech Diligence Preparation",
+        "Product-Market Fit Iterations"
+      ]
+    },
+    {
+      "title": "Creative & Digital Businesses",
+      "desc": "Platforms, applications, automation and digital experiences.",
+      "metrics": "High-resolution media streaming, CDN edge caching, rich interactive animations.",
+      "useCases": [
+        "Artist Portfolios & Galleries",
+        "Digital Media Networks",
+        "Interactive Web Experiences",
+        "Creator Monetization Hubs"
+      ]
+    }
+  ],
+  "industrySectors": [
+    {
+      "slug": "banking-financial",
+      "title": "Banking & Financial Services",
+      "icon": "Landmark",
+      "badge": "BFSI",
+      "desc": "Payments, fraud defense, core banking APIs, and customer banking portals with compliance built in.",
+      "metrics": "Payment rails • Fraud scoring • KYC journeys"
+    },
+    {
+      "slug": "insurance",
+      "title": "Insurance & Insurtech",
+      "icon": "Shield",
+      "badge": "Insurtech",
+      "desc": "Claims intake, vision-assisted appraisal, policyholder portals, and controlled underwriting automation.",
+      "metrics": "Faster claims • Audit trails • Digital FNOL"
+    },
+    {
+      "slug": "communications",
+      "title": "Communications & Telecom",
+      "icon": "Radio",
+      "badge": "Telco",
+      "desc": "BSS/OSS modernization, self-serve care, order fulfillment, and partner APIs for digital telco products.",
+      "metrics": "Charging • Care portals • Ops visibility"
+    },
+    {
+      "slug": "healthcare-lifesciences",
+      "title": "Healthcare & Life Sciences",
+      "icon": "Stethoscope",
+      "badge": "HealthTech",
+      "desc": "Telehealth, interoperable records, scheduling, and patient portals designed for privacy and clinical pace.",
+      "metrics": "HIPAA-minded • FHIR paths • Care UX"
+    },
+    {
+      "slug": "manufacturing",
+      "title": "Smart Manufacturing",
+      "icon": "Factory",
+      "badge": "Industry 4.0",
+      "desc": "Plant dashboards, vision quality assist, machine telemetry, and supply collaboration for higher yield.",
+      "metrics": "OEE • QC assist • Traceability"
+    },
+    {
+      "slug": "retail-consumer",
+      "title": "Retail & Consumer Goods",
+      "icon": "ShoppingCart",
+      "badge": "Omnichannel",
+      "desc": "Headless commerce, checkout reliability, inventory truth, loyalty, and store associate tools.",
+      "metrics": "Campaign scale • OMS • Returns UX"
+    },
+    {
+      "slug": "energy-utilities",
+      "title": "Energy & Utilities",
+      "icon": "Zap",
+      "badge": "Utilities",
+      "desc": "Meter telemetry, outage consoles, predictive maintenance, and customer utility service portals.",
+      "metrics": "IoT ingest • Outage clarity • Field apps"
+    },
+    {
+      "slug": "oil-gas",
+      "title": "Oil & Gas",
+      "icon": "Fuel",
+      "badge": "Energy",
+      "desc": "Remote site monitoring, safety workflows, edge buffering, and incident evidence systems.",
+      "metrics": "Edge resilience • Safety • Telemetry"
+    },
+    {
+      "slug": "media-entertainment",
+      "title": "Media & Entertainment",
+      "icon": "Film",
+      "badge": "MediaTech",
+      "desc": "Streaming backends, live pipelines, catalogs, recommendations, and audience analytics.",
+      "metrics": "Peak scale • Entitlements • QoE"
+    },
+    {
+      "slug": "education",
+      "title": "Education & EdTech",
+      "icon": "GraduationCap",
+      "badge": "EduTech",
+      "desc": "LMS platforms, exam engines, adaptive practice, and student/faculty portals that hold under load.",
+      "metrics": "Exam-day scale • Adaptive learning"
+    },
+    {
+      "slug": "hi-tech",
+      "title": "Hi Tech & Semiconductor",
+      "icon": "Cpu",
+      "badge": "Technology",
+      "desc": "Developer platforms, firmware CI, release governance, and product observability for hardware-software teams.",
+      "metrics": "CI/CD • Dev portals • Verification"
+    },
+    {
+      "slug": "travel-logistics",
+      "title": "Travel & Logistics",
+      "icon": "Plane",
+      "badge": "Mobility",
+      "desc": "Booking engines, fleet tracking, route assist, warehouse tools, and exception management.",
+      "metrics": "Booking scale • Live track • Exceptions"
+    },
+    {
+      "slug": "private-equity",
+      "title": "Private Equity & M&A",
+      "icon": "Briefcase",
+      "badge": "Private Capital",
+      "desc": "Technical diligence, carve-out plans, portfolio modernization, and exit-ready documentation.",
+      "metrics": "Diligence • Carve-outs • Value create"
+    },
+    {
+      "slug": "professional-services",
+      "title": "Professional Services",
+      "icon": "Scale",
+      "badge": "Legal & Services",
+      "desc": "Contract assist, client vaults, matter operations, billing workflows, and knowledge search.",
+      "metrics": "Document assist • Secure portals"
+    }
+  ],
+  "locations": [
+    {
+      "id": "hyderabad",
+      "label": "Hyderabad",
+      "mapTitle": "SkyWeb Hyderabad Core Hub — Cohort",
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Cohort%20Coworking%20Kondapur%20Hyderabad&z=16&output=embed",
+      "mapShareUrl": "https://share.google/eOzV5bz83sB9MPWcI",
+      "addressLines": [
+        "Cohort, HITEC City, Madhapur,",
+        "Hyderabad, Telangana 500081, India"
+      ],
+      "hub": "Hyderabad Core Hub · Primary R&D Center (IIT Alumni)",
+      "email": "offical@skywebitsolutions.com",
+      "phone": "+91 9121428210",
+      "phoneHref": "tel:+919121428210"
+    },
+    {
+      "id": "cape-town",
+      "label": "Cape Town",
+      "mapTitle": "SkyWeb Cape Town Hub",
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Cape%20Town%2C%20South%20Africa&z=12&output=embed",
+      "mapShareUrl": "https://www.google.com/maps/search/?api=1&query=Cape%20Town%2C%20South%20Africa",
+      "addressLines": [
+        "Cape Town, Western Cape,",
+        "South Africa"
+      ],
+      "hub": "Cape Town Hub · EMEA & African Markets",
+      "email": "offical@skywebitsolutions.com",
+      "phone": "+27 81 343 5207",
+      "phoneHref": "tel:+27813435207"
+    }
+  ],
+  "processSteps": [
+    {
+      "num": "01",
+      "title": "Discover & Architect",
+      "desc": "Technology strategy, architecture and product planning.",
+      "details": "We start by analyzing your business objectives, technical constraints, data flows, and security requirements to produce a comprehensive technical architecture blueprint."
+    },
+    {
+      "num": "02",
+      "title": "Engineer & Integrate",
+      "desc": "Software, AI, platforms and integrations.",
+      "details": "Agile, two-week sprint cycles with clean code, test-driven development, continuous integration, and transparent weekly staging deployments for continuous client review."
+    },
+    {
+      "num": "03",
+      "title": "Deploy & Secure",
+      "desc": "Cloud infrastructure, security and production systems.",
+      "details": "Rigorous load testing, security vulnerability scans, database indexing, and seamless production cloud deployment with zero downtime."
+    },
+    {
+      "num": "04",
+      "title": "Scale & Optimize",
+      "desc": "Optimization, automation, monitoring and continuous development.",
+      "details": "Continuous real-time observability, auto-scaling configurations, database optimization, and ongoing feature iterations as your user base and market footprint grow."
+    }
+  ],
+  "techCategories": [
+    {
+      "category": "Languages & Frameworks",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Node.js",
+        "Express.js",
+        "FastAPI",
+        "React",
+        "React Native"
+      ]
+    },
+    {
+      "category": "AI, Machine Learning & Data",
+      "items": [
+        "AI / ML",
+        "TensorFlow",
+        "PyTorch",
+        "LLM Integration",
+        "RAG Pipelines",
+        "Data Analytics"
+      ]
+    },
+    {
+      "category": "Databases & Storage",
+      "items": [
+        "MongoDB",
+        "PostgreSQL",
+        "Redis",
+        "Firebase",
+        "Elasticsearch",
+        "Prisma ORM"
+      ]
+    },
+    {
+      "category": "Cloud, DevOps & Infrastructure",
+      "items": [
+        "AWS",
+        "Docker",
+        "Nginx",
+        "DigitalOcean",
+        "Vercel",
+        "Cloud Infrastructure",
+        "CI/CD Pipelines",
+        "APIs"
+      ]
+    }
+  ],
+  "openRoles": [
+    {
+      "title": "Principal Agentic AI Engineer",
+      "department": "AI",
+      "location": "Hyderabad / Hybrid",
+      "type": "Full-Time",
+      "experience": "7+ years",
+      "desc": "Build agent workflows, tool-use systems, and evaluation loops for enterprise automation."
+    },
+    {
+      "title": "Staff Distributed Systems Architect",
+      "department": "Cloud",
+      "location": "Hyderabad / Dubai / Remote",
+      "type": "Full-Time",
+      "experience": "8+ years",
+      "desc": "Design reliable microservice platforms, event streams, and multi-region deployments."
+    },
+    {
+      "title": "Senior Full-Stack Engineer",
+      "department": "Product",
+      "location": "Hyderabad",
+      "type": "Full-Time",
+      "experience": "4+ years",
+      "desc": "Ship React/TypeScript products with clean APIs, strong UX, and solid test coverage."
+    },
+    {
+      "title": "Lead Cloud Security Architect",
+      "department": "Security",
+      "location": "Dubai / Remote",
+      "type": "Full-Time",
+      "experience": "6+ years",
+      "desc": "Harden cloud posture, IAM, and compliance pipelines across client environments."
+    },
+    {
+      "title": "Principal Data Engineer",
+      "department": "Data",
+      "location": "Hyderabad",
+      "type": "Full-Time",
+      "experience": "6+ years",
+      "desc": "Lead lakehouse and streaming architectures for analytics and operational insights."
+    }
+  ],
+  "insights": [
+    {
+      "slug": "software-engineering",
+      "category": "Software Engineering",
+      "title": "Engineering Digital Solutions That Drive Business Forward",
+      "subtitle": "Building scalable software for evolving business needs.",
+      "description": "A disciplined engineering approach to custom software, enterprise platforms, modern web applications, and dependable digital systems built for business longevity.",
+      "seoTitle": "Engineering Digital Solutions That Drive Business Forward | SkyWeb IT Solutions",
+      "metaDescription": "Learn how SkyWeb IT Solutions engineers custom software, enterprise platforms, and digital architectures that transform business requirements into scalable, dependable systems.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/software-engineering",
+      "publishedDate": "October 2026",
+      "image": "/assets/insights/2.png",
+      "author": {
+        "name": "SkyWeb Technology Practice",
+        "role": "Software Architecture & Digital Engineering Group"
+      }
+    },
+    {
+      "slug": "ai-machine-learning",
+      "category": "AI & Machine Learning",
+      "title": "Applied AI: Transforming Business Capabilities Through Intelligent Technology",
+      "subtitle": "From intelligent automation to customized AI experiences.",
+      "description": "Explore practical pathways for integrating applied artificial intelligence, intelligent conversational systems, character training, and workflow automation with responsible human oversight.",
+      "seoTitle": "Applied AI: Transforming Business Capabilities | SkyWeb IT Solutions",
+      "metaDescription": "Explore SkyWeb's applied AI capabilities, from intelligent automation and workflow bots to customized character training and responsible human oversight.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/ai-machine-learning",
+      "publishedDate": "October 2026",
+      "image": "/assets/insights/1.png",
+      "author": {
+        "name": "SkyWeb Technology Practice",
+        "role": "Applied Intelligence & Cognitive Systems Group"
+      }
+    },
+    {
+      "slug": "cloud-infrastructure",
+      "category": "Cloud & Infrastructure",
+      "title": "Building Resilient Cloud Infrastructure for a Connected World",
+      "subtitle": "Reliable infrastructure for modern digital operations.",
+      "description": "Architecting dependable, secure, and cost-conscious cloud environments, deployment pipelines, and managed server infrastructures tailored to business scale.",
+      "seoTitle": "Building Resilient Cloud Infrastructure for Modern Business | SkyWeb IT Solutions",
+      "metaDescription": "Discover how SkyWeb designs and manages resilient cloud infrastructure, multi-cloud deployments, automated pipelines, security, and cost-conscious operations.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/cloud-infrastructure",
+      "publishedDate": "October 2026",
+      "image": "/assets/insights/4.png",
+      "author": {
+        "name": "SkyWeb Technology Practice",
+        "role": "Cloud Engineering & Infrastructure Advisory Group"
+      }
+    },
+    {
+      "slug": "digital-platforms",
+      "category": "Digital Platforms",
+      "title": "Purpose-Built Digital Platforms for the Next Generation of Creators",
+      "subtitle": "Creating focused digital experiences for specialized communities.",
+      "description": "Designing and engineering tailored digital platforms, interactive creator ecosystems, media streaming architectures, and specialized community applications.",
+      "seoTitle": "Purpose-Built Digital Platforms for Creators & Communities | SkyWeb IT Solutions",
+      "metaDescription": "Discover how SkyWeb engineers purpose-built digital platforms, featuring the Artube initiative designed for artists, creative collaboration, and media delivery.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/digital-platforms",
+      "publishedDate": "October 2026",
+      "image": "/assets/insights/5.png",
+      "author": {
+        "name": "SkyWeb Technology Practice",
+        "role": "Digital Products & Platform Innovation Team"
+      }
+    },
+    {
+      "slug": "business-technology",
+      "category": "Business Technology",
+      "title": "Smarter Business Operations Through Integrated Technology",
+      "subtitle": "Helping organizations work more efficiently and scale with confidence.",
+      "description": "Modernizing operational workflows, enterprise management systems, inventory tracking, and seamless system integrations to empower productive teams.",
+      "seoTitle": "Smarter Business Operations Through Integrated Technology | SkyWeb IT Solutions",
+      "metaDescription": "Learn how SkyWeb modernizes operational workflows, management systems, and system integrations to eliminate friction and empower productive teams.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/business-technology",
+      "publishedDate": "October 2026",
+      "image": "/assets/insights/3.png",
+      "author": {
+        "name": "SkyWeb Technology Practice",
+        "role": "Enterprise Systems & Business Modernization Group"
+      }
+    },
+    {
+      "slug": "technology-consulting",
+      "category": "Technology Consulting",
+      "title": "Technology Consulting That Connects Strategy With Execution",
+      "subtitle": "Making informed technology decisions for a changing digital landscape.",
+      "description": "Guiding educational institutions, colleges, and expanding enterprises through strategic IT roadmaps, architecture audits, cloud migration, and practical execution.",
+      "seoTitle": "Technology Consulting Connecting Strategy With Execution | SkyWeb IT Solutions",
+      "metaDescription": "Explore SkyWeb's technology advisory services for educational institutions and growing businesses, bridging technical roadmaps with pragmatic execution.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/technology-consulting",
+      "publishedDate": "October 2026",
+      "image": "/assets/insights/6.png",
+      "author": {
+        "name": "SkyWeb Technology Practice",
+        "role": "Strategic IT Advisory & Digital Transformation Group"
+      }
+    },
+    {
+      "slug": "codestars-2k26-national-hackathon-hyderabad",
+      "category": "News & Press",
+      "title": "Code Stars 2K26: 36-Hour National Hackathon & UI/UX Workshop at Narsimha Reddy Engineering College, Hyderabad",
+      "subtitle": "SkyWeb IT Solutions Founder MD Rabbani Pasha joins industry jury and mentors as 580+ student innovators from 85 colleges compete in Hyderabad.",
+      "description": "Extensive regional press coverage from Sakshi, Nava Telangana, Manam, Vijaya Kranthi, and Aadaab Hyderabad highlighting SkyWeb's leadership, jury participation, and UI/UX design mentorship at the national coding summit.",
+      "seoTitle": "Code Stars 2K26 National Hackathon & UI/UX Workshop | SkyWeb IT Solutions News",
+      "metaDescription": "SkyWeb IT Solutions Founder MD Rabbani Pasha joins industry jury at the 36-hour Code Stars 2K26 National Hackathon and UI/UX workshop at Narsimha Reddy Engineering College, covered in Sakshi, Nava Telangana, and Manam.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/codestars-2k26-national-hackathon-hyderabad",
+      "publishedDate": "October 2026",
+      "image": "/assets/news/sakshi-codestars-2k26.png",
+      "author": {
+        "name": "SkyWeb Newsroom & Press Relations",
+        "role": "Corporate Communications & University Relations"
+      }
+    },
+    {
+      "slug": "audisankara-university-codesprint-2026-hackathon",
+      "category": "News & Press",
+      "title": "Audisankara University Hosts ‘Codesprint 2026’ National Hackathon",
+      "subtitle": "A premier national engineering hackathon empowering future software innovators across AI, Web Development, and Data Science.",
+      "description": "Official press coverage from The Hans India on Audisankara University's flagship CodeSprint 2026 national hackathon in Gudur, with SkyWeb IT Solutions Pvt. Ltd. as Official Tech Sponsor, fostering hands-on software prototyping and tech entrepreneurship.",
+      "seoTitle": "Audisankara University Hosts ‘Codesprint 2026’ National Hackathon | SkyWeb News",
+      "metaDescription": "The Hans India covers Audisankara University's CodeSprint 2026 national hackathon in Gudur, with Official Tech Sponsor SkyWeb IT Solutions Pvt. Ltd. supporting emerging software engineering innovators.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/audisankara-university-codesprint-2026-hackathon",
+      "publishedDate": "August 2026",
+      "image": "/assets/news/audisankara-codesprint-2026.png",
+      "author": {
+        "name": "The Hans India / University Press",
+        "role": "National Academic & Technology Bureau"
+      }
+    },
+    {
+      "slug": "designathon-2026-hyderabad-uiux-hackathon-workshop",
+      "category": "News & Press",
+      "title": "Designathon 2026: Hyderabad’s UI/UX Design Hackathon and Workshop",
+      "subtitle": "Bringing together creativity, technology, and the next generation of designers.",
+      "description": "Designathon 2026, organized by SkyWeb IT Solutions Pvt. Ltd., brought together passionate students, aspiring UI/UX designers, artists, mentors, speakers, and industry professionals in Hyderabad for an engaging experience centered on design, innovation, and technology.",
+      "seoTitle": "Designathon 2026: Hyderabad’s UI/UX Design Hackathon & Workshop | SkyWeb",
+      "metaDescription": "Designathon 2026 in Hyderabad, organized by SkyWeb IT Solutions Pvt. Ltd., bridges classroom learning and industry practice with hands-on UI/UX challenges, 3D interfaces, and creative technology.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/designathon-2026-hyderabad-uiux-hackathon-workshop",
+      "publishedDate": "October 2026",
+      "image": "/assets/news/designathon-2026-hyderabad-clean.png",
+      "author": {
+        "name": "SkyWeb Design & Innovation Practice",
+        "role": "Creative Technology & User Experience"
+      }
+    },
+    {
+      "slug": "swayamkrushi-website-launch-coral-jubilee-the-hindu",
+      "category": "News & Press",
+      "title": "Swayamkrushi Website Launch & Coral Jubilee: The Hindu Covers 35 Years of Service",
+      "subtitle": "SkyWeb engineers the digital presence for Secunderabad’s pioneering nonprofit as Former VP M. Venkaiah Naidu and Minister Seethakka honour the Coral Jubilee.",
+      "description": "SkyWeb IT Solutions launched the official Swayamkrushi website as The Hindu reported on the organisation’s 35th Coral Jubilee celebrations in Hyderabad — highlighting founder-director Manjulaa Kalyaan’s pioneering work for persons with intellectual disabilities.",
+      "seoTitle": "Swayamkrushi Website Launch & Coral Jubilee | The Hindu Coverage | SkyWeb",
+      "metaDescription": "SkyWeb launches the Swayamkrushi website as The Hindu covers Coral Jubilee celebrations marking 35 years of service. Former VP M. Venkaiah Naidu and Minister Seethakka honour the Secunderabad nonprofit.",
+      "canonicalUrl": "https://skywebitsolutions.com/insights/swayamkrushi-website-launch-coral-jubilee-the-hindu",
+      "publishedDate": "November 2026",
+      "image": "/assets/news/swayamkrushi-coral-jubilee.png",
+      "author": {
+        "name": "The Hindu Bureau / SkyWeb Newsroom",
+        "role": "Press & Client Delivery"
+      }
+    }
+  ],
+  "subpages": {
+    "about/overview": {
+      "title": "Corporate Overview",
+      "badge": "Company Heritage",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Built by experienced technologists and researchers from IIT Hyderabad and IIT Madras, SkyWeb engineers next-generation software, agentic AI, and resilient cloud architectures for global enterprises.",
+      "description": "From our engineering headquarters in Hyderabad, India, SkyWeb operates across international technology corridors including Dubai (DIFC) and Cape Town. We unite computer science rigor with agile delivery to build scalable platforms that withstand real-world enterprise volume.",
+      "highlights": [
+        {
+          "metric": "100+",
+          "label": "Enterprise Engagements Delivered"
+        },
+        {
+          "metric": "99.98%",
+          "label": "System Availability SLA"
+        },
+        {
+          "metric": "3",
+          "label": "Global Regional Hubs"
+        },
+        {
+          "metric": "35+",
+          "label": "Proprietary AI & Cloud Toolchains"
+        }
+      ]
+    },
+    "about/leadership": {
+      "title": "Leadership & Governance",
+      "badge": "Executive Team",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Visionary engineering leaders guiding global enterprise digital transformation with institutional rigor.",
+      "description": "Our leadership team unites decades of technology expertise across Fortune 500 enterprises, academic research centers, and high-velocity digital ventures. Direct executive oversight is embedded into every client engagement.",
+      "highlights": [
+        {
+          "metric": "25+ Yrs",
+          "label": "Combined Leadership Experience"
+        },
+        {
+          "metric": "IIT Alumni",
+          "label": "Core Technical Leadership"
+        },
+        {
+          "metric": "Zero Debt",
+          "label": "Disciplined Fiscal Growth"
+        },
+        {
+          "metric": "100%",
+          "label": "Direct Executive Sponsorship"
+        }
+      ]
+    },
+    "about/brand": {
+      "title": "Our Brand & Purpose",
+      "badge": "Identity & Mission",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "High-Quality Technology & Clean UI Systems. Engineered by top developers and UI masters from IIT Madras, IIT Hyderabad, and seasoned industry leaders.",
+      "description": "SkyWeb delivers enterprise-grade software, high-quality features, and pristine UI enhancements. Powered by elite engineering talent from IIT Madras and IIT Hyderabad alongside industry masters, we drive every project to a neat, clean, and flawless finale.",
+      "highlights": [
+        {
+          "metric": "IIT Alumni",
+          "label": "Core Devs from IIT Madras & IIT Hyd"
+        },
+        {
+          "metric": "Clean UI",
+          "label": "Pixel-Perfect, Zero-Clutter UX"
+        },
+        {
+          "metric": "Industry Masters",
+          "label": "Battle-Tested Enterprise Architects"
+        },
+        {
+          "metric": "Flawless Finale",
+          "label": "High-Quality Delivery & Code Hygiene"
+        }
+      ]
+    },
+    "about/recognition": {
+      "title": "Recognition & Awards",
+      "badge": "Accolades",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Recognized nationally and internationally for transformative engineering, academic hackathons, and enterprise delivery.",
+      "description": "Our work has garnered recognition across regional media, national daily press publications, industry analyst reports, enterprise technology conclaves, and university innovation hackathons.",
+      "highlights": [
+        {
+          "metric": "7+",
+          "label": "Verified National Press Features"
+        },
+        {
+          "metric": "#1",
+          "label": "Top Emerging AI & Cloud Partner"
+        },
+        {
+          "metric": "SOC 2 Type II",
+          "label": "Security & Privacy Certification"
+        },
+        {
+          "metric": "ISO 27001",
+          "label": "Information Security Standard"
+        }
+      ]
+    },
+    "about/customer-speak": {
+      "title": "The Clients",
+      "badge": "The Clients",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "What partners say about working with SkyWeb.",
+      "description": "Client feedback from brands and teams who build with SkyWeb."
+    },
+    "about/partners": {
+      "title": "Partners Ecosystem",
+      "badge": "Alliances",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Collaborating with global cloud hyperscalers, enterprise platforms, and frontier AI research labs.",
+      "description": "Our certified alliance partnerships enable us to deliver tier-1 support, early API access, and deep architectural integration for our clients.",
+      "highlights": [
+        {
+          "metric": "AWS",
+          "label": "Advanced Cloud Tier Partner"
+        },
+        {
+          "metric": "Microsoft",
+          "label": "Gold Cloud Solutions Partner"
+        },
+        {
+          "metric": "Google Cloud",
+          "label": "Premier Partner Network"
+        },
+        {
+          "metric": "NVIDIA",
+          "label": "Inception AI Partner"
+        }
+      ]
+    },
+    "about/portfolio": {
+      "title": "Portfolio Companies & Platforms",
+      "badge": "Ventures & Labs",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Incubating proprietary products, specialized ventures, and mission-critical SaaS platforms at SkyWeb Labs.",
+      "description": "Beyond bespoke services, SkyWeb incubates high-impact software tools across automated security compliance, agentic AI workflows, and cloud observability.",
+      "highlights": [
+        {
+          "metric": "4",
+          "label": "Active Incubated Platforms"
+        },
+        {
+          "metric": "1.2M+",
+          "label": "End Users on Hosted Platforms"
+        },
+        {
+          "metric": "99.99%",
+          "label": "SaaS Platform Uptime"
+        },
+        {
+          "metric": "Multi-Region",
+          "label": "Global Redundant Deployment"
+        }
+      ]
+    },
+    "about/news": {
+      "title": "News & Media Coverage",
+      "badge": "Press & Media",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Latest announcements, major enterprise client milestones, and technical research releases.",
+      "description": "Stay informed on SkyWeb's newest technology milestones, strategic international expansion, and engineering publications.",
+      "highlights": [
+        {
+          "metric": "Q2 Update",
+          "label": "Financial & Operating Results"
+        },
+        {
+          "metric": "Global Hub",
+          "label": "New Regional Delivery in Dubai"
+        },
+        {
+          "metric": "Patents",
+          "label": "Distributed AI Compute Architecture"
+        },
+        {
+          "metric": "Keynotes",
+          "label": "Global Cloud Conclave Participation"
+        }
+      ]
+    },
+    "about/investors": {
+      "title": "Investor Relations",
+      "badge": "Financial Health",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Disciplined capital stewardship, compounding revenue growth, and transparent financial governance.",
+      "description": "Guided by CFO Vikhyath Nimmalapudi, SkyWeb operates with financial resilience, healthy operating margins, and strong cash-flow generation driven by long-term enterprise technology contracts.",
+      "highlights": [
+        {
+          "metric": "42%",
+          "label": "YoY Revenue Compound Growth"
+        },
+        {
+          "metric": "100%",
+          "label": "Independent & Self-Funded"
+        },
+        {
+          "metric": "Tier 1",
+          "label": "Audited Financial Compliance"
+        },
+        {
+          "metric": "60%",
+          "label": "Profits Reinvested in R&D Labs"
+        }
+      ]
+    },
+    "about/citizenship": {
+      "title": "Corporate Citizenship & Social Impact",
+      "badge": "Corporate Citizenship",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Empowering communities through STEM education, open-source technology, and digital literacy.",
+      "description": "Through the SkyWeb Foundation, our academic partnership with Mahindra Educational Institutions, and our Individual Social Responsibility (ISR) initiative, we invest in training the next generation of technologists.",
+      "highlights": [
+        {
+          "metric": "5,000+",
+          "label": "Students Trained in Modern Coding"
+        },
+        {
+          "metric": "12",
+          "label": "Open-Source Initiatives Funded"
+        },
+        {
+          "metric": "100%",
+          "label": "Employee ISR Participation"
+        },
+        {
+          "metric": "Annual",
+          "label": "Technology Scholarship Fund"
+        }
+      ]
+    },
+    "about/customer-centricity": {
+      "title": "Customer Centricity Office",
+      "badge": "Customer First",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Institutionalizing customer success, transparency, and relentless post-deployment support.",
+      "description": "Every SkyWeb customer engagement is assigned an executive sponsor and dedicated reliability engineer to ensure business objectives are delivered without friction.",
+      "highlights": [
+        {
+          "metric": "15 Min",
+          "label": "Emergency Response SLA"
+        },
+        {
+          "metric": "Dedicated",
+          "label": "Technical Account Lead"
+        },
+        {
+          "metric": "Bi-Weekly",
+          "label": "Executive Architecture Reviews"
+        },
+        {
+          "metric": "100%",
+          "label": "Transparent Jira & GitHub Access"
+        }
+      ]
+    },
+    "about/scale-at-speed": {
+      "title": "Scale at Speed™",
+      "badge": "Core Promise",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Accelerating enterprise delivery cycles from months to days with battle-tested distributed architectures.",
+      "description": "Scale at Speed™ is SkyWeb's proprietary engineering methodology that integrates modular micro-frontends, event-driven streaming, and automated canary deployments.",
+      "highlights": [
+        {
+          "metric": "10x",
+          "label": "Deployment Frequency"
+        },
+        {
+          "metric": "0.01%",
+          "label": "Change Failure Rate"
+        },
+        {
+          "metric": "< 15 Min",
+          "label": "Mean Time to Recovery"
+        },
+        {
+          "metric": "Elastic",
+          "label": "Auto-Scales to 10M+ Concurrents"
+        }
+      ]
+    },
+    "about/ai-delivered-right": {
+      "title": "AI Delivered Right",
+      "badge": "Frontier AI",
+      "category": "About Us",
+      "categoryHref": "/about",
+      "subtitle": "Deterministic, secure, and production-grade artificial intelligence systems that drive measurable enterprise ROI.",
+      "description": "We bypass hype to build enterprise-hardened AI solutions: customized retrieval-augmented generation (RAG), autonomous multi-agent pipelines, and low-latency inference on private cloud.",
+      "highlights": [
+        {
+          "metric": "Sub-100ms",
+          "label": "Inference Latency"
+        },
+        {
+          "metric": "Private VPC",
+          "label": "Zero Data Leakage Guarantee"
+        },
+        {
+          "metric": "RAG & Agents",
+          "label": "Full-Stack AI Architecture"
+        },
+        {
+          "metric": "99.4%",
+          "label": "Domain Accuracy Score"
+        }
+      ]
+    },
+    "capabilities/consulting": {
+      "title": "Technology & Strategy Consulting",
+      "badge": "Advisory",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Aligning digital investments with enterprise growth targets, legacy modernization, and technical velocity.",
+      "description": "Our strategic consulting practice helps C-suite technology executives evaluate emerging technologies, design modular target architectures, and optimize IT balance sheets.",
+      "highlights": [
+        {
+          "metric": "Strategic",
+          "label": "Architecture Roadmaps"
+        },
+        {
+          "metric": "Due Diligence",
+          "label": "M&A Technical Audits"
+        },
+        {
+          "metric": "Cost Mastery",
+          "label": "FinOps Cloud Optimization"
+        },
+        {
+          "metric": "Gov & Risk",
+          "label": "Zero-Trust Security Design"
+        }
+      ]
+    },
+    "capabilities/application-services": {
+      "title": "Application Engineering Services",
+      "badge": "Core Engineering",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Custom web, mobile, and distributed applications engineered for zero downtime and effortless scale.",
+      "description": "We design, code, and deploy mission-critical software systems using modern TypeScript, React, Go, Node.js, and cloud-native container orchestration.",
+      "highlights": [
+        {
+          "metric": "TypeScript",
+          "label": "Type-Safe Fullstack"
+        },
+        {
+          "metric": "React / Next",
+          "label": "Ultra-Fast Client Apps"
+        },
+        {
+          "metric": "Microservices",
+          "label": "Decoupled Architecture"
+        },
+        {
+          "metric": "GraphQL & gRPC",
+          "label": "High-Throughput APIs"
+        }
+      ]
+    },
+    "capabilities/agentic-development": {
+      "title": "Agentic Development & Modernization",
+      "badge": "Next-Gen AI",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Autonomous multi-agent workflows and generative tools modernizing enterprise software lifecycles.",
+      "description": "We deploy autonomous AI agents capable of diagnosing codebases, generating refactoring specs, validating backward compatibility, and executing legacy migration.",
+      "highlights": [
+        {
+          "metric": "70%",
+          "label": "Faster Legacy Code Migration"
+        },
+        {
+          "metric": "Multi-Agent",
+          "label": "Coordinated Orchestration"
+        },
+        {
+          "metric": "Automated",
+          "label": "Test Generation & Fixing"
+        },
+        {
+          "metric": "Deterministic",
+          "label": "Human-in-the-Loop Safeguards"
+        }
+      ]
+    },
+    "capabilities/intelligent-automation": {
+      "title": "Intelligent Process Automation",
+      "badge": "Automation",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Eliminating repetitive enterprise workflows through AI-driven decision engines and robotic orchestration.",
+      "description": "Connect disparate ERPs, CRMs, and internal databases with event-driven automation that works 24/7 with zero human fatigue.",
+      "highlights": [
+        {
+          "metric": "99.9%",
+          "label": "Straight-Through Processing"
+        },
+        {
+          "metric": "10x",
+          "label": "Transaction Processing Velocity"
+        },
+        {
+          "metric": "Zero Error",
+          "label": "Compliance Verification"
+        },
+        {
+          "metric": "Real-Time",
+          "label": "Dashboard Telemetry"
+        }
+      ]
+    },
+    "capabilities/testing-services": {
+      "title": "Quality Engineering & Testing Services",
+      "badge": "Quality Assurance",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Automated end-to-end testing, security penetration testing, and continuous performance validation.",
+      "description": "Ship software with supreme confidence. Our QA engineers build automated CI/CD test matrices covering regression, integration, accessibility, and security vulnerabilities.",
+      "highlights": [
+        {
+          "metric": "95%+",
+          "label": "Automated Test Coverage"
+        },
+        {
+          "metric": "Parallel",
+          "label": "Cloud-Based Test Grids"
+        },
+        {
+          "metric": "OWASP Top 10",
+          "label": "Continuous Security Scans"
+        },
+        {
+          "metric": "Cross-Device",
+          "label": "Real Browser Fleet Validation"
+        }
+      ]
+    },
+    "capabilities/performance-engineering": {
+      "title": "Performance Engineering & SRE",
+      "badge": "Optimization",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Tuning systems for extreme throughput, sub-millisecond response times, and uninterrupted availability.",
+      "description": "When milliseconds equal millions in revenue, SkyWeb performance engineers profile CPU bottlenecks, optimize SQL indexes, and eliminate distributed deadlocks.",
+      "highlights": [
+        {
+          "metric": "< 50ms",
+          "label": "P99 Response Time Target"
+        },
+        {
+          "metric": "100k+",
+          "label": "Requests per Second Load Testing"
+        },
+        {
+          "metric": "Memory Leaks",
+          "label": "Zero Heap Degradation"
+        },
+        {
+          "metric": "Live",
+          "label": "Distributed Tracing Observability"
+        }
+      ]
+    },
+    "capabilities/digital-core": {
+      "title": "Digital Core & Cloud Infrastructure",
+      "badge": "Infrastructure",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "High-availability multi-cloud landing zones, Kubernetes clusters, and zero-trust network topology.",
+      "description": "Build on an unshakeable digital core. We design and manage elastic cloud infrastructure across AWS, Microsoft Azure, and Google Cloud with complete automation.",
+      "highlights": [
+        {
+          "metric": "100%",
+          "label": "Infrastructure-as-Code"
+        },
+        {
+          "metric": "Multi-Region",
+          "label": "Active-Active Disaster Recovery"
+        },
+        {
+          "metric": "Zero-Trust",
+          "label": "IAM and Perimeter Security"
+        },
+        {
+          "metric": "Kubernetes",
+          "label": "Production-Hardened Clusters"
+        }
+      ]
+    },
+    "capabilities/cloud-infrastructure": {
+      "title": "Cloud & Infrastructure Services",
+      "badge": "Cloud Architecture",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Architecting, migrating, and managing enterprise cloud footprints with maximum uptime and security.",
+      "description": "Whether migrating legacy workloads or designing greenfield microservices, our certified cloud architects deliver scalable, resilient compute environments.",
+      "highlights": [
+        {
+          "metric": "Multi-Cloud",
+          "label": "AWS, Azure, GCP"
+        },
+        {
+          "metric": "Serverless",
+          "label": "Event-Driven Scale"
+        },
+        {
+          "metric": "Storage",
+          "label": "Petabyte-Scale Data Lakes"
+        },
+        {
+          "metric": "Observability",
+          "label": "Full-Stack Datadog / Prometheus"
+        }
+      ]
+    },
+    "capabilities/cloud-consulting": {
+      "title": "Cloud Consulting & Migration",
+      "badge": "Strategy",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Unbiased cloud roadmap planning, TCO reduction, and vendor evaluation for enterprise leaders.",
+      "description": "Navigate the complexities of public, hybrid, and sovereign cloud deployments with certified cloud strategists who prioritize your business goals.",
+      "highlights": [
+        {
+          "metric": "35%",
+          "label": "Average TCO Reduction"
+        },
+        {
+          "metric": "Risk-Free",
+          "label": "Phased Migration Framework"
+        },
+        {
+          "metric": "Compliance",
+          "label": "HIPAA, PCI-DSS, GDPR Ready"
+        },
+        {
+          "metric": "Zero Lock-In",
+          "label": "Open Container Standards"
+        }
+      ]
+    },
+    "capabilities/network-services": {
+      "title": "Network Services & SDN",
+      "badge": "Connectivity",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Low-latency software-defined networks, 5G enterprise slices, and edge gateway architectures.",
+      "description": "Connect branch offices, data centers, and multi-cloud regions with intelligent routing, automated traffic shaping, and zero-trust tunnels.",
+      "highlights": [
+        {
+          "metric": "< 5ms",
+          "label": "Edge Gateway Latency"
+        },
+        {
+          "metric": "SD-WAN",
+          "label": "Intelligent Dynamic Routing"
+        },
+        {
+          "metric": "End-to-End",
+          "label": "WireGuard & IPsec Encryption"
+        },
+        {
+          "metric": "99.999%",
+          "label": "Backbone Availability"
+        }
+      ]
+    },
+    "capabilities/cyber-security": {
+      "title": "Cyber Security & Zero Trust",
+      "badge": "Cyber Defense",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Hardening enterprise surfaces with defensive architecture, automated threat detection, and continuous compliance.",
+      "description": "Defend your core assets against ransomware, unauthorized exfiltration, and supply-chain vulnerabilities with proactive, military-grade security engineering.",
+      "highlights": [
+        {
+          "metric": "24/7",
+          "label": "SOC Telemetry & Incident Response"
+        },
+        {
+          "metric": "Zero Trust",
+          "label": "Microsegmentation Architecture"
+        },
+        {
+          "metric": "Pen-Testing",
+          "label": "Continuous Red-Team Auditing"
+        },
+        {
+          "metric": "Compliant",
+          "label": "SOC 2, ISO 27001, HIPAA"
+        }
+      ]
+    },
+    "capabilities/engineering-services": {
+      "title": "Product Engineering Services",
+      "badge": "R&D",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Turning breakthrough concepts into market-defining digital products with dedicated engineering squads.",
+      "description": "From product discovery and UX prototyping to scalable backend architecture, we operate as an elite engineering extension of your product team.",
+      "highlights": [
+        {
+          "metric": "MVP",
+          "label": "Launched in Under 8 Weeks"
+        },
+        {
+          "metric": "Agile",
+          "label": "Two-Week Sprint Cycles"
+        },
+        {
+          "metric": "Full IP",
+          "label": "100% Client Ownership"
+        },
+        {
+          "metric": "Elastic",
+          "label": "Scale Teams on Demand"
+        }
+      ]
+    },
+    "capabilities/data-analytics": {
+      "title": "Data Analytics & Modern Data Stack",
+      "badge": "Big Data",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Transforming raw data streams into real-time decision intelligence, predictive models, and executive dashboards.",
+      "description": "We build modern data lakes and ETL pipelines using Snowflake, Databricks, dbt, Apache Kafka, and ClickHouse to power instant business analytics.",
+      "highlights": [
+        {
+          "metric": "Real-Time",
+          "label": "Sub-Second Ingestion Pipelines"
+        },
+        {
+          "metric": "Petabytes",
+          "label": "Data Lake Scale"
+        },
+        {
+          "metric": "dbt & SQL",
+          "label": "Version-Controlled Modeling"
+        },
+        {
+          "metric": "BI Ready",
+          "label": "Tableau, PowerBI & Custom Dashboards"
+        }
+      ]
+    },
+    "capabilities/artificial-intelligence": {
+      "title": "Enterprise Artificial Intelligence & ML",
+      "badge": "AI Systems",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Deploying custom foundation models, semantic search engines, and automated predictive intelligence.",
+      "description": "Empower your workforce with custom fine-tuned LLMs, computer vision algorithms, and predictive ML models deployed on private, air-gapped infrastructure.",
+      "highlights": [
+        {
+          "metric": "RAG & LLM",
+          "label": "Enterprise Knowledge Retrieval"
+        },
+        {
+          "metric": "Private GPU",
+          "label": "Cost-Optimized Cluster Orchestration"
+        },
+        {
+          "metric": "Multi-Modal",
+          "label": "Text, Audio, Image & Video"
+        },
+        {
+          "metric": "Guardrails",
+          "label": "Strict Safety & Compliance Filtering"
+        }
+      ]
+    },
+    "capabilities/digital-enterprise-applications": {
+      "title": "Digital Enterprise Applications",
+      "badge": "Ecosystems",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Implementing, customizing, and scaling core enterprise systems across Microsoft, SAP, Oracle, and Salesforce.",
+      "description": "Maximize ROI on your enterprise software suite. We build bespoke connectors, automated workflows, and modern UI layers on top of traditional ERP and CRM stacks.",
+      "highlights": [
+        {
+          "metric": "SAP / Oracle",
+          "label": "Certified Integration Specialists"
+        },
+        {
+          "metric": "Salesforce",
+          "label": "Apex & Lightning Web Components"
+        },
+        {
+          "metric": "ServiceNow",
+          "label": "Custom ITIL & ITSM Automation"
+        },
+        {
+          "metric": "Microsoft",
+          "label": "Dynamics 365 & Power Platform"
+        }
+      ]
+    },
+    "capabilities/business-process-services": {
+      "title": "Business Process Services (BPS)",
+      "badge": "Operations",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Tech-enabled operations that blend automation with specialized human-in-the-loop oversight.",
+      "description": "Scale your back-office operations with high accuracy and reduced overhead across finance, compliance, content moderation, and customer support.",
+      "highlights": [
+        {
+          "metric": "60%",
+          "label": "Operational Cost Reduction"
+        },
+        {
+          "metric": "24/7/365",
+          "label": "Multilingual Global Delivery"
+        },
+        {
+          "metric": "99.8%",
+          "label": "Strict Quality Accuracy"
+        },
+        {
+          "metric": "Audited",
+          "label": "ISO and SOC Certified Workflows"
+        }
+      ]
+    },
+    "capabilities/experience-services": {
+      "title": "Digital Experience & Design Services",
+      "badge": "UX & UI",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Creating immersive, accessible, and high-converting user interfaces for web and mobile.",
+      "description": "World-class software requires world-class product design. Our product designers combine behavioral psychology with brand aesthetics to craft engaging digital products.",
+      "highlights": [
+        {
+          "metric": "Figma",
+          "label": "Component-Driven Design Systems"
+        },
+        {
+          "metric": "WCAG AAA",
+          "label": "Accessibility Compliance"
+        },
+        {
+          "metric": "Micro-Animations",
+          "label": "Fluid Framer Motion Delight"
+        },
+        {
+          "metric": "A/B Tested",
+          "label": "Conversion Rate Optimization"
+        }
+      ]
+    },
+    "capabilities/gcc": {
+      "title": "Global Capability Centers (GCC)",
+      "badge": "Global Teams",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Setting up high-performance offshore engineering hubs in India with seamless operational governance.",
+      "description": "Accelerate your global talent strategy. SkyWeb helps multinational enterprises establish, staff, and manage high-velocity GCCs in Hyderabad with turn-key efficiency.",
+      "highlights": [
+        {
+          "metric": "IIT Talent",
+          "label": "Access to Top Engineering Grads"
+        },
+        {
+          "metric": "Turnkey",
+          "label": "Infrastructure, HR, Payroll & Legal"
+        },
+        {
+          "metric": "Zero Risk",
+          "label": "Transparent Cost-Plus Model"
+        },
+        {
+          "metric": "IP Protected",
+          "label": "100% Dedicated Private Facility"
+        }
+      ]
+    },
+    "capabilities/sustainability-services": {
+      "title": "Sustainability & Carbon Intelligence",
+      "badge": "ESG Tech",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Enterprise ESG reporting software, supply-chain carbon tracking, and energy optimization.",
+      "description": "Turn compliance requirements into competitive advantage with automated greenhouse gas tracking, energy sensor ingestion, and regulatory reporting.",
+      "highlights": [
+        {
+          "metric": "Automated",
+          "label": "Scope 1, 2, and 3 Carbon Auditing"
+        },
+        {
+          "metric": "CSRD Ready",
+          "label": "European Union Regulatory Compliance"
+        },
+        {
+          "metric": "IoT Ingestion",
+          "label": "Real-Time Factory Sensor Metrics"
+        },
+        {
+          "metric": "Actionable",
+          "label": "Automated Carbon Reduction Roadmap"
+        }
+      ]
+    },
+    "capabilities/products-platforms": {
+      "title": "Products & Modular Platforms",
+      "badge": "IP & Products",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Accelerating enterprise delivery with pre-built, production-tested software accelerators.",
+      "description": "Don't build commodity components from scratch. SkyWeb's proprietary platforms—including Nano Profiles (smart contactless identity at nanoprofiles.com) and battle-tested libraries for auth, payment routing, and AI orchestration—cut development timelines in half.",
+      "highlights": [
+        {
+          "metric": "60%",
+          "label": "Faster Time-to-Market"
+        },
+        {
+          "metric": "Battle-Tested",
+          "label": "Vetted on 100M+ API Calls"
+        },
+        {
+          "metric": "Customizable",
+          "label": "Full Source Code Provided"
+        },
+        {
+          "metric": "Audited",
+          "label": "Pre-Certified for Security Compliance"
+        }
+      ]
+    },
+    "capabilities/nano-profiles": {
+      "title": "Nano Profiles™ — Smart Digital Identity Platform",
+      "badge": "Smart Identity Platform",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "One tap. Zero friction. Contactless smart digital identity for schools, restaurants, artists, and professionals.",
+      "description": "Engineered by SkyWeb IT Solutions Pvt. Ltd., Nano Profiles (nanoprofiles.com) is a flagship contactless digital identity platform built on smart NFC and dynamic QR technology. It transforms physical-to-digital interactions by instantly delivering rich, verified, mobile-optimized profiles to any smartphone without requiring app downloads. From student ID badges and contactless dining menus to interactive artist showcases and professional networking cards, Nano Profiles enables organizations and individuals to connect effortlessly with trust.",
+      "highlights": [
+        {
+          "metric": "One Tap",
+          "label": "Instant Contactless Access"
+        },
+        {
+          "metric": "Zero App",
+          "label": "Works in Any Mobile Browser"
+        },
+        {
+          "metric": "4 Verticals",
+          "label": "Schools, Dining, Artists & Pros"
+        },
+        {
+          "metric": "100% Cloud",
+          "label": "Encrypted & Live Verified"
+        }
+      ]
+    },
+    "capabilities/nano": {
+      "title": "Nano Profiles™ — Smart Digital Identity Platform",
+      "badge": "Smart Identity Platform",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "One tap. Zero friction. Contactless smart digital identity for schools, restaurants, artists, and professionals.",
+      "description": "Engineered by SkyWeb IT Solutions Pvt. Ltd., Nano Profiles (nanoprofiles.com) is a flagship contactless digital identity platform built on smart NFC and dynamic QR technology. It transforms physical-to-digital interactions by instantly delivering rich, verified, mobile-optimized profiles to any smartphone without requiring app downloads. From student ID badges and contactless dining menus to interactive artist showcases and professional networking cards, Nano Profiles enables organizations and individuals to connect effortlessly with trust.",
+      "highlights": [
+        {
+          "metric": "One Tap",
+          "label": "Instant Contactless Access"
+        },
+        {
+          "metric": "Zero App",
+          "label": "Works in Any Mobile Browser"
+        },
+        {
+          "metric": "4 Verticals",
+          "label": "Schools, Dining, Artists & Pros"
+        },
+        {
+          "metric": "100% Cloud",
+          "label": "Encrypted & Live Verified"
+        }
+      ]
+    },
+    "capabilities/hashtalks": {
+      "title": "HashTalks — Real-Time Developer & Creator Communication",
+      "badge": "Coming Soon • Platform Spotlight",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Next-generation topic-driven conversations, real-time channels, and collaborative knowledge feeds for tech squads.",
+      "description": "HashTalks is an upcoming communication platform currently being engineered by SkyWeb IT Solutions. Designed to combine instant low-latency messaging, topic-based discussion streams, and developer-first integrations, HashTalks reimagines how modern communities collaborate, exchange technical insights, and build together in decentralized and enterprise ecosystems.",
+      "highlights": [
+        {
+          "metric": "Coming Soon",
+          "label": "Beta Launch Under Development"
+        },
+        {
+          "metric": "Real-Time",
+          "label": "Sub-Millisecond Message Delivery"
+        },
+        {
+          "metric": "Zero Lag",
+          "label": "High-Concurrency WebSocket Fabric"
+        },
+        {
+          "metric": "E2E Secure",
+          "label": "Encrypted Squad & Topic Channels"
+        }
+      ]
+    },
+    "capabilities/artube": {
+      "title": "ArTube — Dedicated Video & Creative Sanctuary for Artists",
+      "badge": "Coming Soon • Media & Creative Platform",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "A high-fidelity digital media and streaming platform engineered exclusively for visual artists, animators, and creative storytellers.",
+      "description": "ArTube is SkyWeb IT Solutions' flagship creative media initiative designed around the unique demands of visual creators, digital sculptors, illustrators, and fine-art studios. Free from algorithmic noise and destructive compression artifacts, ArTube provides pristine exhibition showcases, deep artist profiles, behind-the-scenes studios, and direct community patronage.",
+      "highlights": [
+        {
+          "metric": "Coming Soon",
+          "label": "Early Creator Access Opening Soon"
+        },
+        {
+          "metric": "4K Lossless",
+          "label": "Studio-Grade Compression Pipelines"
+        },
+        {
+          "metric": "Zero Ads",
+          "label": "Art-First, Creator-Respecting Experience"
+        },
+        {
+          "metric": "Patronage",
+          "label": "Direct Audience Support & Value Flows"
+        }
+      ]
+    },
+    "capabilities/art-coin": {
+      "title": "Art Coin — Decentralized Value Engine for Creative Ecosystems",
+      "badge": "Coming Soon • Digital Value & Creator Economy",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Empowering artists, collectors, and patrons with frictionless, low-fee digital value exchange and immutable royalty provenance.",
+      "description": "Art Coin is SkyWeb's upcoming digital value and reward layer designed to power creative economies, micro-transactions, and verified creator patronage across platforms including ArTube and Nano Profiles. Built on high-throughput, low-latency ledger protocols, Art Coin ensures artists receive instant, transparent compensation and ongoing royalties for their craft.",
+      "highlights": [
+        {
+          "metric": "Coming Soon",
+          "label": "Token Launch Under Active Development"
+        },
+        {
+          "metric": "Near-Zero",
+          "label": "Micro-Fee Infrastructure"
+        },
+        {
+          "metric": "100% Provenance",
+          "label": "Immutable Creator Royalties"
+        },
+        {
+          "metric": "Ecosystem Native",
+          "label": "Integrated with ArTube & Nano Profiles"
+        }
+      ]
+    },
+    "capabilities/makers-lab": {
+      "title": "Innovation, R&D - Makers Lab",
+      "badge": "R&D Lab",
+      "category": "Capabilities",
+      "categoryHref": "/capabilities",
+      "subtitle": "Exploring the bleeding edge of quantum computing, spatial computing, autonomous agents, and bio-informatics.",
+      "description": "Makers Lab is SkyWeb's dedicated internal research incubator where our PhDs and systems engineers build experimental prototypes for the next decade.",
+      "highlights": [
+        {
+          "metric": "Active",
+          "label": "Patents & Research Papers"
+        },
+        {
+          "metric": "Sandbox",
+          "label": "Enterprise Innovation Prototyping"
+        },
+        {
+          "metric": "Frontier",
+          "label": "Quantum & Spatial Computing"
+        },
+        {
+          "metric": "Collaborative",
+          "label": "University Research Fellowships"
+        }
+      ]
+    },
+    "industries/banking-financial": {
+      "title": "Banking & Financial Services",
+      "badge": "Fintech & Banking",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Payments, fraud defense, and core banking modernization.",
+      "description": "Resilient financial platforms that move money safely — from payment rails and KYC flows to fraud scoring and customer banking portals — with strict compliance built in.",
+      "highlights": [
+        {
+          "metric": "10M+",
+          "label": "Daily Transactions"
+        },
+        {
+          "metric": "< 25ms",
+          "label": "Payment Latency"
+        },
+        {
+          "metric": "PCI-DSS",
+          "label": "Security Ready"
+        },
+        {
+          "metric": "99.99%",
+          "label": "Availability Target"
+        }
+      ]
+    },
+    "industries/communications": {
+      "title": "Communications & Telco",
+      "badge": "Telecom",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "BSS/OSS modernization, subscriber platforms, and edge orchestration.",
+      "description": "We help telecom operators modernize billing, care, and network software so they can launch digital products faster and run networks with clearer real-time visibility.",
+      "highlights": [
+        {
+          "metric": "Cloud BSS",
+          "label": "Event-Driven Charging"
+        },
+        {
+          "metric": "Care Apps",
+          "label": "Self-Service Portals"
+        },
+        {
+          "metric": "Edge Ready",
+          "label": "Low-Latency Services"
+        },
+        {
+          "metric": "24/7",
+          "label": "Ops Visibility"
+        }
+      ]
+    },
+    "industries/education": {
+      "title": "Education & EdTech",
+      "badge": "EdTech",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Learning platforms, exams, and campus systems that stay reliable under load.",
+      "description": "SkyWeb builds education software for universities and EdTech teams — from adaptive learning and online exams to student portals and institutional analytics.",
+      "highlights": [
+        {
+          "metric": "High Load",
+          "label": "Exam-Day Scale"
+        },
+        {
+          "metric": "Adaptive",
+          "label": "Learning Paths"
+        },
+        {
+          "metric": "Secure",
+          "label": "Proctoring Flows"
+        },
+        {
+          "metric": "Clear UX",
+          "label": "Student & Faculty Portals"
+        }
+      ]
+    },
+    "industries/energy-utilities": {
+      "title": "Energy & Utilities",
+      "badge": "Energy",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Grid telemetry, asset reliability, and customer utility platforms.",
+      "description": "We connect field assets, operations teams, and customers with software that improves reliability, forecasting, and day-to-day utility service.",
+      "highlights": [
+        {
+          "metric": "IoT Scale",
+          "label": "Meter & Sensor Ingest"
+        },
+        {
+          "metric": "Predictive",
+          "label": "Maintenance Signals"
+        },
+        {
+          "metric": "Outage Cut",
+          "label": "Faster Restoration Insight"
+        },
+        {
+          "metric": "Secure",
+          "label": "OT/IT Boundaries"
+        }
+      ]
+    },
+    "industries/healthcare-lifesciences": {
+      "title": "Healthcare & Life Sciences",
+      "badge": "Healthcare",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Care platforms, clinical data, and compliant patient experiences.",
+      "description": "Secure healthcare software for providers and life-science teams — telehealth, records interoperability, scheduling, and analytics that protect patient privacy.",
+      "highlights": [
+        {
+          "metric": "HIPAA-minded",
+          "label": "Privacy Controls"
+        },
+        {
+          "metric": "FHIR Ready",
+          "label": "Interoperability Paths"
+        },
+        {
+          "metric": "Care Apps",
+          "label": "Patient & Clinician UX"
+        },
+        {
+          "metric": "Audit",
+          "label": "Access Traceability"
+        }
+      ]
+    },
+    "industries/hi-tech": {
+      "title": "Hi Tech & Semiconductor",
+      "badge": "Technology",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Developer platforms, firmware pipelines, and product engineering velocity.",
+      "description": "We partner with product and platform teams to harden CI/CD, internal developer portals, and release systems that keep hardware and software shipping together.",
+      "highlights": [
+        {
+          "metric": "CI/CD",
+          "label": "Release Automation"
+        },
+        {
+          "metric": "Dev Portals",
+          "label": "Self-Serve Environments"
+        },
+        {
+          "metric": "HIL Ready",
+          "label": "Firmware Test Loops"
+        },
+        {
+          "metric": "Quality",
+          "label": "Verification Gates"
+        }
+      ]
+    },
+    "industries/insurance": {
+      "title": "Insurance & Insurtech",
+      "badge": "Insurtech",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Claims, underwriting, and policyholder experiences that move faster with control.",
+      "description": "SkyWeb modernizes insurance operations with automated claims flows, risk scoring support, policyholder portals, and fraud checks — so carriers and insurtechs settle faster without losing oversight.",
+      "highlights": [
+        {
+          "metric": "Faster",
+          "label": "Claims Cycle Time"
+        },
+        {
+          "metric": "Lower LAE",
+          "label": "Adjustment Efficiency"
+        },
+        {
+          "metric": "Vision + Rules",
+          "label": "Damage Triage Assist"
+        },
+        {
+          "metric": "Audit Ready",
+          "label": "Decision Trails"
+        }
+      ]
+    },
+    "industries/manufacturing": {
+      "title": "Smart Manufacturing",
+      "badge": "Industry 4.0",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Shop-floor visibility, quality inspection, and supply-chain coordination.",
+      "description": "We help manufacturers connect machines, quality, and logistics data so plants raise yield, catch defects earlier, and plan materials with fewer surprises.",
+      "highlights": [
+        {
+          "metric": "OEE Views",
+          "label": "Live Line Performance"
+        },
+        {
+          "metric": "Vision QC",
+          "label": "Defect Detection Assist"
+        },
+        {
+          "metric": "Traceability",
+          "label": "Batch & Serial History"
+        },
+        {
+          "metric": "Supply",
+          "label": "Inventory Signals"
+        }
+      ]
+    },
+    "industries/media-entertainment": {
+      "title": "Media & Entertainment",
+      "badge": "Media Tech",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Streaming, rights, and audience experiences built for peak demand.",
+      "description": "SkyWeb engineers media platforms for streaming, live events, catalogs, and monetization — with CDN-aware delivery and resilient backends.",
+      "highlights": [
+        {
+          "metric": "Live Ready",
+          "label": "Peak Concurrent Scale"
+        },
+        {
+          "metric": "ABR",
+          "label": "Adaptive Streaming"
+        },
+        {
+          "metric": "Catalog",
+          "label": "Discovery & Recs"
+        },
+        {
+          "metric": "SSAI",
+          "label": "Ad Insertion Paths"
+        }
+      ]
+    },
+    "industries/oil-gas": {
+      "title": "Oil & Gas Engineering",
+      "badge": "Energy",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Field telemetry, safety vision, and remote operations software.",
+      "description": "Software for hazardous and remote environments — monitoring assets, supporting safety workflows, and giving central teams clearer situational awareness.",
+      "highlights": [
+        {
+          "metric": "Remote",
+          "label": "Site Telemetry"
+        },
+        {
+          "metric": "Safety",
+          "label": "PPE & Zone Alerts"
+        },
+        {
+          "metric": "Edge",
+          "label": "Offline-Tolerant Apps"
+        },
+        {
+          "metric": "Audit",
+          "label": "Incident Evidence"
+        }
+      ]
+    },
+    "industries/private-equity": {
+      "title": "Private Equity & M&A Technology",
+      "badge": "Private Capital",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Diligence, carve-outs, and portfolio value creation through software.",
+      "description": "SkyWeb supports sponsors and portfolio companies with technical diligence, separation programs, and modernization that protects deal value.",
+      "highlights": [
+        {
+          "metric": "Fast Diligence",
+          "label": "Architecture & Risk Review"
+        },
+        {
+          "metric": "Carve-Out",
+          "label": "Clean Separation Plans"
+        },
+        {
+          "metric": "Value Create",
+          "label": "Product & Ops Modernization"
+        },
+        {
+          "metric": "Exit Ready",
+          "label": "Documentation & Controls"
+        }
+      ]
+    },
+    "industries/professional-services": {
+      "title": "Professional Services & Legal Tech",
+      "badge": "Enterprise Services",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Document intelligence, client portals, and practice operations.",
+      "description": "We help law firms, consultancies, and professional practices automate document work, secure client collaboration, and run delivery operations with less admin drag.",
+      "highlights": [
+        {
+          "metric": "Faster Review",
+          "label": "Contract Assistance"
+        },
+        {
+          "metric": "Secure Vault",
+          "label": "Client Collaboration"
+        },
+        {
+          "metric": "Billing Ops",
+          "label": "Time & Invoice Flows"
+        },
+        {
+          "metric": "Search",
+          "label": "Knowledge Retrieval"
+        }
+      ]
+    },
+    "industries/retail-consumer": {
+      "title": "Retail & Consumer Goods",
+      "badge": "E-Commerce",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Commerce, inventory truth, and personalized shopping journeys.",
+      "description": "We build retail platforms that stay fast on campaign days — headless storefronts, inventory sync, loyalty, and operations tools for omnichannel brands.",
+      "highlights": [
+        {
+          "metric": "Campaign Ready",
+          "label": "Surge Traffic Capacity"
+        },
+        {
+          "metric": "Omnichannel",
+          "label": "Inventory Sync"
+        },
+        {
+          "metric": "Conversion",
+          "label": "Checkout & Recs"
+        },
+        {
+          "metric": "Ops",
+          "label": "Order & Returns"
+        }
+      ]
+    },
+    "industries/travel-logistics": {
+      "title": "Travel, Transportation & Logistics",
+      "badge": "Mobility",
+      "category": "Industries",
+      "categoryHref": "/industries",
+      "subtitle": "Booking engines, fleet visibility, and delivery operations.",
+      "description": "SkyWeb builds travel and logistics software for booking, tracking, routing, and exception handling — so passengers and shipments stay on schedule with clearer communication.",
+      "highlights": [
+        {
+          "metric": "Routing",
+          "label": "Smarter Dispatch"
+        },
+        {
+          "metric": "Live Track",
+          "label": "Fleet & Shipment Visibility"
+        },
+        {
+          "metric": "Booking Scale",
+          "label": "Search & Reserve APIs"
+        },
+        {
+          "metric": "Exceptions",
+          "label": "Faster Recovery Flows"
+        }
+      ]
+    },
+    "insights/case-studies": {
+      "title": "Engineering Case Studies",
+      "badge": "Proof of Work",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "Deep technical breakdowns of how we architected, deployed, and scaled systems for world-class clients.",
+      "description": "Explore our architectural diagrams, technology selections, performance benchmarks, and post-mortem metrics across complex enterprise transformations.",
+      "highlights": [
+        {
+          "metric": "40+ Studies",
+          "label": "Published Engineering Specs"
+        },
+        {
+          "metric": "Open Specs",
+          "label": "Verified Architecture Schemas"
+        },
+        {
+          "metric": "100%",
+          "label": "Production-Verified Deployments"
+        },
+        {
+          "metric": "ROI Metrics",
+          "label": "Detailed Cost & Latency Data"
+        }
+      ]
+    },
+    "insights/views": {
+      "title": "Views & Architectural Opinions",
+      "badge": "Perspectives",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "Uncompromising technical viewpoints from our principal architects on software systems and artificial intelligence.",
+      "description": "Read our engineering essays on distributed state management, the true cost of microservices, why most RAG implementations fail, and green computing.",
+      "highlights": [
+        {
+          "metric": "Original",
+          "label": "Authoritative Engineering Essays"
+        },
+        {
+          "metric": "No Hype",
+          "label": "Empirically Tested Technology"
+        },
+        {
+          "metric": "Open Dialogue",
+          "label": "Contributing to Developer Discourse"
+        },
+        {
+          "metric": "Bi-Weekly",
+          "label": "New Technical Deep Dives"
+        }
+      ]
+    },
+    "insights/whitepapers": {
+      "title": "Technical Whitepapers & Research",
+      "badge": "Research",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "Peer-reviewed technical research, performance benchmarks, and architectural reference implementations.",
+      "description": "Download in-depth technical whitepapers covering zero-trust identity federation, real-time streaming topologies, and energy-efficient LLM inference.",
+      "highlights": [
+        {
+          "metric": "PDF Downloads",
+          "label": "Full Architecture Blueprints"
+        },
+        {
+          "metric": "Benchmark",
+          "label": "Reproducible Test Harnesses"
+        },
+        {
+          "metric": "Code Samples",
+          "label": "Open-Source Accompanying Repos"
+        },
+        {
+          "metric": "Citations",
+          "label": "Academic & Industry Validated"
+        }
+      ]
+    },
+    "insights/analyst-insights": {
+      "title": "Analyst Insights & Market Reports",
+      "badge": "Analyst Coverage",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "Independent technology analyst commentary, quadrant placements, and market trajectory reports.",
+      "description": "Understand where enterprise technology is heading with data-backed reports from leading technology research and advisory firms.",
+      "highlights": [
+        {
+          "metric": "Gartner & IDC",
+          "label": "Featured in Vendor Guides"
+        },
+        {
+          "metric": "Market Trends",
+          "label": "Enterprise Software Spending"
+        },
+        {
+          "metric": "Forecasts",
+          "label": "The Shift to Autonomous IT"
+        },
+        {
+          "metric": "Benchmarked",
+          "label": "Top 5% Delivery Velocity"
+        }
+      ]
+    },
+    "insights/news": {
+      "title": "News & Corporate Releases",
+      "badge": "Press Room",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "Corporate updates, strategic partner milestones, and technical product announcements.",
+      "description": "Read official press releases, keynote summaries, and corporate disclosures from SkyWeb's global operations.",
+      "highlights": [
+        {
+          "metric": "Official",
+          "label": "Press Disclosures & Releases"
+        },
+        {
+          "metric": "Press Kit",
+          "label": "High-Res Brand Assets & Media"
+        },
+        {
+          "metric": "Spokespeople",
+          "label": "Executive Interview Requests"
+        },
+        {
+          "metric": "Archive",
+          "label": "5+ Years of Corporate Milestones"
+        }
+      ]
+    },
+    "insights/events": {
+      "title": "Events, Summits & Tech Talks",
+      "badge": "Events & Meetups",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "Meet our architects in person at global conferences, developer workshops, and executive roundtables.",
+      "description": "Join SkyWeb at upcoming industry summits in Dubai, Singapore, London, and Hyderabad. Attend our technical workshops on distributed systems.",
+      "highlights": [
+        {
+          "metric": "Keynotes",
+          "label": "Global Cloud Conclave 2026"
+        },
+        {
+          "metric": "Workshops",
+          "label": "Hands-on Agentic AI Labs"
+        },
+        {
+          "metric": "Roundtables",
+          "label": "Exclusive CTO Executive Dinners"
+        },
+        {
+          "metric": "Virtual",
+          "label": "Monthly Developer Webinars"
+        }
+      ]
+    },
+    "insights/bank-of-tomorrow": {
+      "title": "The Bank of Tomorrow: A Strategic Perspective",
+      "badge": "Featured Report",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "A comprehensive executive report on the convergence of real-time payments, autonomous AI underwriting, and decentralized identity in commercial banking.",
+      "description": "How top global financial institutions are restructuring their core ledgers and customer onboarding channels to compete in a borderless, digital-first economy.",
+      "highlights": [
+        {
+          "metric": "48 Pages",
+          "label": "In-Depth Architectural Analysis"
+        },
+        {
+          "metric": "12 Banks",
+          "label": "Case Study Data Synthesized"
+        },
+        {
+          "metric": "Blueprint",
+          "label": "Composable Banking Topology"
+        },
+        {
+          "metric": "Free Access",
+          "label": "Full PDF Report Download"
+        }
+      ]
+    },
+    "insights/zero-gravity-telco": {
+      "title": "Zero Gravity Telco Architecture™",
+      "badge": "Featured White Paper",
+      "category": "Insights",
+      "categoryHref": "/insights",
+      "subtitle": "Decoupling hardware and software layers to achieve zero-latency, zero-downtime, and autonomous network operations.",
+      "description": "This landmark whitepaper details the architectural paradigm shift enabling telecommunication operators to run open, cloud-native BSS/OSS stacks at a fraction of legacy cost.",
+      "highlights": [
+        {
+          "metric": "60% Lower",
+          "label": "Infrastructure Capex & Opex"
+        },
+        {
+          "metric": "Cloud Native",
+          "label": "Runs on Any Hyperscaler / Bare Metal"
+        },
+        {
+          "metric": "Deterministic",
+          "label": "5G Microsecond Slicing"
+        },
+        {
+          "metric": "Open Spec",
+          "label": "Zero Vendor Proprietary Lock-In"
+        }
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@ import {
   buildLeaderSchemas,
   buildLeadershipDirectorySchema,
   buildOrganizationSchema,
+  buildWebsiteServiceSchemas,
   matchesLeaderSearch,
 } from './leaderSeo';
 
@@ -87,5 +88,16 @@ describe('Executive Leadership SEO helpers', () => {
     expect(org['@type']).toBe('Organization');
     expect(org.founder.length).toBeGreaterThanOrEqual(2);
     expect(org.employee.length).toBe(leadersSeoData.length);
+  });
+
+  test('builds WebSite, ProfessionalService, and FAQPage schemas for website search SEO', () => {
+    const schemas = buildWebsiteServiceSchemas();
+    const types = schemas.map((s) => s['@type']);
+    expect(types).toContain('WebSite');
+    expect(types).toContain('ProfessionalService');
+    expect(types).toContain('FAQPage');
+
+    const service = schemas.find((s) => s['@type'] === 'ProfessionalService');
+    expect(service.hasOfferCatalog.itemListElement.length).toBeGreaterThanOrEqual(4);
   });
 });

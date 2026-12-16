@@ -6,11 +6,11 @@ import { buildOrganizationSchema } from '../utils/leaderSeo';
 
 const SITE_NAME = 'SkyWeb IT Solutions';
 const DEFAULT_SITE_URL = 'https://skywebitsolutions.com';
-const DEFAULT_TITLE = 'SkyWeb IT Solutions — Enterprise Software, AI & Cloud Engineering';
+const DEFAULT_TITLE = 'SkyWeb IT Solutions — Website Development, Software, AI & Cloud Engineering';
 const DEFAULT_DESCRIPTION =
-  'SkyWeb IT Solutions Pvt. Ltd. engineers scalable software, autonomous AI systems, cloud infrastructure, and enterprise digital platforms across India, UAE, and South Africa.';
+  'SkyWeb IT Solutions Pvt. Ltd. builds custom websites, scalable web applications, enterprise software, autonomous AI systems, and cloud infrastructure across India, UAE, and South Africa.';
 const DEFAULT_KEYWORDS =
-  'SkyWeb IT Solutions, Enterprise Software Development, Agentic AI Systems, Cloud Infrastructure, Digital Transformation, Hyderabad Software Company, Full-Stack Engineering';
+  'SkyWeb, SkyWeb IT Solutions, SkyWeb Website, skywebitsolutions.com, Website Development, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Development, Agentic AI Systems, Cloud Infrastructure, Digital Transformation, Hyderabad Software Company, Full-Stack Engineering';
 const DEFAULT_IMAGE = '/logo512.png';
 
 function getSiteOrigin() {
