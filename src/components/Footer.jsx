@@ -28,6 +28,7 @@ export default function Footer({ onOpenModal }) {
             <h4 className="footer-col-heading">Company</h4>
             <ul className="footer-nav-list">
               <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/about/leadership">Executive Leadership</Link></li>
               <li><Link to="/insights">Insights & Articles</Link></li>
               <li><Link to="/industries">Industries</Link></li>
               <li><Link to="/capabilities">Capabilities</Link></li>

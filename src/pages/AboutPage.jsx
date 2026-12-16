@@ -19,6 +19,12 @@ import PageHeader from '../components/PageHeader';
 import SEO, { ORGANIZATION_SCHEMA } from '../components/SEO';
 import { getTeamMembers, getTestimonials } from '../services/api';
 import { ClientReviewsGrid } from '../components/ui/profile-card-testimonial-carousel';
+import leadersSeoData from '../data/leadersSeoData.json';
+import {
+  buildLeadershipDirectorySchema,
+  isVerifiedSocialUrl,
+  resolveLeaderId,
+} from '../utils/leaderSeo';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
@@ -96,7 +102,7 @@ const hubSections = [
 ];
 
 export default function AboutPage({ onOpenModal }) {
-  const [teamMembers, setTeamMembers] = React.useState([]);
+  const [teamMembers, setTeamMembers] = React.useState(leadersSeoData);
   const [featuredTestimonials, setFeaturedTestimonials] = React.useState([]);
 
   React.useEffect(() => {
@@ -107,17 +113,23 @@ export default function AboutPage({ onOpenModal }) {
       if (data?.length) setFeaturedTestimonials(data);
     });
   }, []);
+
+  const leadershipKeywords = React.useMemo(
+    () => teamMembers.map((m) => m.name).filter(Boolean).join(', '),
+    [teamMembers]
+  );
+
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans'] pb-24">
       <SEO
         title="About Us — Engineering, Leadership & Global Delivery"
-        description="Meet SkyWeb IT Solutions' leadership and engineering teams across Hyderabad, Dubai, and Cape Town building enterprise software, AI, and cloud platforms."
-        keywords="About SkyWeb IT Solutions, SkyWeb Leadership, Hyderabad Engineering Team, Enterprise AI & Cloud Company"
+        description="Meet SkyWeb IT Solutions' executive leadership and engineering teams across Hyderabad, Dubai, and Cape Town building enterprise software, AI, and cloud platforms."
+        keywords={`About SkyWeb IT Solutions, SkyWeb Executive Leadership, ${leadershipKeywords}, Hyderabad Engineering Team, Enterprise AI & Cloud Company`}
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'About Us', url: '/about' },
         ]}
-        schema={ORGANIZATION_SCHEMA}
+        schema={[ORGANIZATION_SCHEMA, buildLeadershipDirectorySchema(teamMembers)]}
       />
       <PageHeader
         title="Software. AI. Cloud."
@@ -210,32 +222,32 @@ export default function AboutPage({ onOpenModal }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {teamMembers.map((member) => {
-              const profileSlug =
-                member.id === 'mohammed-rabbani'
-                  ? 'mohammed-rabbani-pasha'
-                  : member.id === 'ian-chenjerai'
-                    ? 'ian-tapiwa-chenjerai'
-                    : member.id === 'vikhyath-nimmalapudi'
-                      ? 'nimmalapudi-vikhyath'
-                      : member.id;
+              const profileSlug = resolveLeaderId(member.id);
+              const profilePath = `/about/leadership/${profileSlug}`;
 
               return (
                 <div
                   key={member.id}
                   className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-[#004AAD]/35 hover:shadow-lg transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-slate-100">
+                  <Link
+                    to={profilePath}
+                    className="relative aspect-[4/5] w-full overflow-hidden bg-slate-100 block"
+                    aria-label={`View ${member.name} executive profile`}
+                  >
                     <img
                       src={member.image}
-                      alt={member.name}
+                      alt={`${member.name} — ${member.role} at SkyWeb IT Solutions`}
                       className={`w-full h-full object-cover ${member.imgPosition || 'object-top'}`}
                       loading="lazy"
                     />
-                  </div>
+                  </Link>
 
                   <div className="p-5 flex flex-col flex-1">
                     <h3 className="text-lg font-bold text-slate-900 font-['DM_Sans'] leading-snug">
-                      {member.name}
+                      <Link to={profilePath} className="hover:text-[#004AAD] transition-colors">
+                        {member.name}
+                      </Link>
                     </h3>
                     <p className="text-sm font-semibold text-[#004AAD] mt-1">
                       {member.role}
@@ -244,12 +256,12 @@ export default function AboutPage({ onOpenModal }) {
                       {member.location}
                     </p>
                     <p className="text-sm text-slate-600 leading-relaxed mt-3 line-clamp-3 flex-1">
-                      {member.bio}
+                      {member.bio || member.summary}
                     </p>
 
                     <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        {member.linkedin && (
+                        {isVerifiedSocialUrl(member.linkedin) && (
                           <a
                             href={member.linkedin}
                             target="_blank"
@@ -273,7 +285,7 @@ export default function AboutPage({ onOpenModal }) {
                         )}
                       </div>
                       <Link
-                        to={`/about/leadership/${profileSlug}`}
+                        to={profilePath}
                         className="text-xs font-bold text-[#004AAD] hover:text-[#003B8A] inline-flex items-center gap-0.5"
                       >
                         <span>Profile</span>

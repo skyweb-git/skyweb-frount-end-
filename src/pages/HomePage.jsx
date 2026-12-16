@@ -198,6 +198,11 @@ export default function HomePage({ onOpenModal }) {
             '@type': 'WebSite',
             name: 'SkyWeb IT Solutions',
             url: 'https://skywebitsolutions.com',
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: 'https://skywebitsolutions.com/about/leadership?q={search_term_string}',
+              'query-input': 'required name=search_term_string',
+            },
           },
         ]}
       />

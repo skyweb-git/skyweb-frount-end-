@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SEO from '../components/SEO';
+import { isVerifiedSocialUrl, resolveLeaderId } from '../utils/leaderSeo';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
@@ -391,27 +392,36 @@ export default function SubpageView({ category: propCategory, onOpenModal }) {
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
-                    {leader.linkedin && (
-                      <a
-                        href={leader.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-all shadow-sm"
-                      >
-                        <LinkedInIcon />
-                        <span>LinkedIn</span>
-                      </a>
-                    )}
-                    {leader.email && (
-                      <a
-                        href={`mailto:${leader.email}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-[#004AAD] hover:text-white transition-all shadow-sm"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Email</span>
-                      </a>
-                    )}
+                  <div className="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      {isVerifiedSocialUrl(leader.linkedin) && (
+                        <a
+                          href={leader.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-all shadow-sm"
+                        >
+                          <LinkedInIcon />
+                          <span>LinkedIn</span>
+                        </a>
+                      )}
+                      {leader.email && (
+                        <a
+                          href={`mailto:${leader.email}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-[#004AAD] hover:text-white transition-all shadow-sm"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>Email</span>
+                        </a>
+                      )}
+                    </div>
+                    <Link
+                      to={`/about/leadership/${resolveLeaderId(leader.id)}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#004AAD] hover:text-[#003B8A]"
+                    >
+                      <span>Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </div>
               ))}

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState, useMemo } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { getLeaderById, getLeaders } from '../services/api';
 import { 
   Mail, 
@@ -11,10 +11,23 @@ import {
   Sparkles,
   Quote,
   Building2,
-  MapPin
+  MapPin,
+  HelpCircle
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SEO from '../components/SEO';
+import leadersSeoData from '../data/leadersSeoData.json';
+import {
+  buildLeaderSchemas,
+  getLeaderCanonicalPath,
+  getLeaderFaqs,
+  getLeaderKeywords,
+  getLeaderMetaDescription,
+  getLeaderMetaTitle,
+  isVerifiedSocialUrl,
+  resolveLeaderId,
+  splitLeaderName,
+} from '../utils/leaderSeo';
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
@@ -24,86 +37,127 @@ const LinkedInIcon = () => (
 
 export default function LeaderProfilePage({ onOpenModal }) {
   const { id } = useParams();
-  const navigate = useNavigate();
 
   // Scroll to top on mount or id change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
 
-  // Alias lookup for backwards compatibility
-  const aliasMap = {
-    'ian-chenjerai': 'ian-tapiwa-chenjerai',
-    'mohammed-rabbani': 'mohammed-rabbani-pasha',
-    'vikhyath-nimmalapudi': 'nimmalapudi-vikhyath',
-    'uday-sangisetti': 'uday-kumar-sangisetti'
-  };
+  const lookupId = resolveLeaderId(id);
+  const snapshotMatch = useMemo(
+    () => leadersSeoData.find((item) => resolveLeaderId(item.id) === lookupId) || null,
+    [lookupId]
+  );
 
-  const lookupId = aliasMap[id] || id;
-  const [leader, setLeader] = useState(null);
-  const [allLeaders, setAllLeaders] = useState([]);
+  const [leader, setLeader] = useState(snapshotMatch);
+  const [allLeaders, setAllLeaders] = useState(leadersSeoData);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
+    let active = true;
+    setLeader(snapshotMatch);
+    setNotFound(false);
+
     getLeaderById(lookupId).then((res) => {
-      if (res) setLeader(res);
+      if (!active) return;
+      if (res) {
+        setLeader(snapshotMatch ? { ...snapshotMatch, ...res } : res);
+      } else if (!snapshotMatch) {
+        setNotFound(true);
+      }
     });
     getLeaders().then((res) => {
+      if (!active) return;
       if (res?.allLeadersList?.length) setAllLeaders(res.allLeadersList);
     });
-  }, [lookupId]);
+
+    return () => {
+      active = false;
+    };
+  }, [lookupId, snapshotMatch]);
+
+  if (notFound) {
+    return (
+      <div className="min-h-screen bg-[#f6f4ee] flex items-center justify-center py-24 px-6 text-slate-700 font-['DM_Sans']">
+        <SEO
+          title="Executive Profile Not Found"
+          description="The requested executive leadership profile could not be found."
+          noindex
+        />
+        <div className="max-w-md text-center bg-white rounded-2xl border border-slate-200 p-8 shadow-sm">
+          <h1 className="text-2xl font-extrabold text-slate-900 mb-2">Profile Not Found</h1>
+          <p className="text-sm text-slate-600 mb-6">
+            We couldn't find an executive leadership profile matching this URL.
+          </p>
+          <Link
+            to="/about/leadership"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#004AAD] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#003B8A] transition-colors"
+          >
+            <span>Browse Executive Leadership</span>
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (!leader) {
     return (
       <div className="min-h-screen bg-[#f6f4ee] flex items-center justify-center py-24 text-slate-500 font-['DM_Sans']">
         <div className="text-center">
           <div className="inline-block animate-spin w-8 h-8 border-4 border-[#004AAD] border-t-transparent rounded-full mb-3"></div>
-          <p className="text-sm font-medium">Fetching leader profile from backend API...</p>
+          <p className="text-sm font-medium">Loading executive profile...</p>
         </div>
       </div>
     );
   }
 
+  const canonicalLeader = { ...leader, id: resolveLeaderId(leader.id || lookupId) };
+  const { givenName, familyName } = splitLeaderName(canonicalLeader.name);
+  const leaderFaqs = getLeaderFaqs(canonicalLeader);
+  const focusItems =
+    (Array.isArray(canonicalLeader.focusAreas) && canonicalLeader.focusAreas.length)
+      ? canonicalLeader.focusAreas
+      : (Array.isArray(canonicalLeader.focus) ? canonicalLeader.focus : []);
+
   // Filter other leaders to browse
-  const otherLeaders = allLeaders.filter((l) => l.id !== leader.id);
+  const otherLeaders = allLeaders.filter(
+    (l) => resolveLeaderId(l.id) !== canonicalLeader.id
+  );
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-slate-900 font-['DM_Sans'] antialiased">
       <SEO
-        title={`${leader.name} — ${leader.role}`}
-        description={leader.bio || leader.summary || leader.headline || `${leader.name}, ${leader.role} at SkyWeb IT Solutions Pvt. Ltd.`}
-        image={leader.image}
+        title={getLeaderMetaTitle(canonicalLeader)}
+        rawTitle
+        description={getLeaderMetaDescription(canonicalLeader)}
+        keywords={getLeaderKeywords(canonicalLeader)}
+        canonical={getLeaderCanonicalPath(canonicalLeader)}
+        image={canonicalLeader.image}
+        ogImageAlt={`${canonicalLeader.name} — ${canonicalLeader.role} at SkyWeb IT Solutions`}
         type="profile"
+        author={canonicalLeader.name}
+        profileFirstName={givenName}
+        profileLastName={familyName}
+        profileUsername={canonicalLeader.id}
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'About Us', url: '/about' },
           { name: 'Leadership', url: '/about/leadership' },
-          { name: leader.name },
+          { name: canonicalLeader.name, url: getLeaderCanonicalPath(canonicalLeader) },
         ]}
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: leader.name,
-          jobTitle: leader.role,
-          description: leader.bio || leader.summary || leader.headline,
-          image: leader.image,
-          email: leader.email ? `mailto:${leader.email}` : undefined,
-          sameAs: [leader.linkedin, leader.twitter].filter(Boolean),
-          worksFor: {
-            '@type': 'Organization',
-            name: leader.company || 'SkyWeb IT Solutions Pvt. Ltd.',
-          },
-        }}
+        schema={buildLeaderSchemas(canonicalLeader)}
       />
       
       <PageHeader
-        title={leader.name}
-        subtitle={leader.role}
+        title={canonicalLeader.name}
+        subtitle={canonicalLeader.role}
         backTo="/about/leadership"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'About Us', href: '/about' },
           { label: 'Leadership', href: '/about/leadership' },
-          { label: leader.name },
+          { label: canonicalLeader.name },
         ]}
       />
 
@@ -118,35 +172,37 @@ export default function LeaderProfilePage({ onOpenModal }) {
                 {/* Portrait Card */}
                 <div className="relative aspect-[3/3.7] w-full rounded-xl overflow-hidden bg-[#d6d8db] flex items-end justify-center shadow-inner group">
                   <img
-                    src={leader.image}
-                    alt={leader.name}
+                    src={canonicalLeader.image}
+                    alt={`${canonicalLeader.name} — ${canonicalLeader.role} at SkyWeb IT Solutions`}
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-103"
                   />
                 </div>
 
                 {/* Identity & Role */}
                 <div className="mt-6">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 font-['DM_Sans']">
-                    {leader.name}
-                  </h1>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-900 font-['DM_Sans']">
+                    {canonicalLeader.name}
+                  </h2>
                   <p className="text-sm font-semibold text-[#004AAD] mt-1">
-                    {leader.role}
+                    {canonicalLeader.role}
                   </p>
                   <p className="text-xs text-slate-500 font-medium mt-0.5">
-                    {leader.company}
+                    {canonicalLeader.company || 'SkyWeb IT Solutions Pvt. Ltd.'}
                   </p>
 
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 mt-3">
-                    <MapPin className="w-3.5 h-3.5 text-[#004AAD]" />
-                    <span>{leader.location}</span>
-                  </div>
+                  {canonicalLeader.location && (
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 mt-3">
+                      <MapPin className="w-3.5 h-3.5 text-[#004AAD]" />
+                      <span>{canonicalLeader.location}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Direct Action Buttons */}
                 <div className="mt-6 pt-6 border-t border-slate-100 flex flex-col gap-2.5">
-                  {leader.linkedin && (
+                  {isVerifiedSocialUrl(canonicalLeader.linkedin) && (
                     <a
-                      href={leader.linkedin}
+                      href={canonicalLeader.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#0A66C2] hover:bg-[#084e96] text-white transition-all shadow-sm"
@@ -156,13 +212,13 @@ export default function LeaderProfilePage({ onOpenModal }) {
                     </a>
                   )}
 
-                  {leader.email && (
+                  {canonicalLeader.email && (
                     <a
-                      href={`mailto:${leader.email}`}
+                      href={`mailto:${canonicalLeader.email}`}
                       className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all"
                     >
                       <Mail className="w-4 h-4 text-slate-600" />
-                      <span>{leader.email}</span>
+                      <span>{canonicalLeader.email}</span>
                     </a>
                   )}
 
@@ -191,11 +247,11 @@ export default function LeaderProfilePage({ onOpenModal }) {
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['DM_Sans'] leading-snug mb-5">
-                  {leader.headline || `${leader.name} — ${leader.role}`}
+                  {canonicalLeader.headline || `${canonicalLeader.name} — ${canonicalLeader.role}`}
                 </h2>
 
                 <p className="text-base sm:text-[16.5px] text-slate-700 leading-relaxed font-normal mb-8">
-                  {leader.summary}
+                  {canonicalLeader.summary || canonicalLeader.bio}
                 </p>
 
                 {/* Signature Leadership Philosophy Callout */}
@@ -229,7 +285,7 @@ export default function LeaderProfilePage({ onOpenModal }) {
               </div>
 
               {/* Core Focus & Strategic Oversight */}
-              {leader.focusAreas && leader.focusAreas.length > 0 && (
+              {focusItems.length > 0 && (
                 <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-8 sm:p-10">
                   <div className="flex items-center gap-2 mb-2">
                     <CheckCircle2 className="w-4 h-4 text-[#004AAD]" />
@@ -242,7 +298,7 @@ export default function LeaderProfilePage({ onOpenModal }) {
                   </h4>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {leader.focusAreas.map((area, aIdx) => (
+                    {focusItems.map((area, aIdx) => (
                       <div 
                         key={aIdx} 
                         className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 hover:bg-[#004AAD]/5 border border-slate-100 transition-colors"
@@ -425,6 +481,34 @@ export default function LeaderProfilePage({ onOpenModal }) {
                 </div>
               )}
 
+              {/* Executive Quick Facts & FAQ */}
+              {leaderFaqs.length > 0 && (
+                <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-8 sm:p-10">
+                  <div className="flex items-center gap-2 mb-2">
+                    <HelpCircle className="w-4 h-4 text-[#004AAD]" />
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono">
+                      EXECUTIVE QUICK FACTS
+                    </h3>
+                  </div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-6">
+                    Frequently Asked Questions About {canonicalLeader.name}
+                  </h4>
+
+                  <dl className="space-y-4">
+                    {leaderFaqs.map((faq, fIdx) => (
+                      <div key={fIdx} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <dt className="text-sm font-bold text-slate-900 mb-1.5">
+                          {faq.question}
+                        </dt>
+                        <dd className="text-sm text-slate-600 leading-relaxed">
+                          {faq.answer}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
             </div>
           </div>
         </div>
@@ -452,36 +536,39 @@ export default function LeaderProfilePage({ onOpenModal }) {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-            {otherLeaders.map((other) => (
-              <div
-                key={other.id}
-                onClick={() => navigate(`/about/leadership/${other.id}`)}
-                className="group cursor-pointer bg-white rounded-xl border border-slate-200/90 hover:border-[#004AAD]/50 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col"
-              >
-                <div className="relative aspect-[3/3.6] w-full bg-[#d6d8db] overflow-hidden">
-                  <img
-                    src={other.image}
-                    alt={other.name}
-                    className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-103 transition-all duration-500"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 group-hover:text-[#004AAD] transition-colors line-clamp-1">
-                      {other.name}
-                    </h4>
-                    <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 line-clamp-1">
-                      {other.role}
-                    </p>
+            {otherLeaders.map((other) => {
+              const otherPath = getLeaderCanonicalPath(other);
+              return (
+                <Link
+                  key={other.id}
+                  to={otherPath}
+                  className="group bg-white rounded-xl border border-slate-200/90 hover:border-[#004AAD]/50 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col"
+                >
+                  <div className="relative aspect-[3/3.6] w-full bg-[#d6d8db] overflow-hidden">
+                    <img
+                      src={other.image}
+                      alt={`${other.name} — ${other.role} at SkyWeb IT Solutions`}
+                      className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-103 transition-all duration-500"
+                      loading="lazy"
+                    />
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-[#004AAD]">
-                    <span>View Profile</span>
-                    <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  <div className="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-900 group-hover:text-[#004AAD] transition-colors line-clamp-1">
+                        {other.name}
+                      </h4>
+                      <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 line-clamp-1">
+                        {other.role}
+                      </p>
+                    </div>
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-[#004AAD]">
+                      <span>View Profile</span>
+                      <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

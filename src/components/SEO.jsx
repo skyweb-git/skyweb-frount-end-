@@ -1,6 +1,8 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
+import leadersSeoData from '../data/leadersSeoData.json';
+import { buildOrganizationSchema } from '../utils/leaderSeo';
 
 const SITE_NAME = 'SkyWeb IT Solutions';
 const DEFAULT_SITE_URL = 'https://skywebitsolutions.com';
@@ -28,24 +30,7 @@ export function toAbsoluteUrl(pathOrUrl, origin = getSiteOrigin()) {
   return `${origin}${normalizedPath}`;
 }
 
-export const ORGANIZATION_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'SkyWeb IT Solutions Pvt. Ltd.',
-  alternateName: 'SkyWeb',
-  url: DEFAULT_SITE_URL,
-  logo: `${DEFAULT_SITE_URL}/logo512.png`,
-  description: DEFAULT_DESCRIPTION,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Hyderabad',
-    addressRegion: 'Telangana',
-    addressCountry: 'IN',
-  },
-  sameAs: [
-    'https://www.linkedin.com/company/skyweb-it-solutions/',
-  ],
-};
+export const ORGANIZATION_SCHEMA = buildOrganizationSchema(leadersSeoData, DEFAULT_SITE_URL);
 
 export default function SEO({
   title,
@@ -54,11 +39,15 @@ export default function SEO({
   keywords,
   canonical,
   image,
+  ogImageAlt,
   type = 'website',
   noindex = false,
   publishedTime,
   modifiedTime,
   author,
+  profileFirstName,
+  profileLastName,
+  profileUsername,
   breadcrumbs,
   schema,
 }) {
@@ -120,6 +109,16 @@ export default function SEO({
       <meta property="og:description" content={resolvedDescription} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={resolvedImage} />
+      {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+      {type === 'profile' && profileFirstName && (
+        <meta property="profile:first_name" content={profileFirstName} />
+      )}
+      {type === 'profile' && profileLastName && (
+        <meta property="profile:last_name" content={profileLastName} />
+      )}
+      {type === 'profile' && profileUsername && (
+        <meta property="profile:username" content={profileUsername} />
+      )}
       {publishedTime && <meta property="article:published_time" content={publishedTime} />}
       {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
       {author && type === 'article' && <meta property="article:author" content={author} />}
@@ -129,6 +128,7 @@ export default function SEO({
       <meta name="twitter:title" content={resolvedTitle} />
       <meta name="twitter:description" content={resolvedDescription} />
       <meta name="twitter:image" content={resolvedImage} />
+      {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
       {/* Structured Data (JSON-LD) */}
       {jsonLdList.map((item, idx) => (
