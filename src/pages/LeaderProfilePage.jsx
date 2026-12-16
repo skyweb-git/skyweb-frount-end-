@@ -15,10 +15,11 @@ import {
   HelpCircle
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import SEO from '../components/SEO';
+import SEO, { ORGANIZATION_SCHEMA } from '../components/SEO';
 import leadersSeoData from '../data/leadersSeoData.json';
 import {
   buildLeaderSchemas,
+  getLeaderAlternateNames,
   getLeaderCanonicalPath,
   getLeaderFaqs,
   getLeaderKeywords,
@@ -28,6 +29,21 @@ import {
   resolveLeaderId,
   splitLeaderName,
 } from '../utils/leaderSeo';
+
+function mergeLeaderProfile(snapshot, remote) {
+  if (!snapshot) return remote;
+  if (!remote) return snapshot;
+  const merged = { ...snapshot };
+  for (const [key, val] of Object.entries(remote)) {
+    if (val === undefined || val === null) continue;
+    if (typeof val === 'string' && !val.trim()) continue;
+    if (Array.isArray(val) && val.length === 0 && Array.isArray(snapshot[key]) && snapshot[key].length > 0) {
+      continue;
+    }
+    merged[key] = val;
+  }
+  return merged;
+}
 
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
@@ -61,7 +77,7 @@ export default function LeaderProfilePage({ onOpenModal }) {
     getLeaderById(lookupId).then((res) => {
       if (!active) return;
       if (res) {
-        setLeader(snapshotMatch ? { ...snapshotMatch, ...res } : res);
+        setLeader(mergeLeaderProfile(snapshotMatch, res));
       } else if (!snapshotMatch) {
         setNotFound(true);
       }
@@ -115,6 +131,9 @@ export default function LeaderProfilePage({ onOpenModal }) {
   const canonicalLeader = { ...leader, id: resolveLeaderId(leader.id || lookupId) };
   const { givenName, familyName } = splitLeaderName(canonicalLeader.name);
   const leaderFaqs = getLeaderFaqs(canonicalLeader);
+  const nameVariants = getLeaderAlternateNames(canonicalLeader).filter(
+    (n) => !/skyweb/i.test(n)
+  );
   const focusItems =
     (Array.isArray(canonicalLeader.focusAreas) && canonicalLeader.focusAreas.length)
       ? canonicalLeader.focusAreas
@@ -146,7 +165,7 @@ export default function LeaderProfilePage({ onOpenModal }) {
           { name: 'Leadership', url: '/about/leadership' },
           { name: canonicalLeader.name, url: getLeaderCanonicalPath(canonicalLeader) },
         ]}
-        schema={buildLeaderSchemas(canonicalLeader)}
+        schema={[ORGANIZATION_SCHEMA, ...buildLeaderSchemas(canonicalLeader)]}
       />
       
       <PageHeader
@@ -195,6 +214,12 @@ export default function LeaderProfilePage({ onOpenModal }) {
                       <MapPin className="w-3.5 h-3.5 text-[#004AAD]" />
                       <span>{canonicalLeader.location}</span>
                     </div>
+                  )}
+
+                  {nameVariants.length > 0 && (
+                    <p className="text-[11px] text-slate-400 mt-2.5 leading-relaxed">
+                      Also known as: {nameVariants.join(' · ')}
+                    </p>
                   )}
                 </div>
 

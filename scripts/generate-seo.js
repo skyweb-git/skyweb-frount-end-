@@ -900,7 +900,7 @@ async function run() {
       profileFirstName: givenName,
       profileLastName: familyName,
       profileUsername: leader.id,
-      schemas: [...buildLeaderSchemas(leader, SITE_URL), breadcrumbsSchema],
+      schemas: [orgSchema, ...buildLeaderSchemas(leader, SITE_URL), breadcrumbsSchema],
       rootHtml: renderLeaderPrerenderHtml(leader, leaders),
     });
 

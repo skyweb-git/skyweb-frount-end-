@@ -85,7 +85,19 @@ function truncateText(text = '', maxLen = 158) {
   if (clean.length <= maxLen) return clean;
   const sliced = clean.slice(0, maxLen - 1);
   const lastSpace = sliced.lastIndexOf(' ');
-  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+  const trimmed = (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced)
+    .replace(/[\s|,;:\-–—]+$/, '')
+    .trim();
+  return `${trimmed}…`;
+}
+
+function getShortLocation(location = '') {
+  const parts = String(location || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) return parts[0] || '';
+  return `${parts[0]}, ${parts[parts.length - 1]}`;
 }
 
 function getLeaderMetaTitle(leader = {}) {
@@ -96,12 +108,28 @@ function getLeaderMetaTitle(leader = {}) {
 }
 
 function getLeaderMetaDescription(leader = {}) {
-  const company = leader.company || 'SkyWeb IT Solutions Pvt. Ltd.';
-  const location = leader.location ? ` (${leader.location})` : '';
-  const lead = `${leader.name} is ${leader.role || 'an Executive Leader'} at ${company}${location}.`;
-  const detail = leader.headline || leader.bio || leader.summary || '';
-  if (!detail) return truncateText(lead, 160);
-  const combined = `${lead} ${detail}`;
+  const shortLoc = getShortLocation(leader.location);
+  const lead = `${leader.name} is ${leader.role || 'an Executive Leader'} at SkyWeb IT Solutions${shortLoc ? ` (${shortLoc})` : ''}.`;
+  const rawDetail = String(leader.summary || leader.bio || leader.headline || '')
+    .replace(/\bPvt\.\s*Ltd\./gi, 'Pvt Ltd')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!rawDetail) return truncateText(lead, 160);
+
+  const sentences = rawDetail.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const distinctSentence = sentences.find(
+    (s) => !s.toLowerCase().startsWith(String(leader.name || '').toLowerCase())
+  );
+  let detail = distinctSentence || '';
+  if (!detail && sentences[0]) {
+    const commaIdx = sentences[0].indexOf(',');
+    if (commaIdx > -1 && commaIdx < sentences[0].length - 10) {
+      const clause = sentences[0].slice(commaIdx + 1).trim();
+      detail = clause.charAt(0).toUpperCase() + clause.slice(1);
+    }
+  }
+  const combined = detail ? `${lead} ${detail}` : lead;
   return truncateText(combined, 160);
 }
 

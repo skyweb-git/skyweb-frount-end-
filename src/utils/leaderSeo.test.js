@@ -28,6 +28,8 @@ describe('Executive Leadership SEO helpers', () => {
       expect(title).toContain('SkyWeb IT Solutions');
       expect(desc.length).toBeGreaterThan(40);
       expect(desc.length).toBeLessThanOrEqual(165);
+      expect(desc).not.toContain('Ltd.,');
+      expect(desc).not.toMatch(/\|\s*Bhoj…$/);
       expect(keywords).toContain(leader.name);
       expect(faqs.length).toBeGreaterThanOrEqual(3);
 

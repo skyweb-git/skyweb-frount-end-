@@ -8,7 +8,8 @@ import TrustedByFlowShowcase from '../components/TrustedByFlowShowcase';
 import { DestinationCard } from '../components/ui/card-21';
 import { NotchedProjectCard } from '../components/ui/notched-project-card';
 import SEO, { ORGANIZATION_SCHEMA } from '../components/SEO';
-import { buildWebsiteServiceSchemas } from '../utils/leaderSeo';
+import leadersSeoData from '../data/leadersSeoData.json';
+import { buildWebsiteServiceSchemas, getLeaderCanonicalPath } from '../utils/leaderSeo';
 
 const capabilityIcons = [Server, Code2, Cpu, Cloud, Smartphone, ShieldCheck];
 
@@ -901,6 +902,62 @@ export default function HomePage({ onOpenModal }) {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= EXECUTIVE LEADERSHIP ================= */}
+      <section className="site-section bg-white border-t border-slate-100" id="leadership">
+        <div className="section-container">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl">
+              <span className="section-eyebrow">LEADERSHIP</span>
+              <h2 className="section-headline">
+                Executive <span className="accent-text">Leadership</span>
+              </h2>
+              <p className="section-subhead">
+                Meet the founders, directors, and engineering leaders driving SkyWeb IT Solutions.
+              </p>
+            </div>
+            <Link
+              to="/about/leadership"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#004AAD] text-white text-xs font-bold uppercase tracking-wider transition-colors self-start sm:self-auto shrink-0"
+            >
+              <span>View Directory</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+            {leadersSeoData.map((leader) => {
+              const profilePath = getLeaderCanonicalPath(leader);
+              return (
+                <Link
+                  key={leader.id}
+                  to={profilePath}
+                  className="group rounded-xl border border-slate-200 bg-[#fafbfc] hover:bg-white hover:border-[#004AAD]/45 hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col"
+                >
+                  <div className="aspect-[3/3.5] w-full bg-[#d6d8db] overflow-hidden">
+                    <img
+                      src={leader.image}
+                      alt={`${leader.name} — ${leader.role} at SkyWeb IT Solutions`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                    />
+                  </div>
+                  <div className="p-3 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-xs font-bold text-slate-900 group-hover:text-[#004AAD] transition-colors leading-snug">
+                        {leader.name}
+                      </h3>
+                      <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-snug">
+                        {leader.role}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
