@@ -16,7 +16,9 @@ export default function TechStackPage({ onOpenModal }) {
     <div>
       <SEO
         title="Technology Stack — Cloud, AI, Frontend & Backend Frameworks"
+        canonical="/tech-stack"
         description="Explore the frameworks, cloud infrastructure, databases, and AI toolchains SkyWeb IT Solutions uses to ship resilient enterprise platforms."
+        keywords="React, Next.js, Node.js, TypeScript, Python, AWS, MongoDB, PostgreSQL, Docker, Kubernetes, SkyWeb Tech Stack"
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'Tech Stack', url: '/tech-stack' },

@@ -16,6 +16,7 @@ export default function WorkPage({ onOpenModal }) {
     <div>
       <SEO
         title="Our Work — Websites, Case Studies & Enterprise Platforms"
+        canonical="/work"
         description="Custom websites, e-commerce storefronts, AI platforms, and enterprise software delivered by SkyWeb IT Solutions across global markets."
         keywords="SkyWeb Portfolio, Website Case Studies, E-Commerce Websites, Digital Platforms, Software Engineering Work, SkyWeb IT Solutions"
         breadcrumbs={[

@@ -16,6 +16,7 @@ export default function CareersPage({ onOpenModal }) {
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <SEO
         title="Careers — Software, AI & Cloud Engineering Roles"
+        canonical="/careers"
         description="Join SkyWeb IT Solutions. Work on high-ownership enterprise software, AI agent systems, and cloud infrastructure with engineering teams in Hyderabad and globally."
         keywords="SkyWeb Careers, Software Engineer Jobs Hyderabad, AI Engineer Jobs, Full-Stack Developer Openings"
         breadcrumbs={[

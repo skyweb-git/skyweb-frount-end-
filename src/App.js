@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import './App.css';
 
@@ -28,6 +28,7 @@ import ServicesPage from './pages/ServicesPage';
 import ProcessPage from './pages/ProcessPage';
 import TechStackPage from './pages/TechStackPage';
 import WorkPage from './pages/WorkPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   const handleOpenModal = () => {
@@ -72,7 +73,7 @@ function App() {
             <Route path="/work" element={<WorkPage onOpenModal={handleOpenModal} />} />
 
             {/* Fallback */}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
 

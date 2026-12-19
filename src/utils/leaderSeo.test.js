@@ -101,5 +101,9 @@ describe('Executive Leadership SEO helpers', () => {
 
     const service = schemas.find((s) => s['@type'] === 'ProfessionalService');
     expect(service.hasOfferCatalog.itemListElement.length).toBeGreaterThanOrEqual(4);
+
+    const website = schemas.find((s) => s['@type'] === 'WebSite');
+    expect(website.name).toBe('SkyWeb');
+    expect(website.alternateName).toContain('SkyWeb IT Solutions');
   });
 });

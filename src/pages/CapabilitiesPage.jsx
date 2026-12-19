@@ -73,6 +73,7 @@ export default function CapabilitiesPage({ onOpenModal }) {
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <SEO
         title="Website, Software, AI & Enterprise Technology Capabilities"
+        canonical="/capabilities"
         description="Explore SkyWeb IT Solutions capabilities: Custom Website & Web Engineering, Software Engineering, Applied AI, Cloud & Infrastructure, Digital Platforms, and UI/UX Design."
         keywords="Website Engineering, Web Development, Software Engineering, Applied AI, Cloud Infrastructure, Digital Platforms, Business Technology, Experience Services, SkyWeb Capabilities"
         breadcrumbs={[

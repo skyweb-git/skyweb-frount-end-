@@ -426,8 +426,14 @@ function buildWebsiteServiceSchemas(origin = SITE_URL) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
-    name: 'SkyWeb IT Solutions',
-    alternateName: ['SkyWeb', 'SkyWeb Website', 'SkyWeb Private Limited'],
+    name: 'SkyWeb',
+    alternateName: [
+      'SkyWeb IT Solutions',
+      'SkyWeb IT Solutions Pvt. Ltd.',
+      'SkyWeb Website',
+      'SkyWeb Private Limited',
+      'skywebitsolutions.com',
+    ],
     url: `${baseUrl}/`,
     publisher: {
       '@id': `${baseUrl}/#organization`,

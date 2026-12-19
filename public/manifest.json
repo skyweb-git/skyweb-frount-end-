@@ -1,6 +1,17 @@
 {
+  "id": "/",
   "short_name": "SkyWeb",
-  "name": "SkyWeb Private Limited",
+  "name": "SkyWeb — IT Solutions Pvt. Ltd.",
+  "description": "Custom websites, scalable web applications, enterprise software, autonomous AI systems, and cloud infrastructure across India, UAE, and South Africa.",
+  "lang": "en",
+  "dir": "ltr",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#004AAD",
+  "background_color": "#ffffff",
+  "categories": ["business", "technology", "productivity"],
   "icons": [
     {
       "src": "favicon.ico",
@@ -8,14 +19,14 @@
       "type": "image/x-icon"
     },
     {
-      "src": "favicon-32x32.png",
-      "type": "image/png",
-      "sizes": "32x32"
-    },
-    {
       "src": "favicon-16x16.png",
       "type": "image/png",
       "sizes": "16x16"
+    },
+    {
+      "src": "favicon-32x32.png",
+      "type": "image/png",
+      "sizes": "32x32"
     },
     {
       "src": "apple-touch-icon.png",
@@ -25,16 +36,14 @@
     {
       "src": "logo192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any"
     },
     {
       "src": "logo512.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any"
     }
-  ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#004AAD",
-  "background_color": "#ffffff"
+  ]
 }

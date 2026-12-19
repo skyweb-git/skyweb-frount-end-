@@ -15,6 +15,7 @@ export default function SolutionsPage({ onOpenModal }) {
     <div>
       <SEO
         title="Website, Software, AI & Cloud Business Solutions"
+        canonical="/solutions"
         description="End-to-end custom websites, web portals, enterprise software, AI, and cloud solutions designed for business operations, digital products, and scalable growth."
         keywords="Custom Website Solutions, Business Web Portals, E-Commerce Website Development, Enterprise Software Solutions, AI & Cloud Solutions, SkyWeb IT Solutions"
         breadcrumbs={[

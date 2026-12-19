@@ -46,6 +46,7 @@ export default function InsightsPage({ onOpenModal }) {
     <div className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans']">
       <SEO
         title="Insights & News — Engineering Perspectives & Press"
+        canonical="/insights"
         description="Explore technology insights, engineering perspectives, digital transformation strategies, and official press coverage from SkyWeb IT Solutions Pvt. Ltd."
         keywords="SkyWeb Insights, Engineering Blog, AI Transformation Papers, Tech News & Press"
         breadcrumbs={[

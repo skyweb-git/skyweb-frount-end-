@@ -16,7 +16,9 @@ export default function ProcessPage({ onOpenModal }) {
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <SEO
         title="Engineering Delivery Process — Discovery to Production"
+        canonical="/process"
         description="A structured engineering delivery path from technical discovery and architecture design to production deployment and SLA support."
+        keywords="Software Delivery Process, Website Development Process, Agile Engineering, DevOps Delivery, SLA Support, SkyWeb Process"
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'Process', url: '/process' },

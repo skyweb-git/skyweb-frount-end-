@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SEO, { toAbsoluteUrl } from '../components/SEO';
+import { toIsoDate } from '../utils/seoConfig';
 import { getInsightBySlug, getInsights } from '../services/api';
 
 export default function InsightArticlePage({ onOpenModal }) {
@@ -61,6 +62,11 @@ export default function InsightArticlePage({ onOpenModal }) {
     article.canonicalUrl && !/skywebit\.com/i.test(article.canonicalUrl)
       ? article.canonicalUrl
       : canonicalPath;
+  const publishedIso = toIsoDate(article.date || article.publishedDate);
+  const modifiedIso = toIsoDate(article.modifiedDate || article.updatedAt || article.date || article.publishedDate);
+  const articleTags = Array.isArray(article.tags) && article.tags.length
+    ? article.tags
+    : (article.category ? [article.category] : []);
 
   return (
     <main className="min-h-screen bg-[#fafbfc] text-slate-900 font-['DM_Sans'] pb-20">
@@ -69,9 +75,13 @@ export default function InsightArticlePage({ onOpenModal }) {
         description={article.metaDescription || article.description || article.excerpt}
         canonical={normalizedCanonical}
         image={article.image}
+        ogImageAlt={article.imageAlt || article.title}
         type="article"
-        publishedTime={article.date || article.publishedDate}
+        publishedTime={publishedIso}
+        modifiedTime={modifiedIso}
         author={article.author?.name || 'SkyWeb Engineering'}
+        articleSection={article.category}
+        articleTags={articleTags}
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'Insights', url: '/insights' },
@@ -84,7 +94,8 @@ export default function InsightArticlePage({ onOpenModal }) {
           description: article.metaDescription || article.description || article.excerpt,
           image: toAbsoluteUrl(article.image),
           mainEntityOfPage: toAbsoluteUrl(canonicalPath),
-          datePublished: article.date || article.publishedDate,
+          ...(publishedIso ? { datePublished: publishedIso } : {}),
+          ...(modifiedIso ? { dateModified: modifiedIso } : {}),
           author: {
             '@type': 'Person',
             name: article.author?.name || 'SkyWeb Editorial',

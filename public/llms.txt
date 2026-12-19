@@ -1,0 +1,25 @@
+# SkyWeb IT Solutions Pvt. Ltd.
+
+> SkyWeb IT Solutions builds custom websites, scalable web applications, enterprise software, autonomous AI systems, and cloud infrastructure across India, UAE, and South Africa.
+
+- Official Website: https://skywebitsolutions.com/
+- Headquarters: Cohort, HITEC City, Madhapur, Hyderabad, Telangana 500081, India
+- Contact Email: offical@skywebitsolutions.com
+- Phone: +91-9121428210
+- Sitemap: https://skywebitsolutions.com/sitemap.xml
+
+## Primary Sections
+
+- [Home](https://skywebitsolutions.com/): Overview of SkyWeb website, software, AI, and cloud engineering.
+- [Services](https://skywebitsolutions.com/services): Custom websites, software systems, AI automation, and cloud solutions.
+- [Capabilities](https://skywebitsolutions.com/capabilities): Full capability directory across engineering, AI, cloud, and digital platforms.
+- [Solutions](https://skywebitsolutions.com/solutions): End-to-end business technology solutions.
+- [Our Work](https://skywebitsolutions.com/work): Delivered client websites, platforms, and case studies.
+- [Industries](https://skywebitsolutions.com/industries): Sector-ready solutions for FinTech, healthcare, retail, manufacturing, and telecom.
+- [Insights & News](https://skywebitsolutions.com/insights): Engineering perspectives, articles, and press coverage.
+- [About Us](https://skywebitsolutions.com/about): Company overview and global delivery hubs.
+- [Executive Leadership](https://skywebitsolutions.com/about/leadership): Founders, directors, and leadership team profiles.
+- [Process](https://skywebitsolutions.com/process): Engineering delivery process from discovery to production.
+- [Tech Stack](https://skywebitsolutions.com/tech-stack): Core frameworks, databases, cloud, and AI toolchains.
+- [Careers](https://skywebitsolutions.com/careers): Engineering, AI, and design roles.
+- [Contact](https://skywebitsolutions.com/contact): Start a project or technical consultation.

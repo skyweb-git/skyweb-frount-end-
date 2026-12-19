@@ -21,6 +21,21 @@ const {
   buildWebsiteServiceSchemas,
 } = require('../src/utils/leaderSeo');
 
+const {
+  SITE_NAME,
+  SITE_LEGAL_NAME,
+  DEFAULT_LOCALE,
+  ALTERNATE_LOCALES,
+  HREFLANG_CODES,
+  DEFAULT_GEO,
+  INDEX_ROBOTS,
+  NOINDEX_FOLLOW_ROBOTS,
+  detectImageMimeType,
+  toIsoDate,
+  safeJsonLd,
+  buildWebPageSchema,
+} = require('../src/utils/seoConfig');
+
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const BUILD_DIR = path.join(ROOT_DIR, 'build');
@@ -28,6 +43,83 @@ const LOCAL_SNAPSHOT_PATH = path.join(ROOT_DIR, 'src', 'data', 'leadersSeoData.j
 const LOCAL_SITE_SNAPSHOT_PATH = path.join(ROOT_DIR, 'src', 'data', 'siteSeoData.json');
 const BACKEND_DATA_DIR = path.resolve(ROOT_DIR, '../backend/data');
 const BACKEND_LEADERS_PATH = path.join(BACKEND_DATA_DIR, 'allLeadersList.json');
+
+const imageDimensionCache = new Map();
+
+function readPngDimensions(buf) {
+  if (buf.length < 24) return null;
+  // PNG signature: 89 50 4E 47 0D 0A 1A 0A
+  if (buf[0] !== 0x89 || buf[1] !== 0x50 || buf[2] !== 0x4e || buf[3] !== 0x47) return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function readJpegDimensions(buf) {
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let offset = 2;
+  while (offset + 9 < buf.length) {
+    if (buf[offset] !== 0xff) {
+      offset += 1;
+      continue;
+    }
+    const marker = buf[offset + 1];
+    // Skip padding bytes (0xFF)
+    if (marker === 0xff) {
+      offset += 1;
+      continue;
+    }
+    // Standalone markers without length
+    if (marker === 0xd8 || marker === 0xd9 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      offset += 2;
+      continue;
+    }
+    const segmentLength = buf.readUInt16BE(offset + 2);
+    // SOF0..SOF3, SOF5..SOF7, SOF9..SOF11, SOF13..SOF15
+    if (
+      (marker >= 0xc0 && marker <= 0xc3) ||
+      (marker >= 0xc5 && marker <= 0xc7) ||
+      (marker >= 0xc9 && marker <= 0xcb) ||
+      (marker >= 0xcd && marker <= 0xcf)
+    ) {
+      return {
+        height: buf.readUInt16BE(offset + 5),
+        width: buf.readUInt16BE(offset + 7),
+      };
+    }
+    if (segmentLength < 2) break;
+    offset += 2 + segmentLength;
+  }
+  return null;
+}
+
+function getLocalImageDimensions(imageUrl = '') {
+  if (!imageUrl) return null;
+  if (imageDimensionCache.has(imageUrl)) return imageDimensionCache.get(imageUrl);
+
+  let relPath = String(imageUrl).split('?')[0].split('#')[0];
+  if (/^https?:\/\//i.test(relPath)) {
+    if (!relPath.startsWith(SITE_URL)) {
+      imageDimensionCache.set(imageUrl, null);
+      return null;
+    }
+    relPath = relPath.slice(SITE_URL.length);
+  }
+  const cleanRel = relPath.replace(/^\/+/, '');
+  const fullPath = path.join(PUBLIC_DIR, cleanRel);
+  if (!fullPath.startsWith(PUBLIC_DIR) || !fs.existsSync(fullPath)) {
+    imageDimensionCache.set(imageUrl, null);
+    return null;
+  }
+
+  try {
+    const buf = fs.readFileSync(fullPath);
+    const dims = readPngDimensions(buf) || readJpegDimensions(buf);
+    imageDimensionCache.set(imageUrl, dims || null);
+    return dims || null;
+  } catch (err) {
+    imageDimensionCache.set(imageUrl, null);
+    return null;
+  }
+}
 
 function escapeHtml(value = '') {
   return String(value)
@@ -45,10 +137,6 @@ function escapeXml(value = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
-}
-
-function safeJsonLd(obj) {
-  return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
 function readJsonSafe(filePath) {
@@ -460,17 +548,16 @@ function renderDirectoryPrerenderHtml(leaders, pageHeading = 'Executive Leadersh
 
 function stripInjectedSeoTags(html) {
   let cleaned = html;
-  cleaned = cleaned.replace(/<meta\s+name="keywords"[^>]*\/?>\s*/gi, '');
-  cleaned = cleaned.replace(/<meta\s+name="author"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+name="(?:keywords|author|publisher|copyright|rating|distribution|robots|googlebot|bingbot|referrer|format-detection|application-name|mobile-web-app-capable|apple-mobile-web-app-capable|apple-mobile-web-app-title|apple-mobile-web-app-status-bar-style|msapplication-TileColor|geo\.region|geo\.placename|geo\.position|ICBM)"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+name="theme-color"[^>]*media="[^"]*"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<link\s+rel="canonical"[^>]*\/?>\s*/gi, '');
-  cleaned = cleaned.replace(/<meta\s+property="og:locale"[^>]*\/?>\s*/gi, '');
-  cleaned = cleaned.replace(/<meta\s+property="og:url"[^>]*\/?>\s*/gi, '');
-  cleaned = cleaned.replace(/<meta\s+property="og:image:alt"[^>]*\/?>\s*/gi, '');
-  cleaned = cleaned.replace(/<meta\s+name="twitter:image:alt"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+property="og:(?:locale|locale:alternate|url|image:secure_url|image:type|image:width|image:height|image:alt)"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+name="twitter:(?:image:alt|url)"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<meta\s+property="profile:(?:first_name|last_name|username)"[^>]*\/?>\s*/gi, '');
-  cleaned = cleaned.replace(/<meta\s+property="article:(?:published_time|modified_time|author)"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<meta\s+property="article:(?:published_time|modified_time|author|section|tag)"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<script\s+type="application\/ld\+json"[^>]*data-rh="true"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
-  cleaned = cleaned.replace(/<div id="root">[\s\S]*<\/div>(\s*<\/body>)/i, '<div id="root"></div>$1');
+  cleaned = cleaned.replace(/<div id="root">[\s\S]*<\/div>(\s*<\/body>)/i, () => '<div id="root"></div></body>');
   return cleaned;
 }
 
@@ -478,40 +565,97 @@ function injectHeadAndRoot(baseHtml, {
   title,
   description,
   keywords,
-  author = 'SkyWeb IT Solutions Pvt. Ltd.',
+  author = SITE_LEGAL_NAME,
   canonicalUrl,
   ogType = 'website',
+  pageType = 'WebPage',
   ogImage = `${SITE_URL}/logo512.png`,
-  ogImageAlt = 'SkyWeb IT Solutions',
+  ogImageAlt = SITE_NAME,
+  noindex = false,
   profileFirstName,
   profileLastName,
   profileUsername,
   publishedTime,
+  modifiedTime,
   articleAuthor,
+  articleSection,
+  articleTags = [],
   schemas = [],
   rootHtml = '',
 }) {
   let html = stripInjectedSeoTags(baseHtml);
 
-  html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title data-rh="true">${escapeHtml(title)}</title>`);
-  html = html.replace(/<meta\s+name="description"[^>]*\/?>/i, `<meta name="description" content="${escapeHtml(description)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+property="og:title"[^>]*\/?>/i, `<meta property="og:title" content="${escapeHtml(title)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+property="og:description"[^>]*\/?>/i, `<meta property="og:description" content="${escapeHtml(description)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+property="og:image"[^>]*\/?>/i, `<meta property="og:image" content="${escapeHtml(ogImage)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+property="og:type"[^>]*\/?>/i, `<meta property="og:type" content="${escapeHtml(ogType)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+name="twitter:title"[^>]*\/?>/i, `<meta name="twitter:title" content="${escapeHtml(title)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+name="twitter:description"[^>]*\/?>/i, `<meta name="twitter:description" content="${escapeHtml(description)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+name="twitter:image"[^>]*\/?>/i, `<meta name="twitter:image" content="${escapeHtml(ogImage)}" data-rh="true" />`);
+  const robotsContent = noindex ? NOINDEX_FOLLOW_ROBOTS : INDEX_ROBOTS;
+  const publishedIso = toIsoDate(publishedTime);
+  const modifiedIso = toIsoDate(modifiedTime);
+  const ogImageType = detectImageMimeType(ogImage);
+  const ogImageDims = getLocalImageDimensions(ogImage);
+
+  // IMPORTANT: always use replacer functions () => ... so "$$" / "$&" / "$'" in content never corrupt output!
+  html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, () => `<title data-rh="true">${escapeHtml(title)}</title>`);
+  html = html.replace(/<meta\s+name="description"[^>]*\/?>/i, () => `<meta name="description" content="${escapeHtml(description)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+property="og:site_name"[^>]*\/?>/i, () => `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+property="og:title"[^>]*\/?>/i, () => `<meta property="og:title" content="${escapeHtml(title)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+property="og:description"[^>]*\/?>/i, () => `<meta property="og:description" content="${escapeHtml(description)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+property="og:image"[^>]*\/?>/i, () => `<meta property="og:image" content="${escapeHtml(ogImage)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+property="og:type"[^>]*\/?>/i, () => `<meta property="og:type" content="${escapeHtml(ogType)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+name="twitter:title"[^>]*\/?>/i, () => `<meta name="twitter:title" content="${escapeHtml(title)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+name="twitter:description"[^>]*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtml(description)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+name="twitter:image"[^>]*\/?>/i, () => `<meta name="twitter:image" content="${escapeHtml(ogImage)}" data-rh="true" />`);
 
   const extraHeadTags = [
     `<meta name="keywords" content="${escapeHtml(keywords)}" data-rh="true" />`,
     `<meta name="author" content="${escapeHtml(author)}" data-rh="true" />`,
-    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" data-rh="true" />`,
-    `<meta property="og:locale" content="en_IN" data-rh="true" />`,
-    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" data-rh="true" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" data-rh="true" />`,
-    `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" data-rh="true" />`,
+    `<meta name="publisher" content="${escapeHtml(SITE_LEGAL_NAME)}" data-rh="true" />`,
+    `<meta name="copyright" content="${escapeHtml(SITE_LEGAL_NAME)}" data-rh="true" />`,
+    `<meta name="rating" content="general" data-rh="true" />`,
+    `<meta name="distribution" content="global" data-rh="true" />`,
+    `<meta name="robots" content="${escapeHtml(robotsContent)}" data-rh="true" />`,
+    `<meta name="googlebot" content="${escapeHtml(robotsContent)}" data-rh="true" />`,
+    `<meta name="bingbot" content="${escapeHtml(robotsContent)}" data-rh="true" />`,
+    `<meta name="referrer" content="strict-origin-when-cross-origin" data-rh="true" />`,
+    `<meta name="format-detection" content="telephone=no, date=no, address=no, email=no" data-rh="true" />`,
+    `<meta name="application-name" content="${escapeHtml(SITE_NAME)}" data-rh="true" />`,
+    `<meta name="mobile-web-app-capable" content="yes" data-rh="true" />`,
+    `<meta name="apple-mobile-web-app-capable" content="yes" data-rh="true" />`,
+    `<meta name="apple-mobile-web-app-title" content="SkyWeb" data-rh="true" />`,
+    `<meta name="apple-mobile-web-app-status-bar-style" content="default" data-rh="true" />`,
+    `<meta name="msapplication-TileColor" content="#004AAD" data-rh="true" />`,
+    `<meta name="theme-color" content="#004AAD" media="(prefers-color-scheme: light)" data-rh="true" />`,
+    `<meta name="theme-color" content="#0A1628" media="(prefers-color-scheme: dark)" data-rh="true" />`,
+    `<meta name="geo.region" content="${escapeHtml(DEFAULT_GEO.region)}" data-rh="true" />`,
+    `<meta name="geo.placename" content="${escapeHtml(DEFAULT_GEO.placename)}" data-rh="true" />`,
+    `<meta name="geo.position" content="${escapeHtml(DEFAULT_GEO.position)}" data-rh="true" />`,
+    `<meta name="ICBM" content="${escapeHtml(DEFAULT_GEO.icbm)}" data-rh="true" />`,
   ];
+
+  if (!noindex && canonicalUrl) {
+    extraHeadTags.push(`<link rel="canonical" href="${escapeHtml(canonicalUrl)}" data-rh="true" />`);
+    for (const code of HREFLANG_CODES) {
+      extraHeadTags.push(`<link rel="alternate" hreflang="${escapeHtml(code)}" href="${escapeHtml(canonicalUrl)}" data-rh="true" />`);
+    }
+  }
+
+  extraHeadTags.push(`<meta property="og:locale" content="${escapeHtml(DEFAULT_LOCALE)}" data-rh="true" />`);
+  for (const altLocale of ALTERNATE_LOCALES) {
+    extraHeadTags.push(`<meta property="og:locale:alternate" content="${escapeHtml(altLocale)}" data-rh="true" />`);
+  }
+  if (canonicalUrl) {
+    extraHeadTags.push(`<meta property="og:url" content="${escapeHtml(canonicalUrl)}" data-rh="true" />`);
+  }
+  if (/^https:\/\//i.test(ogImage)) {
+    extraHeadTags.push(`<meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" data-rh="true" />`);
+  }
+  extraHeadTags.push(`<meta property="og:image:type" content="${escapeHtml(ogImageType)}" data-rh="true" />`);
+  if (ogImageDims?.width && ogImageDims?.height) {
+    extraHeadTags.push(`<meta property="og:image:width" content="${escapeHtml(ogImageDims.width)}" data-rh="true" />`);
+    extraHeadTags.push(`<meta property="og:image:height" content="${escapeHtml(ogImageDims.height)}" data-rh="true" />`);
+  }
+  extraHeadTags.push(`<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" data-rh="true" />`);
+  extraHeadTags.push(`<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" data-rh="true" />`);
+  if (canonicalUrl) {
+    extraHeadTags.push(`<meta name="twitter:url" content="${escapeHtml(canonicalUrl)}" data-rh="true" />`);
+  }
 
   if (ogType === 'profile') {
     if (profileFirstName) {
@@ -526,22 +670,50 @@ function injectHeadAndRoot(baseHtml, {
   }
 
   if (ogType === 'article') {
-    if (publishedTime) {
-      extraHeadTags.push(`<meta property="article:published_time" content="${escapeHtml(publishedTime)}" data-rh="true" />`);
+    if (publishedIso) {
+      extraHeadTags.push(`<meta property="article:published_time" content="${escapeHtml(publishedIso)}" data-rh="true" />`);
+    }
+    if (modifiedIso) {
+      extraHeadTags.push(`<meta property="article:modified_time" content="${escapeHtml(modifiedIso)}" data-rh="true" />`);
     }
     if (articleAuthor) {
       extraHeadTags.push(`<meta property="article:author" content="${escapeHtml(articleAuthor)}" data-rh="true" />`);
     }
+    if (articleSection) {
+      extraHeadTags.push(`<meta property="article:section" content="${escapeHtml(articleSection)}" data-rh="true" />`);
+    }
+    for (const tag of (Array.isArray(articleTags) ? articleTags : []).filter(Boolean)) {
+      extraHeadTags.push(`<meta property="article:tag" content="${escapeHtml(tag)}" data-rh="true" />`);
+    }
   }
 
-  for (const schema of schemas.filter(Boolean)) {
+  const finalSchemas = [...schemas.filter(Boolean)];
+  const hasPageSchema = finalSchemas.some((s) =>
+    /WebPage|AboutPage|ContactPage|CollectionPage|ProfilePage|FAQPage/i.test(String(s?.['@type'] || ''))
+  );
+  if (!noindex && canonicalUrl && !hasPageSchema) {
+    finalSchemas.unshift(
+      buildWebPageSchema({
+        url: canonicalUrl,
+        title,
+        description,
+        image: ogImage,
+        datePublished: publishedIso,
+        dateModified: modifiedIso,
+        pageType,
+        origin: SITE_URL,
+      })
+    );
+  }
+
+  for (const schema of finalSchemas) {
     extraHeadTags.push(`<script type="application/ld+json" data-rh="true">${safeJsonLd(schema)}</script>`);
   }
 
-  html = html.replace('</head>', `${extraHeadTags.join('\n')}\n</head>`);
+  html = html.replace('</head>', () => `${extraHeadTags.join('\n')}\n</head>`);
 
   if (rootHtml) {
-    html = html.replace('<div id="root"></div>', `<div id="root">${rootHtml}</div>`);
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${rootHtml}</div>`);
   }
 
   return html;
@@ -674,7 +846,7 @@ async function run() {
 
   // 1. Pre-render Homepage (/) into build/index.html
   const homeHtml = injectHeadAndRoot(baseHtml, {
-    title: 'SkyWeb IT Solutions — Website Development, Software, AI & Cloud Engineering',
+    title: 'SkyWeb — Website Development, Software, AI & Cloud Engineering | SkyWeb IT Solutions',
     description:
       'SkyWeb IT Solutions Pvt. Ltd. builds custom websites, scalable web applications, enterprise software, agentic AI workflows, and cloud infrastructure across India, UAE, and South Africa.',
     keywords: `SkyWeb, SkyWeb IT Solutions, SkyWeb Website, skywebitsolutions.com, Website Development Company, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Engineering, Agentic AI Solutions, Cloud Infrastructure, Hyderabad Software & Website Company`,
@@ -928,6 +1100,8 @@ async function run() {
       { name: 'Insights', url: '/insights' },
       { name: article.title, url: `/${route}` },
     ];
+    const publishedIso = toIsoDate(article.date || article.publishedDate);
+    const modifiedIso = toIsoDate(article.modifiedDate || article.updatedAt || article.date || article.publishedDate);
     const articleSchema = {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -935,7 +1109,8 @@ async function run() {
       description: article.metaDescription || article.description,
       image: toAbsoluteUrl(article.image, SITE_URL),
       mainEntityOfPage: canonicalUrl,
-      datePublished: article.publishedDate,
+      ...(publishedIso ? { datePublished: publishedIso } : {}),
+      ...(modifiedIso ? { dateModified: modifiedIso } : {}),
       author: { '@type': 'Person', name: article.author?.name || 'SkyWeb Editorial' },
       publisher: { '@type': 'Organization', name: 'SkyWeb IT Solutions Pvt. Ltd.' },
     };
@@ -947,9 +1122,12 @@ async function run() {
       canonicalUrl,
       ogType: 'article',
       ogImage: toAbsoluteUrl(article.image, SITE_URL),
-      ogImageAlt: article.title,
-      publishedTime: article.publishedDate,
+      ogImageAlt: article.imageAlt || article.title,
+      publishedTime: publishedIso,
+      modifiedTime: modifiedIso,
       articleAuthor: article.author?.name,
+      articleSection: article.category,
+      articleTags: Array.isArray(article.tags) && article.tags.length ? article.tags : (article.category ? [article.category] : []),
       schemas: [orgSchema, articleSchema, makeBreadcrumbSchema(breadcrumbs)],
       rootHtml: renderShell({
         breadcrumbs,
@@ -1015,8 +1193,26 @@ async function run() {
     subpagesCount += 1;
   }
 
+  // 8. Pre-render 404.html (noindex, follow) for static hosts
+  const notFoundHtml = injectHeadAndRoot(baseHtml, {
+    title: 'Page Not Found | SkyWeb IT Solutions',
+    description: 'The requested page could not be found. Browse SkyWeb IT Solutions services, capabilities, insights, and leadership directory.',
+    keywords: 'SkyWeb IT Solutions, 404 Page Not Found',
+    noindex: true,
+    ogType: 'website',
+    ogImage: `${SITE_URL}/logo512.png`,
+    ogImageAlt: 'SkyWeb IT Solutions',
+    rootHtml: renderShell({
+      breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Page Not Found' }],
+      title: 'Page Not Found',
+      subtitle: 'The page you requested does not exist or may have moved.',
+      bodyHtml: '<p><a href="/">Return to SkyWeb IT Solutions Homepage</a> or explore <a href="/services">Services</a>, <a href="/capabilities">Capabilities</a>, and <a href="/contact">Contact</a>.</p>',
+    }),
+  });
+  fs.writeFileSync(path.join(BUILD_DIR, '404.html'), notFoundHtml, 'utf8');
+
   console.log(
-    `[SEO] Pre-rendered homepage, ${corePageConfigs.length} core pages, ${profilePagesCount} leader routes, ${insightPagesCount} insight articles, and ${subpagesCount} subpages into build/.`
+    `[SEO] Pre-rendered homepage, ${corePageConfigs.length} core pages, ${profilePagesCount} leader routes, ${insightPagesCount} insight articles, ${subpagesCount} subpages, and 404.html into build/.`
   );
 }
 
