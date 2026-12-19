@@ -31,6 +31,7 @@
     "build": "react-scripts build",
     "postbuild": "node scripts/generate-seo.js",
     "generate:seo": "node scripts/generate-seo.js",
+    "seo:ping-indexnow": "node scripts/ping-indexnow.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
