@@ -1,0 +1,56 @@
+{
+  "name": "SkyWeb",
+  "legalName": "SkyWeb IT Solutions Pvt. Ltd.",
+  "description": "Custom websites, scalable web applications, enterprise software, autonomous AI systems, and cloud infrastructure across India, UAE, and South Africa.",
+  "url": "https://skywebitsolutions.com/",
+  "documentationUrl": "https://skywebitsolutions.com/llms.txt",
+  "fullContextUrl": "https://skywebitsolutions.com/llms-full.txt",
+  "markdownHomeUrl": "https://skywebitsolutions.com/index.md",
+  "sitemapUrl": "https://skywebitsolutions.com/sitemap.xml",
+  "feedUrl": "https://skywebitsolutions.com/feed.xml",
+  "provider": {
+    "organization": "SkyWeb IT Solutions Pvt. Ltd.",
+    "url": "https://skywebitsolutions.com/",
+    "email": "offical@skywebitsolutions.com",
+    "telephone": "+91-9121428210"
+  },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "readOnlyDiscovery": true
+  },
+  "defaultInputModes": ["text/plain", "text/markdown", "application/json"],
+  "defaultOutputModes": ["text/html", "text/markdown", "application/xml", "application/json"],
+  "skills": [
+    {
+      "id": "site-overview",
+      "name": "Company & Services Overview",
+      "description": "Read structured overview of SkyWeb services, capabilities, solutions, industries, and locations.",
+      "tags": ["websites", "software", "ai", "cloud", "services"],
+      "url": "https://skywebitsolutions.com/llms-full.txt"
+    },
+    {
+      "id": "leadership-directory",
+      "name": "Executive Leadership Search",
+      "description": "Search SkyWeb founders, directors, and executive leadership profiles.",
+      "tags": ["leadership", "founders", "directors", "executives"],
+      "url": "https://skywebitsolutions.com/about/leadership"
+    },
+    {
+      "id": "insights-feed",
+      "name": "Engineering Insights & Press Feed",
+      "description": "Retrieve recent technical articles, guides, and official press coverage in RSS 2.0 format.",
+      "tags": ["insights", "articles", "press", "rss"],
+      "url": "https://skywebitsolutions.com/feed.xml"
+    },
+    {
+      "id": "project-inquiry",
+      "name": "Project & Technical Consultation",
+      "description": "Direct humans to contact SkyWeb engineering teams in Hyderabad, Dubai, or Cape Town.",
+      "tags": ["contact", "consultation", "sales"],
+      "url": "https://skywebitsolutions.com/contact"
+    }
+  ]
+}

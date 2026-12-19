@@ -189,10 +189,10 @@ export default function HomePage({ onOpenModal }) {
   return (
     <>
       <SEO
-        title="SkyWeb — Website Development, Software, AI & Cloud Engineering | SkyWeb IT Solutions"
+        title="SkyWeb — Website, Software, AI & Cloud Engineering"
         rawTitle
         canonical="/"
-        description="SkyWeb IT Solutions Pvt. Ltd. builds custom websites, scalable web applications, enterprise software, agentic AI workflows, and cloud infrastructure for businesses across India, UAE, and global markets."
+        description="SkyWeb builds custom websites, scalable web apps, enterprise software, AI systems, and cloud infrastructure across India, UAE, and South Africa."
         keywords="SkyWeb, SkyWeb IT Solutions, SkyWeb Website, skywebitsolutions.com, Website Development Company, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Engineering, Agentic AI Solutions, Cloud Infrastructure, Hyderabad Software & Website Company"
         schema={[
           ORGANIZATION_SCHEMA,

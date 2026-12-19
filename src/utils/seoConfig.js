@@ -7,17 +7,16 @@ const DEFAULT_LOCALE = 'en_IN';
 const ALTERNATE_LOCALES = ['en_US', 'en_GB', 'en_AE', 'en_ZA'];
 const HREFLANG_CODES = ['en', 'en-IN', 'en-AE', 'en-ZA', 'x-default'];
 
-const DEFAULT_TITLE =
-  'SkyWeb — Website Development, Software, AI & Cloud Engineering | SkyWeb IT Solutions';
+const DEFAULT_TITLE = 'SkyWeb — Website, Software, AI & Cloud Engineering';
 const DEFAULT_DESCRIPTION =
-  'SkyWeb IT Solutions Pvt. Ltd. builds custom websites, scalable web applications, enterprise software, autonomous AI systems, and cloud infrastructure across India, UAE, and South Africa.';
+  'SkyWeb builds custom websites, scalable web apps, enterprise software, AI systems, and cloud infrastructure across India, UAE, and South Africa.';
 const DEFAULT_KEYWORDS =
-  'SkyWeb, SkyWeb IT Solutions, SkyWeb Website, skywebitsolutions.com, Website Development, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Development, Agentic AI Systems, Cloud Infrastructure, Digital Transformation, Hyderabad Software Company, Full-Stack Engineering';
-const DEFAULT_IMAGE = '/logo512.png';
+  'SkyWeb, Sky Web, SkyWeb IT Solutions, Sky Web IT Solutions, SkyWeb Website, Sky Web Website, skywebitsolutions.com, Website Development, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Development, Agentic AI Systems, Cloud Infrastructure, Digital Transformation, Hyderabad Software Company, Full-Stack Engineering';
+const DEFAULT_IMAGE = '/og-image.png';
 const DEFAULT_IMAGE_ALT =
-  'SkyWeb IT Solutions — Website Development, Software, AI & Cloud Engineering';
-const DEFAULT_IMAGE_WIDTH = 512;
-const DEFAULT_IMAGE_HEIGHT = 512;
+  'SkyWeb — Website, Software, AI & Cloud Engineering';
+const DEFAULT_IMAGE_WIDTH = 1200;
+const DEFAULT_IMAGE_HEIGHT = 630;
 
 const THEME_COLOR_LIGHT = '#004AAD';
 const THEME_COLOR_DARK = '#0A1628';
@@ -131,8 +130,11 @@ function detectImageMimeType(urlOrPath = '') {
 
 function getKnownImageDimensions(imageUrl = '') {
   const clean = String(imageUrl || '').split('?')[0].toLowerCase();
-  if (clean.endsWith('/logo512.png') || clean === 'logo512.png') {
+  if (clean.endsWith('/og-image.png') || clean === 'og-image.png') {
     return { width: DEFAULT_IMAGE_WIDTH, height: DEFAULT_IMAGE_HEIGHT };
+  }
+  if (clean.endsWith('/logo512.png') || clean === 'logo512.png') {
+    return { width: 512, height: 512 };
   }
   if (clean.endsWith('/logo192.png') || clean === 'logo192.png') {
     return { width: 192, height: 192 };
@@ -183,12 +185,49 @@ function safeJsonLd(obj) {
     .replace(/\u2029/g, '\\u2029');
 }
 
+function clampDescription(text, maxLen = 158) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return DEFAULT_DESCRIPTION;
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced)
+    .replace(/[\s|,;:\-–—.]+$/, '')
+    .trim();
+  return `${trimmed}…`;
+}
+
+function clampTitle(title, maxLen = 60) {
+  const clean = String(title || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return DEFAULT_TITLE;
+  if (clean.length <= maxLen) return clean;
+  // First try shortening "| SkyWeb IT Solutions" -> "| SkyWeb"
+  const shorterBrand = clean.replace(/\s*\|\s*SkyWeb IT Solutions$/i, ' | SkyWeb');
+  if (shorterBrand.length <= maxLen) return shorterBrand;
+  // Otherwise trim cleanly at a word boundary while preserving "| SkyWeb" suffix if present
+  const hasSuffix = /\s*\|\s*SkyWeb$/i.test(shorterBrand);
+  const suffix = hasSuffix ? ' | SkyWeb' : '';
+  const body = hasSuffix ? shorterBrand.replace(/\s*\|\s*SkyWeb$/i, '').trim() : shorterBrand;
+  const avail = maxLen - suffix.length - 1;
+  if (avail <= 12) return shorterBrand.slice(0, maxLen).trim();
+  const sliced = body.slice(0, avail);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmedBody = (lastSpace > avail * 0.55 ? sliced.slice(0, lastSpace) : sliced)
+    .replace(/[\s|,;:\-–—&]+$/, '')
+    .trim();
+  return `${trimmedBody}…${suffix}`;
+}
+
 function resolvePageTitle(title, rawTitle = false) {
   if (!title) return DEFAULT_TITLE;
   const trimmed = String(title).trim();
   if (!trimmed) return DEFAULT_TITLE;
-  if (rawTitle || /skyweb/i.test(trimmed)) return trimmed;
-  return `${trimmed} | ${SITE_BRAND_SUFFIX}`;
+  if (rawTitle) return trimmed;
+  if (/skyweb/i.test(trimmed)) return clampTitle(trimmed, 60);
+  const withFull = `${trimmed} | ${SITE_BRAND_SUFFIX}`;
+  if (withFull.length <= 60) return withFull;
+  const withShort = `${trimmed} | ${SITE_NAME}`;
+  return clampTitle(withShort, 60);
 }
 
 function getRobotsContent(noindex = false, nofollow = false) {
@@ -226,6 +265,10 @@ function buildWebPageSchema({
       url: image,
     };
   }
+  schema.speakable = {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', 'header p', 'meta[name="description"]'],
+  };
   const pubIso = toIsoDate(datePublished);
   const modIso = toIsoDate(dateModified);
   if (pubIso) schema.datePublished = pubIso;
@@ -264,6 +307,8 @@ module.exports = {
   getKnownImageDimensions,
   toIsoDate,
   safeJsonLd,
+  clampDescription,
+  clampTitle,
   resolvePageTitle,
   getRobotsContent,
   buildWebPageSchema,

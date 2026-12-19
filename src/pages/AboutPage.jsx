@@ -122,10 +122,10 @@ export default function AboutPage({ onOpenModal }) {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans'] pb-24">
       <SEO
-        title="About Us — Engineering, Leadership & Global Delivery"
+        title="About SkyWeb — Leadership & Global Engineering"
         canonical="/about"
         pageType="AboutPage"
-        description="Meet SkyWeb IT Solutions' executive leadership and engineering teams across Hyderabad, Dubai, and Cape Town building enterprise software, AI, and cloud platforms."
+        description="Meet SkyWeb's executive leadership and engineering teams across Hyderabad, Dubai, and Cape Town building websites, software, AI, and cloud platforms."
         keywords={`About SkyWeb IT Solutions, SkyWeb Executive Leadership, ${leadershipKeywords}, Hyderabad Engineering Team, Enterprise AI & Cloud Company`}
         breadcrumbs={[
           { name: 'Home', url: '/' },

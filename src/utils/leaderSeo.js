@@ -103,8 +103,15 @@ function getShortLocation(location = '') {
 function getLeaderMetaTitle(leader = {}) {
   const roleLabel = leader.badge && leader.badge !== leader.role
     ? leader.role
-    : (leader.role || 'Executive Leadership');
-  return `${leader.name} — ${roleLabel} | SkyWeb IT Solutions`;
+    : (leader.role || 'Leadership');
+  const full = `${leader.name} — ${roleLabel} | SkyWeb IT Solutions`;
+  if (full.length <= 60) return full;
+  const shortBrand = `${leader.name} — ${roleLabel} | SkyWeb`;
+  if (shortBrand.length <= 60) return shortBrand;
+  const compactRole = String(roleLabel).split(/[&,]/)[0].trim();
+  const compact = `${leader.name} — ${compactRole} | SkyWeb`;
+  if (compact.length <= 60) return compact;
+  return `${leader.name} | SkyWeb`;
 }
 
 function getLeaderMetaDescription(leader = {}) {
@@ -377,7 +384,16 @@ function buildOrganizationSchema(leaders = [], origin = SITE_URL) {
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: 'SkyWeb IT Solutions Pvt. Ltd.',
-    alternateName: ['SkyWeb', 'SkyWeb Private Limited', 'SkyWeb Website', 'SkyWeb IT Solutions'],
+    alternateName: [
+      'SkyWeb',
+      'Sky Web',
+      'SkyWeb IT Solutions',
+      'Sky Web IT Solutions',
+      'SkyWeb Private Limited',
+      'SkyWeb Website',
+      'Sky Web Website',
+      'skywebitsolutions.com',
+    ],
     url: baseUrl,
     logo: `${baseUrl}/logo512.png`,
     email: 'offical@skywebitsolutions.com',
@@ -428,9 +444,12 @@ function buildWebsiteServiceSchemas(origin = SITE_URL) {
     '@id': `${baseUrl}/#website`,
     name: 'SkyWeb',
     alternateName: [
+      'Sky Web',
       'SkyWeb IT Solutions',
+      'Sky Web IT Solutions',
       'SkyWeb IT Solutions Pvt. Ltd.',
       'SkyWeb Website',
+      'Sky Web Website',
       'SkyWeb Private Limited',
       'skywebitsolutions.com',
     ],
@@ -528,6 +547,14 @@ function buildWebsiteServiceSchemas(origin = SITE_URL) {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Yes. SkyWeb designs and engineers custom SEO-ready websites, corporate web portals, SaaS products, and full-stack web applications using modern React, Next.js, TypeScript, Node.js, and cloud-native stacks.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is SkyWeb the same as Sky Web IT Solutions?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. SkyWeb (also searched as Sky Web) is the official brand of SkyWeb IT Solutions Pvt. Ltd. at skywebitsolutions.com, specializing in custom websites, software, AI, and cloud engineering.',
         },
       },
       {

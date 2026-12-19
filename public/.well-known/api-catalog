@@ -1,0 +1,44 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://skywebitsolutions.com/",
+      "item": [
+        {
+          "href": "https://skywebitsolutions.com/llms.txt",
+          "type": "text/plain",
+          "title": "SkyWeb LLM Index"
+        },
+        {
+          "href": "https://skywebitsolutions.com/llms-full.txt",
+          "type": "text/plain",
+          "title": "SkyWeb Full Machine-Readable Context"
+        },
+        {
+          "href": "https://skywebitsolutions.com/index.md",
+          "type": "text/markdown",
+          "title": "SkyWeb Homepage Markdown"
+        },
+        {
+          "href": "https://skywebitsolutions.com/sitemap.xml",
+          "type": "application/xml",
+          "title": "SkyWeb XML Sitemap"
+        },
+        {
+          "href": "https://skywebitsolutions.com/feed.xml",
+          "type": "application/rss+xml",
+          "title": "SkyWeb Insights & News RSS Feed"
+        },
+        {
+          "href": "https://skywebitsolutions.com/opensearch.xml",
+          "type": "application/opensearchdescription+xml",
+          "title": "SkyWeb OpenSearch"
+        },
+        {
+          "href": "https://skywebitsolutions.com/.well-known/agent-card.json",
+          "type": "application/json",
+          "title": "SkyWeb Agent Discovery Card"
+        }
+      ]
+    }
+  ]
+}

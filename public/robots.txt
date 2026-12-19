@@ -1,9 +1,13 @@
 # https://www.robotstxt.org/robotstxt.html
+# SkyWeb IT Solutions Pvt. Ltd. — https://skywebitsolutions.com/
+
 User-agent: *
 Allow: /
 Allow: /about/leadership/
 Allow: /assets/
+Allow: /.well-known/
 
+# Search Engines
 User-agent: Googlebot
 Allow: /
 
@@ -28,16 +32,41 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
+# AI Search & Agent Crawlers
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: GPTBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://skywebitsolutions.com/sitemap.xml

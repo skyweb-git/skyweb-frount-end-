@@ -25,7 +25,8 @@ describe('Executive Leadership SEO helpers', () => {
       const schemas = buildLeaderSchemas(leader);
 
       expect(title).toContain(leader.name);
-      expect(title).toContain('SkyWeb IT Solutions');
+      expect(title).toContain('SkyWeb');
+      expect(title.length).toBeLessThanOrEqual(60);
       expect(desc.length).toBeGreaterThan(40);
       expect(desc.length).toBeLessThanOrEqual(165);
       expect(desc).not.toContain('Ltd.,');

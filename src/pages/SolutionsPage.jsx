@@ -14,9 +14,9 @@ export default function SolutionsPage({ onOpenModal }) {
   return (
     <div>
       <SEO
-        title="Website, Software, AI & Cloud Business Solutions"
+        title="Business Technology Solutions | SkyWeb"
         canonical="/solutions"
-        description="End-to-end custom websites, web portals, enterprise software, AI, and cloud solutions designed for business operations, digital products, and scalable growth."
+        description="End-to-end custom websites, web portals, enterprise software, AI, and cloud solutions built for operations, digital products, and growth."
         keywords="Custom Website Solutions, Business Web Portals, E-Commerce Website Development, Enterprise Software Solutions, AI & Cloud Solutions, SkyWeb IT Solutions"
         breadcrumbs={[
           { name: 'Home', url: '/' },

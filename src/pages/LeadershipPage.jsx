@@ -112,8 +112,8 @@ export default function LeadershipPage({ onOpenModal }) {
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-slate-900 font-['DM_Sans']">
       <SEO
-        title="Executive Leadership & Board of Directors"
-        description="Meet the founders, directors, and executive leadership team at SkyWeb IT Solutions Pvt. Ltd. Search executive bios, roles, credentials, and engineering governance."
+        title="Executive Leadership & Directors | SkyWeb"
+        description="Meet the founders, directors, and engineering leaders at SkyWeb building websites, enterprise software, AI, and cloud platforms globally."
         keywords={directoryKeywords}
         canonical="/about/leadership"
         breadcrumbs={[

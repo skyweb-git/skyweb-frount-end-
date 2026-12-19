@@ -26,6 +26,7 @@ import {
   getKnownImageDimensions,
   toIsoDate,
   safeJsonLd,
+  clampDescription,
   resolvePageTitle,
   getRobotsContent,
   buildWebPageSchema,
@@ -74,7 +75,7 @@ export default function SEO({
   const origin = getSiteOrigin();
 
   const resolvedTitle = resolvePageTitle(title, rawTitle);
-  const resolvedDescription = (description || DEFAULT_DESCRIPTION).replace(/\s+/g, ' ').trim();
+  const resolvedDescription = clampDescription(description || DEFAULT_DESCRIPTION, 158);
   const resolvedKeywords = keywords || DEFAULT_KEYWORDS;
   const canonicalUrl = canonical
     ? normalizeCanonicalUrl(canonical, origin)
@@ -176,13 +177,16 @@ export default function SEO({
       {geo?.position && <meta name="geo.position" content={geo.position} />}
       {geo?.icbm && <meta name="ICBM" content={geo.icbm} />}
 
-      {/* Canonical & International Hreflang Alternates */}
+      {/* Canonical, International Hreflang & Machine-Readable Alternates */}
       {!noindex && <link rel="canonical" href={canonicalUrl} />}
       {!noindex &&
         includeHreflang &&
         HREFLANG_CODES.map((code) => (
           <link key={code} rel="alternate" hrefLang={code} href={canonicalUrl} />
         ))}
+      <link rel="alternate" type="application/rss+xml" title="SkyWeb Insights & News" href={`${origin}/feed.xml`} />
+      <link rel="alternate" type="text/markdown" title="SkyWeb Markdown Summary" href={`${origin}/index.md`} />
+      <link rel="alternate" type="text/plain" title="SkyWeb LLM Index" href={`${origin}/llms.txt`} />
 
       {/* Open Graph (Facebook, LinkedIn, WhatsApp, Slack, Discord, Telegram, iMessage) */}
       <meta property="og:site_name" content={SITE_NAME} />

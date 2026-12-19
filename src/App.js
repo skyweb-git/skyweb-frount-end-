@@ -40,9 +40,15 @@ function App() {
       <Router>
       <ScrollToTop />
       <div className="app-container min-h-screen flex flex-col justify-between">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#004AAD] focus:text-white focus:font-bold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Navbar onOpenModal={handleOpenModal} />
 
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <Routes>
             {/* Primary Navigation Hubs */}
             <Route path="/" element={<HomePage onOpenModal={handleOpenModal} />} />

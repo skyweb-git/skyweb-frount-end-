@@ -33,8 +33,12 @@ const {
   detectImageMimeType,
   toIsoDate,
   safeJsonLd,
+  clampDescription,
+  clampTitle,
   buildWebPageSchema,
 } = require('../src/utils/seoConfig');
+
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -256,9 +260,24 @@ function renderNavLinks() {
     .join('')}</nav>`;
 }
 
+function renderPrerenderFooter() {
+  return `
+<footer style="margin-top:48px;padding-top:20px;border-top:1px solid #cbd5e1;font-size:13px;color:#475569;">
+  <p><strong>SkyWeb IT Solutions Pvt. Ltd.</strong> — Cohort, HITEC City, Madhapur, Hyderabad, Telangana 500081, India</p>
+  <p>
+    Email: <a href="mailto:offical@skywebitsolutions.com">offical@skywebitsolutions.com</a> |
+    Phone: <a href="tel:+919121428210">+91-9121428210</a> |
+    <a href="/sitemap.xml">Sitemap</a> |
+    <a href="/feed.xml">RSS Feed</a> |
+    <a href="/llms.txt">llms.txt</a> |
+    <a href="/contact">Contact</a>
+  </p>
+</footer>`.trim();
+}
+
 function renderShell({ breadcrumbs, title, subtitle, bodyHtml }) {
   return `
-<main class="seo-prerender-shell" style="max-width:1120px;margin:0 auto;padding:48px 24px;font-family:'DM Sans',system-ui,sans-serif;color:#0f172a;background:#f6f4ee;">
+<main id="main-content" class="seo-prerender-shell" style="max-width:1120px;margin:0 auto;padding:48px 24px;font-family:'DM Sans',system-ui,sans-serif;color:#0f172a;background:#f6f4ee;">
   ${renderNavLinks()}
   ${breadcrumbs?.length ? `
   <nav aria-label="Breadcrumb" style="font-size:12px;margin-bottom:16px;">
@@ -275,6 +294,7 @@ function renderShell({ breadcrumbs, title, subtitle, bodyHtml }) {
     ${subtitle ? `<p style="font-size:17px;line-height:1.6;color:#334155;margin:0;">${escapeHtml(subtitle)}</p>` : ''}
   </header>
   ${bodyHtml}
+  ${renderPrerenderFooter()}
 </main>`.trim();
 }
 
@@ -284,7 +304,7 @@ function renderHomePrerenderHtml(siteData, leaders) {
   const bodyHtml = `
   <section style="margin-bottom:32px;">
     <h2>Website Development, Software Engineering, AI &amp; Cloud Services</h2>
-    <p>SkyWeb IT Solutions Pvt. Ltd. (SkyWeb) designs and engineers custom business websites, responsive web applications, e-commerce platforms, enterprise software, autonomous AI workflows, and resilient cloud infrastructure across India, UAE, and South Africa.</p>
+    <p>SkyWeb IT Solutions Pvt. Ltd. (SkyWeb, also known as Sky Web) designs and engineers custom business websites, responsive web applications, e-commerce platforms, enterprise software, autonomous AI workflows, and resilient cloud infrastructure across India, UAE, and South Africa.</p>
     <ul>
       ${siteData.provisions
         .map(
@@ -510,6 +530,7 @@ function renderLeaderPrerenderHtml(leader, allLeaders) {
       ${otherLeaders.map((other) => `<li><a href="${escapeHtml(getLeaderCanonicalPath(other))}">${escapeHtml(other.name)} — ${escapeHtml(other.role)}</a></li>`).join('')}
     </ul>
   </aside>` : ''}
+  ${renderPrerenderFooter()}
 </main>`.trim();
 }
 
@@ -543,6 +564,7 @@ function renderDirectoryPrerenderHtml(leaders, pageHeading = 'Executive Leadersh
       }).join('')}
     </ul>
   </section>
+  ${renderPrerenderFooter()}
 </main>`.trim();
 }
 
@@ -552,6 +574,7 @@ function stripInjectedSeoTags(html) {
   cleaned = cleaned.replace(/<meta\s+name="theme-color"[^>]*media="[^"]*"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<link\s+rel="canonical"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*\/?>\s*/gi, '');
+  cleaned = cleaned.replace(/<link\s+rel="alternate"\s+type="(?:application\/rss\+xml|text\/markdown|text\/plain)"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<meta\s+property="og:(?:locale|locale:alternate|url|image:secure_url|image:type|image:width|image:height|image:alt)"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<meta\s+name="twitter:(?:image:alt|url)"[^>]*\/?>\s*/gi, '');
   cleaned = cleaned.replace(/<meta\s+property="profile:(?:first_name|last_name|username)"[^>]*\/?>\s*/gi, '');
@@ -569,7 +592,7 @@ function injectHeadAndRoot(baseHtml, {
   canonicalUrl,
   ogType = 'website',
   pageType = 'WebPage',
-  ogImage = `${SITE_URL}/logo512.png`,
+  ogImage = DEFAULT_OG_IMAGE,
   ogImageAlt = SITE_NAME,
   noindex = false,
   profileFirstName,
@@ -585,6 +608,8 @@ function injectHeadAndRoot(baseHtml, {
 }) {
   let html = stripInjectedSeoTags(baseHtml);
 
+  const resolvedTitle = clampTitle(title, 60);
+  const resolvedDescription = clampDescription(description, 158);
   const robotsContent = noindex ? NOINDEX_FOLLOW_ROBOTS : INDEX_ROBOTS;
   const publishedIso = toIsoDate(publishedTime);
   const modifiedIso = toIsoDate(modifiedTime);
@@ -592,15 +617,15 @@ function injectHeadAndRoot(baseHtml, {
   const ogImageDims = getLocalImageDimensions(ogImage);
 
   // IMPORTANT: always use replacer functions () => ... so "$$" / "$&" / "$'" in content never corrupt output!
-  html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, () => `<title data-rh="true">${escapeHtml(title)}</title>`);
-  html = html.replace(/<meta\s+name="description"[^>]*\/?>/i, () => `<meta name="description" content="${escapeHtml(description)}" data-rh="true" />`);
+  html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, () => `<title data-rh="true">${escapeHtml(resolvedTitle)}</title>`);
+  html = html.replace(/<meta\s+name="description"[^>]*\/?>/i, () => `<meta name="description" content="${escapeHtml(resolvedDescription)}" data-rh="true" />`);
   html = html.replace(/<meta\s+property="og:site_name"[^>]*\/?>/i, () => `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+property="og:title"[^>]*\/?>/i, () => `<meta property="og:title" content="${escapeHtml(title)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+property="og:description"[^>]*\/?>/i, () => `<meta property="og:description" content="${escapeHtml(description)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+property="og:title"[^>]*\/?>/i, () => `<meta property="og:title" content="${escapeHtml(resolvedTitle)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+property="og:description"[^>]*\/?>/i, () => `<meta property="og:description" content="${escapeHtml(resolvedDescription)}" data-rh="true" />`);
   html = html.replace(/<meta\s+property="og:image"[^>]*\/?>/i, () => `<meta property="og:image" content="${escapeHtml(ogImage)}" data-rh="true" />`);
   html = html.replace(/<meta\s+property="og:type"[^>]*\/?>/i, () => `<meta property="og:type" content="${escapeHtml(ogType)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+name="twitter:title"[^>]*\/?>/i, () => `<meta name="twitter:title" content="${escapeHtml(title)}" data-rh="true" />`);
-  html = html.replace(/<meta\s+name="twitter:description"[^>]*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtml(description)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+name="twitter:title"[^>]*\/?>/i, () => `<meta name="twitter:title" content="${escapeHtml(resolvedTitle)}" data-rh="true" />`);
+  html = html.replace(/<meta\s+name="twitter:description"[^>]*\/?>/i, () => `<meta name="twitter:description" content="${escapeHtml(resolvedDescription)}" data-rh="true" />`);
   html = html.replace(/<meta\s+name="twitter:image"[^>]*\/?>/i, () => `<meta name="twitter:image" content="${escapeHtml(ogImage)}" data-rh="true" />`);
 
   const extraHeadTags = [
@@ -635,6 +660,9 @@ function injectHeadAndRoot(baseHtml, {
       extraHeadTags.push(`<link rel="alternate" hreflang="${escapeHtml(code)}" href="${escapeHtml(canonicalUrl)}" data-rh="true" />`);
     }
   }
+  extraHeadTags.push(`<link rel="alternate" type="application/rss+xml" title="SkyWeb Insights &amp; News" href="${SITE_URL}/feed.xml" data-rh="true" />`);
+  extraHeadTags.push(`<link rel="alternate" type="text/markdown" title="SkyWeb Markdown Summary" href="${SITE_URL}/index.md" data-rh="true" />`);
+  extraHeadTags.push(`<link rel="alternate" type="text/plain" title="SkyWeb LLM Index" href="${SITE_URL}/llms.txt" data-rh="true" />`);
 
   extraHeadTags.push(`<meta property="og:locale" content="${escapeHtml(DEFAULT_LOCALE)}" data-rh="true" />`);
   for (const altLocale of ALTERNATE_LOCALES) {
@@ -695,8 +723,8 @@ function injectHeadAndRoot(baseHtml, {
     finalSchemas.unshift(
       buildWebPageSchema({
         url: canonicalUrl,
-        title,
-        description,
+        title: resolvedTitle,
+        description: resolvedDescription,
         image: ogImage,
         datePublished: publishedIso,
         dateModified: modifiedIso,
@@ -822,14 +850,136 @@ function generateSitemapXml(leaders, siteData) {
   return `${lines.join('\n')}\n`;
 }
 
+function generateRssFeed(siteData) {
+  const buildDate = new Date().toUTCString();
+  const items = siteData.insights
+    .filter((a) => a && a.slug && a.title)
+    .map((article) => {
+      const link = toAbsoluteUrl(`/insights/${article.slug}`, SITE_URL);
+      const iso = toIsoDate(article.date || article.publishedDate);
+      const pubDate = iso ? new Date(`${iso}T00:00:00Z`).toUTCString() : buildDate;
+      const desc = clampDescription(article.metaDescription || article.description || article.subtitle || '', 260);
+      return `    <item>
+      <title>${escapeXml(article.title)}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <description>${escapeXml(desc)}</description>
+      <category>${escapeXml(article.category || 'Engineering')}</category>
+      <pubDate>${escapeXml(pubDate)}</pubDate>
+    </item>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SkyWeb — Insights &amp; News</title>
+    <link>${SITE_URL}/insights</link>
+    <description>Engineering perspectives, AI transformation articles, and press coverage from SkyWeb IT Solutions Pvt. Ltd.</description>
+    <language>en</language>
+    <lastBuildDate>${escapeXml(buildDate)}</lastBuildDate>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>${SITE_URL}/logo512.png</url>
+      <title>SkyWeb</title>
+      <link>${SITE_URL}/</link>
+    </image>
+${items}
+  </channel>
+</rss>
+`;
+}
+
+function generateHomeMarkdown(siteData, leaders) {
+  const servicesList = siteData.provisions
+    .map((p) => `- [${p.title}](${toAbsoluteUrl(p.href || '/services', SITE_URL)}): ${p.desc}`)
+    .join('\n');
+  const solutionsList = siteData.solutions
+    .map((s) => `- **${s.title}**: ${s.desc}`)
+    .join('\n');
+  const projectsList = siteData.projects
+    .map((p) => `- **${p.title}** (${p.badge || p.category || 'Platform'}): ${p.desc}`)
+    .join('\n');
+  const leadersList = leaders
+    .map((l) => `- [${l.name}](${getLeaderCanonicalUrl(l, SITE_URL)}) — ${l.role}`)
+    .join('\n');
+  const locationsList = siteData.locations
+    .map((loc) => `- **${loc.label}**: ${(loc.addressLines || []).join(' ')} | ${loc.email} | ${loc.phone}`)
+    .join('\n');
+
+  return `# SkyWeb — Website, Software, AI & Cloud Engineering
+
+> SkyWeb IT Solutions Pvt. Ltd. (SkyWeb / Sky Web) builds custom websites, scalable web applications, enterprise software, autonomous AI systems, and cloud infrastructure across India, UAE, and South Africa.
+
+- Also searched as: SkyWeb, Sky Web, SkyWeb IT Solutions, Sky Web IT Solutions, skywebitsolutions.com
+- Official Website: ${SITE_URL}/
+- Email: offical@skywebitsolutions.com
+- Phone: +91-9121428210
+- Sitemap: ${SITE_URL}/sitemap.xml
+- RSS Feed: ${SITE_URL}/feed.xml
+- LLM Full Context: ${SITE_URL}/llms-full.txt
+
+## Services
+${servicesList}
+
+## Solutions
+${solutionsList}
+
+## Selected Work
+${projectsList}
+
+## Executive Leadership
+${leadersList}
+
+## Global Engineering Hubs
+${locationsList}
+`;
+}
+
+function generateLlmsFullTxt(siteData, leaders) {
+  const homeMd = generateHomeMarkdown(siteData, leaders);
+  const insightsMd = siteData.insights
+    .filter((a) => a && a.slug)
+    .map((a) => `### ${a.title}\n- URL: ${toAbsoluteUrl(`/insights/${a.slug}`, SITE_URL)}\n- Category: ${a.category || 'Engineering'}\n- Date: ${toIsoDate(a.date || a.publishedDate) || ''}\n- Summary: ${a.metaDescription || a.description || a.subtitle || ''}`)
+    .join('\n\n');
+  const leadersMd = leaders
+    .map((l) => {
+      const focus = Array.isArray(l.focusAreas) ? l.focusAreas.join(', ') : '';
+      return `### ${l.name} — ${l.role}\n- Profile URL: ${getLeaderCanonicalUrl(l, SITE_URL)}\n- Location: ${l.location || ''}\n- Focus: ${focus}\n- Summary: ${l.summary || l.bio || l.headline || ''}`;
+    })
+    .join('\n\n');
+  const faqs = buildWebsiteServiceSchemas(SITE_URL).find((s) => s['@type'] === 'FAQPage')?.mainEntity || [];
+  const faqsMd = faqs
+    .map((f) => `### ${f.name}\n${f.acceptedAnswer?.text || ''}`)
+    .join('\n\n');
+
+  return `${homeMd}
+## Insights & Press
+${insightsMd}
+
+## Detailed Executive Leadership Directory
+${leadersMd}
+
+## Frequently Asked Questions
+${faqsMd}
+`;
+}
+
 async function run() {
   const leaders = await loadLeadersData();
   const siteData = loadSiteData();
   console.log(`[SEO] Loaded ${leaders.length} executive leadership profiles and ${siteData.insights.length} insight articles.`);
 
   const sitemapXml = generateSitemapXml(leaders, siteData);
+  const rssFeedXml = generateRssFeed(siteData);
+  const homeMarkdown = generateHomeMarkdown(siteData, leaders);
+  const llmsFullTxt = generateLlmsFullTxt(siteData, leaders);
+
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
-  console.log('[SEO] Updated public/sitemap.xml with site, service, insight, and leader URLs.');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'feed.xml'), rssFeedXml, 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'index.md'), homeMarkdown, 'utf8');
+  fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt, 'utf8');
+  console.log('[SEO] Updated public/sitemap.xml, feed.xml, index.md, and llms-full.txt.');
 
   const buildIndexPath = path.join(BUILD_DIR, 'index.html');
   if (!fs.existsSync(buildIndexPath)) {
@@ -838,6 +988,9 @@ async function run() {
   }
 
   fs.writeFileSync(path.join(BUILD_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(BUILD_DIR, 'feed.xml'), rssFeedXml, 'utf8');
+  fs.writeFileSync(path.join(BUILD_DIR, 'index.md'), homeMarkdown, 'utf8');
+  fs.writeFileSync(path.join(BUILD_DIR, 'llms-full.txt'), llmsFullTxt, 'utf8');
   const baseHtml = stripInjectedSeoTags(fs.readFileSync(buildIndexPath, 'utf8'));
   const orgSchema = buildOrganizationSchema(leaders, SITE_URL);
   const directorySchema = buildLeadershipDirectorySchema(leaders, SITE_URL);
@@ -846,14 +999,14 @@ async function run() {
 
   // 1. Pre-render Homepage (/) into build/index.html
   const homeHtml = injectHeadAndRoot(baseHtml, {
-    title: 'SkyWeb — Website Development, Software, AI & Cloud Engineering | SkyWeb IT Solutions',
+    title: 'SkyWeb — Website, Software, AI & Cloud Engineering',
     description:
-      'SkyWeb IT Solutions Pvt. Ltd. builds custom websites, scalable web applications, enterprise software, agentic AI workflows, and cloud infrastructure across India, UAE, and South Africa.',
-    keywords: `SkyWeb, SkyWeb IT Solutions, SkyWeb Website, skywebitsolutions.com, Website Development Company, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Engineering, Agentic AI Solutions, Cloud Infrastructure, Hyderabad Software & Website Company`,
+      'SkyWeb builds custom websites, scalable web apps, enterprise software, AI systems, and cloud infrastructure across India, UAE, and South Africa.',
+    keywords: `SkyWeb, Sky Web, SkyWeb IT Solutions, Sky Web IT Solutions, SkyWeb Website, Sky Web Website, skywebitsolutions.com, Website Development Company, Custom Website Design, Business Website Development, Web Application Development, Enterprise Software Engineering, Agentic AI Solutions, Cloud Infrastructure, Hyderabad Software & Website Company`,
     canonicalUrl: `${SITE_URL}/`,
     ogType: 'website',
-    ogImage: `${SITE_URL}/logo512.png`,
-    ogImageAlt: 'SkyWeb IT Solutions — Website, Software, AI & Cloud Engineering',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'SkyWeb — Website, Software, AI & Cloud Engineering',
     schemas: [orgSchema, ...websiteServiceSchemas],
     rootHtml: renderHomePrerenderHtml(siteData, leaders),
   });
@@ -863,8 +1016,8 @@ async function run() {
   const corePageConfigs = [
     {
       route: 'services',
-      title: 'Website Development, Software, AI & Cloud Engineering Services | SkyWeb IT Solutions',
-      description: 'Custom websites, web applications, enterprise software, AI integration, and scalable digital infrastructure built to launch, operate, and grow businesses.',
+      title: 'Web, Software, AI & Cloud Services | SkyWeb',
+      description: 'Custom websites, web apps, enterprise software, AI integration, and scalable cloud infrastructure engineered to launch, operate, and grow.',
       keywords: 'Website Development Services, Custom Website Design, Web App Development, Enterprise Software Services, AI Integration, Cloud Infrastructure, SkyWeb IT Solutions',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }],
       heading: 'Services',
@@ -875,8 +1028,8 @@ async function run() {
     },
     {
       route: 'capabilities',
-      title: 'Website, Software, AI & Enterprise Technology Capabilities | SkyWeb IT Solutions',
-      description: 'Explore SkyWeb IT Solutions capabilities: Custom Website & Web Engineering, Software Engineering, Applied AI, Cloud & Infrastructure, Digital Platforms, and UI/UX Design.',
+      title: 'Engineering & AI Capabilities | SkyWeb',
+      description: 'Explore SkyWeb capabilities: custom websites, software engineering, applied AI, cloud infrastructure, digital platforms, and UI/UX design.',
       keywords: 'Website Engineering, Web Development, Software Engineering, Applied AI, Cloud Infrastructure, Digital Platforms, Business Technology, SkyWeb Capabilities',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Capabilities', url: '/capabilities' }],
       heading: 'Capabilities',
@@ -894,8 +1047,8 @@ async function run() {
     },
     {
       route: 'solutions',
-      title: 'Website, Software, AI & Cloud Business Solutions | SkyWeb IT Solutions',
-      description: 'End-to-end custom websites, web portals, enterprise software, AI, and cloud solutions designed for business operations, digital products, and scalable growth.',
+      title: 'Business Technology Solutions | SkyWeb',
+      description: 'End-to-end custom websites, web portals, enterprise software, AI, and cloud solutions built for operations, digital products, and growth.',
       keywords: 'Custom Website Solutions, Business Web Portals, E-Commerce Website Development, Enterprise Software Solutions, AI & Cloud Solutions, SkyWeb IT Solutions',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Solutions', url: '/solutions' }],
       heading: 'Solutions',
@@ -906,8 +1059,8 @@ async function run() {
     },
     {
       route: 'work',
-      title: 'Our Work — Websites, Case Studies & Enterprise Platforms | SkyWeb IT Solutions',
-      description: 'Custom websites, e-commerce storefronts, AI platforms, and enterprise software delivered by SkyWeb IT Solutions across global markets.',
+      title: 'Our Work & Case Studies | SkyWeb',
+      description: 'Explore custom websites, e-commerce platforms, AI systems, and enterprise software delivered by SkyWeb for clients across global markets.',
       keywords: 'SkyWeb Portfolio, Website Case Studies, E-Commerce Websites, Digital Platforms, Software Engineering Work, SkyWeb IT Solutions',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Work', url: '/work' }],
       heading: 'Our Work',
@@ -918,8 +1071,8 @@ async function run() {
     },
     {
       route: 'industries',
-      title: 'Industries We Serve — FinTech, Healthcare, Retail, Cloud & Enterprise | SkyWeb IT Solutions',
-      description: 'Sector-ready websites, software, compliance-first architecture, and AI platforms built for banking, healthcare, retail, manufacturing, telecom, and global enterprises.',
+      title: 'Industries We Serve | SkyWeb',
+      description: 'Sector-ready websites, compliance-first software, and AI platforms built for banking, healthcare, retail, manufacturing, and telecom.',
       keywords: 'Enterprise Industries, FinTech Software, Healthcare Tech, Retail & E-Commerce Websites, Regulated Cloud Systems, SkyWeb IT Solutions',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Industries', url: '/industries' }],
       heading: 'Industries',
@@ -930,8 +1083,8 @@ async function run() {
     },
     {
       route: 'insights',
-      title: 'Insights & News — Engineering Perspectives & Press | SkyWeb IT Solutions',
-      description: 'Explore technology insights, engineering perspectives, digital transformation strategies, and official press coverage from SkyWeb IT Solutions Pvt. Ltd.',
+      title: 'Insights, Articles & News | SkyWeb',
+      description: 'Read engineering perspectives, AI transformation articles, digital strategy guides, and official press coverage from SkyWeb IT Solutions.',
       keywords: 'SkyWeb Insights, Engineering Blog, AI Transformation Papers, Tech News & Press, SkyWeb IT Solutions',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Insights', url: '/insights' }],
       heading: 'Insights & News',
@@ -942,9 +1095,9 @@ async function run() {
     },
     {
       route: 'process',
-      title: 'Engineering Delivery Process — Discovery to Production | SkyWeb IT Solutions',
-      description: 'A structured website and software engineering delivery path from technical discovery and architecture design to production deployment and SLA support.',
-      keywords: 'Software Delivery Process, Website Development Process, Agile Engineering, SkyWeb Process',
+      title: 'Engineering Delivery Process | SkyWeb',
+      description: "See SkyWeb's structured delivery process from technical discovery and architecture design to production deployment and ongoing SLA support.",
+      keywords: 'Software Delivery Process, Website Development Process, Agile Engineering, DevOps Delivery, SLA Support, SkyWeb Process',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Process', url: '/process' }],
       heading: 'How We Work',
       subtitle: 'A clear path from discovery to production — less rework, more predictable delivery.',
@@ -954,9 +1107,9 @@ async function run() {
     },
     {
       route: 'tech-stack',
-      title: 'Technology Stack — Cloud, AI, Frontend & Backend Frameworks | SkyWeb IT Solutions',
-      description: 'Explore the frameworks, cloud infrastructure, databases, and AI toolchains SkyWeb IT Solutions uses to ship resilient websites and enterprise platforms.',
-      keywords: 'React, Next.js, Node.js, Python, AWS, MongoDB, PostgreSQL, SkyWeb Tech Stack',
+      title: 'Technology Stack & Toolchains | SkyWeb',
+      description: 'Explore the React, Node.js, Python, cloud infrastructure, databases, and AI toolchains SkyWeb uses to ship resilient enterprise platforms.',
+      keywords: 'React, Next.js, Node.js, TypeScript, Python, AWS, MongoDB, PostgreSQL, Docker, Kubernetes, SkyWeb Tech Stack',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Tech Stack', url: '/tech-stack' }],
       heading: 'Tech Stack',
       subtitle: 'Frameworks, cloud, databases, and AI toolchains we use to ship reliable websites and enterprise systems.',
@@ -966,8 +1119,8 @@ async function run() {
     },
     {
       route: 'careers',
-      title: 'Careers — Software, AI & Cloud Engineering Roles | SkyWeb IT Solutions',
-      description: 'Join SkyWeb IT Solutions. Work on high-ownership websites, enterprise software, AI agent systems, and cloud infrastructure with engineering teams in Hyderabad and globally.',
+      title: 'Careers — Join SkyWeb Engineering',
+      description: 'Join SkyWeb to build high-ownership websites, enterprise software, AI systems, and cloud infrastructure with teams in Hyderabad and globally.',
       keywords: 'SkyWeb Careers, Software Engineer Jobs Hyderabad, Web Developer Jobs, AI Engineer Jobs, Full-Stack Developer Openings',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Careers', url: '/careers' }],
       heading: 'Careers at SkyWeb',
@@ -978,8 +1131,8 @@ async function run() {
     },
     {
       route: 'contact',
-      title: 'Contact Us — Start a Website or Software Project | SkyWeb IT Solutions',
-      description: 'Get in touch with SkyWeb IT Solutions engineers in Hyderabad, India and Cape Town, South Africa for custom websites, enterprise AI, cloud, and software engineering.',
+      title: 'Contact SkyWeb — Start a Project',
+      description: 'Contact SkyWeb engineers in Hyderabad, Dubai, and Cape Town for custom websites, enterprise AI, cloud architecture, and software delivery.',
       keywords: 'Contact SkyWeb IT Solutions, Hire Web Developers India, Website Development Quote Hyderabad, Enterprise AI Consultation',
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact' }],
       heading: 'Contact SkyWeb IT Solutions',
@@ -999,7 +1152,7 @@ async function run() {
       keywords: cfg.keywords,
       canonicalUrl,
       ogType: 'website',
-      ogImage: `${SITE_URL}/logo512.png`,
+      ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: cfg.title,
       schemas: [orgSchema, makeBreadcrumbSchema(cfg.breadcrumbs), ...(cfg.extraSchemas || [])],
       rootHtml: renderShell({
@@ -1019,13 +1172,13 @@ async function run() {
     { name: 'Executive Leadership', url: '/about/leadership' },
   ];
   const leadershipHtml = injectHeadAndRoot(baseHtml, {
-    title: 'Executive Leadership & Board of Directors | SkyWeb IT Solutions',
-    description: 'Meet the founders, directors, and executive leadership team at SkyWeb IT Solutions Pvt. Ltd. Browse executive profiles, roles, credentials, and engineering governance.',
+    title: 'Executive Leadership & Directors | SkyWeb',
+    description: 'Meet the founders, directors, and engineering leaders at SkyWeb building websites, enterprise software, AI, and cloud platforms globally.',
     keywords: `SkyWeb Executive Leadership, SkyWeb Board of Directors, ${allNames}, SkyWeb IT Solutions`,
     canonicalUrl: `${SITE_URL}/about/leadership`,
     ogType: 'website',
-    ogImage: `${SITE_URL}/logo512.png`,
-    ogImageAlt: 'SkyWeb IT Solutions Executive Leadership',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'SkyWeb Executive Leadership',
     schemas: [orgSchema, directorySchema, makeBreadcrumbSchema(leadershipBreadcrumbs)],
     rootHtml: renderDirectoryPrerenderHtml(leaders, 'Executive Leadership & Board of Directors'),
   });
@@ -1034,13 +1187,13 @@ async function run() {
 
   // 4. Pre-render /about
   const aboutHtml = injectHeadAndRoot(baseHtml, {
-    title: 'About Us — Engineering, Leadership & Global Delivery | SkyWeb IT Solutions',
-    description: "Meet SkyWeb IT Solutions' executive leadership and engineering teams across Hyderabad, Dubai, and Cape Town building custom websites, enterprise software, AI, and cloud platforms.",
+    title: 'About SkyWeb — Leadership & Global Engineering',
+    description: "Meet SkyWeb's executive leadership and engineering teams across Hyderabad, Dubai, and Cape Town building websites, software, AI, and cloud platforms.",
     keywords: `About SkyWeb IT Solutions, SkyWeb Executive Leadership, ${allNames}, Hyderabad Software Company`,
     canonicalUrl: `${SITE_URL}/about`,
     ogType: 'website',
-    ogImage: `${SITE_URL}/logo512.png`,
-    ogImageAlt: 'SkyWeb IT Solutions About & Leadership',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'SkyWeb About & Leadership',
     schemas: [orgSchema, directorySchema, makeBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'About Us', url: '/about' }])],
     rootHtml: renderDirectoryPrerenderHtml(leaders, 'About SkyWeb IT Solutions — Executive Leadership'),
   });
@@ -1179,7 +1332,7 @@ async function run() {
       keywords: `${pageData.title}, ${categoryName}, Website & Software Engineering, SkyWeb IT Solutions`,
       canonicalUrl,
       ogType: 'website',
-      ogImage: `${SITE_URL}/logo512.png`,
+      ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: pageData.title,
       schemas: [orgSchema, serviceSchema, makeBreadcrumbSchema(breadcrumbs)],
       rootHtml: renderShell({
@@ -1200,8 +1353,8 @@ async function run() {
     keywords: 'SkyWeb IT Solutions, 404 Page Not Found',
     noindex: true,
     ogType: 'website',
-    ogImage: `${SITE_URL}/logo512.png`,
-    ogImageAlt: 'SkyWeb IT Solutions',
+    ogImage: DEFAULT_OG_IMAGE,
+    ogImageAlt: 'SkyWeb',
     rootHtml: renderShell({
       breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Page Not Found' }],
       title: 'Page Not Found',

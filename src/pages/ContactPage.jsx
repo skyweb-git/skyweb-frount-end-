@@ -37,10 +37,10 @@ export default function ContactPage({ onOpenModal }) {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <SEO
-        title="Contact Us — Start a Project or Technical Consultation"
+        title="Contact SkyWeb — Start a Project"
         canonical="/contact"
         pageType="ContactPage"
-        description="Get in touch with SkyWeb IT Solutions engineers in Hyderabad, India and Cape Town, South Africa for enterprise AI, cloud, and software engineering."
+        description="Contact SkyWeb engineers in Hyderabad, Dubai, and Cape Town for custom websites, enterprise AI, cloud architecture, and software delivery."
         keywords="Contact SkyWeb IT Solutions, Hire Software Engineers India, Enterprise AI Consultation"
         breadcrumbs={[
           { name: 'Home', url: '/' },

@@ -3,6 +3,8 @@ import {
   detectImageMimeType,
   toIsoDate,
   safeJsonLd,
+  clampTitle,
+  clampDescription,
   resolvePageTitle,
   getRobotsContent,
   buildWebPageSchema,
@@ -47,10 +49,22 @@ describe('seoConfig cross-browser SEO helpers', () => {
     expect(JSON.parse(raw)).toEqual({ name: 'A <script> & "B"', priceRange: '$$' });
   });
 
-  test('resolvePageTitle avoids duplicate SkyWeb suffix', () => {
+  test('resolvePageTitle and clampTitle keep titles within 60 characters and preserve SkyWeb', () => {
     expect(resolvePageTitle('Services')).toBe('Services | SkyWeb IT Solutions');
-    expect(resolvePageTitle('SkyWeb IT Solutions — Home')).toBe('SkyWeb IT Solutions — Home');
+    expect(resolvePageTitle('SkyWeb — Website, Software, AI & Cloud Engineering')).toBe(
+      'SkyWeb — Website, Software, AI & Cloud Engineering'
+    );
     expect(resolvePageTitle('Custom Title', true)).toBe('Custom Title');
+    const longTitle = clampTitle('Very Long Enterprise Engineering Capabilities Page | SkyWeb IT Solutions', 60);
+    expect(longTitle.length).toBeLessThanOrEqual(60);
+    expect(longTitle).toContain('SkyWeb');
+  });
+
+  test('clampDescription keeps descriptions within SEO limit', () => {
+    const longDesc = 'SkyWeb builds custom websites, scalable web applications, enterprise software, autonomous AI systems, and cloud infrastructure for organizations worldwide across India, UAE, South Africa, Europe, and North America with dedicated teams.';
+    const clamped = clampDescription(longDesc, 158);
+    expect(clamped.length).toBeLessThanOrEqual(158);
+    expect(clamped.endsWith('…')).toBe(true);
   });
 
   test('getRobotsContent returns rich-snippet directives or noindex directives', () => {
@@ -73,5 +87,6 @@ describe('seoConfig cross-browser SEO helpers', () => {
     expect(schema.isPartOf['@id']).toBe('https://skywebitsolutions.com/#website');
     expect(schema.about['@id']).toBe('https://skywebitsolutions.com/#organization');
     expect(schema.datePublished).toBe('2026-10-01');
+    expect(schema.speakable['@type']).toBe('SpeakableSpecification');
   });
 });

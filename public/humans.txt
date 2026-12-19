@@ -1,0 +1,12 @@
+/* TEAM */
+Organization: SkyWeb IT Solutions Pvt. Ltd.
+Site: https://skywebitsolutions.com/
+Contact: offical@skywebitsolutions.com
+Location: HITEC City, Madhapur, Hyderabad, Telangana, India
+
+/* MARKETS */
+Regions: India, United Arab Emirates, South Africa, Global
+
+/* TECHNOLOGY */
+Stack: React, TypeScript, Tailwind CSS, Node.js, Express, MongoDB, AWS, Vercel
+SEO: react-helmet-async, Static Prerendering, JSON-LD Schema.org, OpenSearch, RSS 2.0, llms.txt

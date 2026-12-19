@@ -34,9 +34,9 @@ export default function IndustriesPage({ onOpenModal }) {
   return (
     <div className="min-h-screen bg-white text-slate-900 font-['DM_Sans']">
       <SEO
-        title="Industries We Serve — FinTech, Healthcare, Retail, Cloud & Enterprise"
+        title="Industries We Serve | SkyWeb"
         canonical="/industries"
-        description="Sector-ready software, compliance-first architecture, and AI platforms built for banking, healthcare, retail, manufacturing, telecom, and global enterprises."
+        description="Sector-ready websites, compliance-first software, and AI platforms built for banking, healthcare, retail, manufacturing, and telecom."
         keywords="Enterprise Industries, FinTech Software, Healthcare Tech, Retail & E-Commerce Platforms, Regulated Cloud Systems"
         breadcrumbs={[
           { name: 'Home', url: '/' },
